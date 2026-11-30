@@ -52,9 +52,31 @@ import {
   READING_POOL_ES,
   ROLE_CONTEXT_ES,
 } from './poolsExtrasEs';
+import {
+  WAVE2_ACTION_POOL_EN,
+  WAVE2_ACTION_POOL_ES,
+  WAVE2_ACTION_POOL_KO,
+  WAVE2_CORE_MISSIONS_EN,
+  WAVE2_CORE_MISSIONS_ES,
+  WAVE2_CORE_MISSIONS_KO,
+  WAVE2_QUESTIONS_EN,
+  WAVE2_QUESTIONS_ES,
+  WAVE2_QUESTIONS_KO,
+} from './poolsWave2QA';
+import {
+  WAVE2_HABIT_EN,
+  WAVE2_HABIT_ES,
+  WAVE2_HABIT_KO,
+  WAVE2_PRAISE_EN,
+  WAVE2_PRAISE_ES,
+  WAVE2_PRAISE_KO,
+  WAVE2_READING_EN,
+  WAVE2_READING_ES,
+  WAVE2_READING_KO,
+} from './poolsWave2Extras';
 
 const RECENT_VERSES_KEY = 'daybible2u_recent_verses_v2';
-const ANTI_REPEAT_DAYS = 60;
+const ANTI_REPEAT_DAYS = 120;
 
 interface RecentVerseRecord {
   dateKey: string;
@@ -326,6 +348,15 @@ export function buildPersonalizedDiagnosis(
         `Hoy, Dios mira con cariño ${roleMsg} en tu etapa de ${lifeStage.stage.toLowerCase()} (${lifeStage.age} años).`,
         `Pensando en la etapa de ${displayName} (${lifeStage.stage.toLowerCase()}, ${lifeStage.age} años), la Palabra de hoy habla directo a ${roleMsg}.`,
         `En este nuevo día, el Señor anima con ternura a ${displayName} en ${roleMsg}.`,
+        `Al abrir esta mañana (${lifeStage.stage.toLowerCase()}, ${lifeStage.age} años), Dios bendice ${roleMsg} con gracia fresca.`,
+        `El Señor conoce de cerca ${roleMsg} y ha preparado un mensaje oportuno para ${displayName} hoy.`,
+        `Con gratitud por esta temporada (${lifeStage.stage.toLowerCase()}, ${lifeStage.age} años), camina hoy confiando en que Dios respalda ${roleMsg}.`,
+        `Cada esfuerzo fiel en ${roleMsg} es visto por el Padre; recibe hoy nueva paz para tu corazón.`,
+        `Que la luz de la Escritura ilumine hoy a ${displayName} en cada paso de ${roleMsg}.`,
+        `En medio de los deberes de esta etapa (${lifeStage.age} años), Dios renueva hoy tus fuerzas en ${roleMsg}.`,
+        `Hoy es un buen día para descansar en la fidelidad del Señor mientras sirves en ${roleMsg}.`,
+        `Dios camina fielmente al lado de ${displayName} en esta temporada de ${lifeStage.stage.toLowerCase()}.`,
+        `Que esta palabra diaria fortalezca tu ánimo y llene de paz ${roleMsg}.`,
       ];
       return `${openingsEs[seed % openingsEs.length]} ${lifeStage.stageMessage}`;
     }
@@ -335,6 +366,15 @@ export function buildPersonalizedDiagnosis(
         `Today, God sees ${roleMsg} as a ${lifeStage.stage.toLowerCase()} (age ${lifeStage.age}).`,
         `Thinking of ${displayName}'s season as a ${lifeStage.stage.toLowerCase()} (age ${lifeStage.age}), today’s Scripture speaks directly to ${roleMsg}.`,
         `On this new day, the Lord warmly encourages ${displayName} in ${roleMsg}.`,
+        `Opening this morning in your ${lifeStage.stage.toLowerCase()} season (age ${lifeStage.age}), God meets ${roleMsg} with fresh grace.`,
+        `The Lord knows every detail of ${roleMsg} and brings a timely word of comfort for ${displayName} today.`,
+        `In gratitude for this season (age ${lifeStage.age}), step forward knowing God faithfully upholds ${roleMsg}.`,
+        `Not a single quiet effort in ${roleMsg} goes unnoticed by your Father—receive fresh peace today.`,
+        `May Scripture shed clear light over ${displayName} through every moment of ${roleMsg} today.`,
+        `Amid the responsibilities of your ${lifeStage.stage.toLowerCase()} years, God renews your strength for ${roleMsg}.`,
+        `Today is a fresh invitation to lean on God’s faithfulness as you walk in ${roleMsg}.`,
+        `The Good Shepherd walks closely beside ${displayName} throughout this ${lifeStage.stage.toLowerCase()} season.`,
+        `May today’s word steady your heart and fill ${roleMsg} with calm joy.`,
       ];
       return `${openings[seed % openings.length]} ${lifeStage.stageMessage}`;
     }
@@ -346,6 +386,12 @@ export function buildPersonalizedDiagnosis(
       `오늘도 신실하게 하루를 맞이하는 ${displayName}(${lifeStage.stage}, 만 ${lifeStage.age}세)의 ${roleMsg} 가운데 주님의 은혜가 풍성히 채워지길 기도합니다.`,
       `${displayName}의 ${lifeStage.stage}(만 ${lifeStage.age}세) 계절과 ${josa(roleMsg, '을를')} 누구보다 잘 아시는 하나님께서 오늘 꼭 맞는 위로를 전하십니다.`,
       `반갑게 하루의 문을 연 ${displayName}(${lifeStage.stage}, 만 ${lifeStage.age}세)의 ${roleMsg} 위로 새 아침의 평안이 머물기를 축복합니다.`,
+      `하나님께서 ${displayName}의 ${lifeStage.stage}(만 ${lifeStage.age}세) 걸음을 기억하시고, ${roleMsg} 가운데 꼭 필요한 지혜를 선물하십니다.`,
+      `묵묵히 감당해 오신 ${displayName}의 ${roleMsg} 위에 오늘 주님의 넉넉한 위로와 새 힘이 더해지길 소망합니다.`,
+      `이 귀한 ${lifeStage.stage}(만 ${lifeStage.age}세)의 시간 속에서 ${josa(roleMsg, '을를')} 지켜가는 ${displayName}에게 주님이 따뜻한 말씀으로 다가오십니다.`,
+      `어제보다 더 평안한 오늘을 기대하며, ${displayName}의 ${roleMsg} 가운데 선한 열매가 맺히길 축복합니다.`,
+      `선한 목자 되신 주님께서 ${displayName}(${lifeStage.stage}, 만 ${lifeStage.age}세)의 ${josa(roleMsg, '을를')} 친히 인도해 주실 복된 아침입니다.`,
+      `오늘 하루 ${displayName}이 서 있는 모든 자리와 ${roleMsg} 위에 하나님의 샬롬과 기쁨이 가득하길 기도합니다.`,
     ];
     return `${openingsKo[seed % openingsKo.length]} ${lifeStage.stageMessage}`;
   }
@@ -376,26 +422,62 @@ export function buildPersonalizedDiagnosis(
       rest: [
         `Detrás de ${f1} y ${f2}, se nota el cansancio honesto de dar lo mejor de ti. Hoy Dios te invita a pausar y descansar profundamente en Él.`,
         `Tu escaneo muestra ${f1} junto con ${f2}. Has trabajado con fidelidad en ${roleMsg}; deja que el Señor renueve hoy tu espíritu.`,
+        `En ${f1} y ${f2} se refleja una entrega sincera que merece un respiro hoy. Descansa en la paz del Buen Pastor en medio de ${roleMsg}.`,
+        `Con ${f2} y ${f1}, tu rostro cuenta una semana de esfuerzo constante. Entrega hoy tus cargas a Dios y recibe fuerzas nuevas.`,
+        `Se nota ternura en ${f1}, acompañada por cierto desgaste en ${f2}. Permítete hoy pausas tranquilas confiando en el cuidado del Señor.`,
+        `Hoy ${f1} y ${f2} invitan a bajar un poco el ritmo; el Señor cuida de ${roleMsg} incluso cuando tú descansas.`,
+        `A través de ${f2} y ${f1}, Dios ve tu constancia silenciosa y te regala hoy consuelo y alivio genuino.`,
+        `Descansa hoy con libertad: detrás de ${f1} y ${f2}, el Padre renueva tu ánimo para seguir caminando en paz.`,
       ],
       joy: [
         `Se nota una calidez sincera en ${f1} y ${f2} hoy. Que tu energía luminosa bendiga a quienes te rodean en ${roleMsg}.`,
         `Con ${f1} y ${f2}, tu expresión refleja alegría y gratitud hoy; comparte ese buen ánimo con tu familia y prójimo.`,
+        `En ${f2} y ${f1} brilla una sonrisa agradecida hoy. Que tu alegría en ${roleMsg} sea un regalo para quienes encuentres.`,
+        `Tu escaneo refleja frescura en ${f1} y ${f2}. Disfruta las pequeñas bendiciones que Dios preparó para este día.`,
+        `Hay una luz amable en ${f1} y ${f2} hoy; lleva esa gratitud con sencillez a cada encuentro en ${roleMsg}.`,
+        `Con ${f2} y ${f1}, transmites un ánimo alegre que levanta el ambiente; da gracias a Dios por este buen día.`,
+        `Se percibe un corazón agradecido detrás de ${f1} y ${f2}; multiplica hoy tu gozo compartiendo palabras de ánimo.`,
+        `Tu expresión en ${f1} y ${f2} irradia esperanza viva; camina hoy celebrando la bondad fiel del Señor.`,
       ],
       courage: [
         `En ${f1} y ${f2} se refleja una serena determinación hoy. Da pasos firmes en ${roleMsg} sabiendo que Dios camina contigo.`,
         `Hay claridad y firmeza en ${f2} y ${f1}. Confía en que el Señor respalda cada paso valiente que des hoy.`,
+        `En ${f1} y ${f2} se nota una convicción tranquila para afrontar nuevos retos en ${roleMsg} con la ayuda de Dios.`,
+        `Con ${f2} y ${f1}, hoy es un gran día para empezar con fe lo que tenías pendiente: Dios fortalece tus pasos.`,
+        `Tu escaneo muestra valor sereno en ${f1} y ${f2}; avanza sin temor sabiendo que el Señor es tu ayudador.`,
+        `Detrás de ${f1} y ${f2} hay constancia firme; apoya tu esfuerzo en la fuerza de Cristo hoy.`,
+        `Se percibe determinación limpia en ${f2} y ${f1}; que Dios corone con victoria serena ${roleMsg}.`,
+        `Camina con la frente en alto hoy: en ${f1} y ${f2} brilla el ánimo que nace de confiar en Dios.`,
       ],
       wisdom: [
         `En ${f1} y ${f2} se percibe un espíritu reflexivo y atento hoy. Invita a Dios a cada decisión importante que enfrentes.`,
         `Con ${f2} y ${f1}, tienes disposición para un juicio claro hoy; pide sabiduría a Dios con confianza en ${roleMsg}.`,
+        `Tu escaneo refleja calma pensativa en ${f1} y ${f2}; una breve oración antes de decidir abrirá el mejor camino hoy.`,
+        `Hay serenidad y buen criterio en ${f2} y ${f1}; confía en que la Palabra alumbrará tu paso en ${roleMsg}.`,
+        `En ${f1} y ${f2} se nota atención cuidadosa a los detalles; hoy el Señor ordena tus prioridades con claridad.`,
+        `Con ${f1} y ${f2}, escuchar con paciencia será tu mayor fortaleza en las charlas de hoy.`,
+        `Se refleja madurez tranquila en ${f2} y ${f1}; pide al Padre claridad sencilla y camina sin apuro.`,
+        `Hoy ${f1} y ${f2} muestran una mente dispuesta a discernir lo mejor en cada paso de ${roleMsg}.`,
       ],
       love: [
         `En ${f1} y ${f2} se refleja una bondad cercana hoy. Tus palabras amables pueden traer mucho consuelo en ${roleMsg}.`,
         `Hay una calidez acogedora en ${f2} y ${f1}. Deja que el amor de Cristo fluya con naturalidad a través de ti hoy.`,
+        `Tu escaneo transmite empatía sincera en ${f1} y ${f2}; un saludo afectuoso tuyo puede sanar el día de alguien.`,
+        `Con ${f2} y ${f1}, tu presencia hace sentir en casa a quienes te rodean en ${roleMsg}.`,
+        `Se percibe ternura y paciencia en ${f1} y ${f2}; siembra hoy pequeños gestos de gracia a tu alrededor.`,
+        `Detrás de ${f1} y ${f2} hay un corazón generoso; recuerda recibir primero el amor de Dios antes de dar.`,
+        `En ${f2} y ${f1} brilla una amabilidad genuina; hoy tus gestos reflejarán la cercanía de Jesús.`,
+        `Camina hoy compartiendo cariño sincero: en ${f1} y ${f2} se nota la calidez que bendice a tu prójimo.`,
       ],
       peace: [
         `En ${f1} y ${f2} se nota un espíritu sereno y equilibrado hoy. Cuida esa paz mientras caminas en ${roleMsg}.`,
         `Con ${f1} y ${f2}, la paz tranquila de Dios reposa sobre ti hoy; avanza a un ritmo sereno y confiado.`,
+        `Tu escaneo refleja armonía y quietud en ${f2} y ${f1}; que esa serenidad sea refugio para otros en ${roleMsg}.`,
+        `Hay una calma firme en ${f1} y ${f2} hoy; entrega cualquier prisa en oración y disfruta este día.`,
+        `En ${f1} y ${f2} se percibe estabilidad interior; permanece anclado en las promesas fieles de Dios.`,
+        `Con ${f2} y ${f1}, caminas hoy con un corazón tranquilo que sabe confiar en el cuidado del Señor.`,
+        `Se nota reposo y equilibrio en ${f1} y ${f2}; agradece hoy el regalo silencioso de la paz de Cristo.`,
+        `Hoy ${f2} y ${f1} reflejan un alma serena; lleva el shalom de Dios a tu hogar y trabajo.`,
       ],
     };
 
@@ -420,26 +502,62 @@ export function buildPersonalizedDiagnosis(
       rest: [
         `Behind ${f1} and ${f2}, there is honest tiredness from giving your best. Today, God invites you to pause and rest deeply in Him.`,
         `Your scan shows ${f1} paired with ${f2}. You have worked faithfully—let the Lord refresh your spirit today.`,
+        `Your ${f1} and ${f2} carry quiet sincerity alongside real fatigue. Take unhurried pauses in ${roleMsg} today and let the Shepherd restore you.`,
+        `With ${f2} and ${f1}, your expression tells of steady effort. Hand today’s heaviest weight over to God and breathe freely.`,
+        `There is gentle warmth in your ${f1}, paired with a need for relief in your ${f2}. Welcome God’s quiet rest without guilt today.`,
+        `Today your ${f1} and ${f2} invite a slower rhythm—remember God faithfully holds ${roleMsg} even while you rest.`,
+        `Through ${f2} and ${f1}, your Heavenly Father sees every unseen effort and offers genuine comfort today.`,
+        `Give yourself grace today: behind ${f1} and ${f2}, the Lord is quietly refilling your strength for what lies ahead.`,
       ],
       joy: [
         `Your ${f1} and ${f2} radiate genuine warmth today. May your bright energy bless everyone around you.`,
         `With ${f1} and ${f2}, your cheerful countenance shines brightly—carry that gratitude into ${roleMsg}.`,
+        `There is a grateful glow in your ${f2} and ${f1} today. Let your smile lift someone’s ordinary afternoon.`,
+        `Your scan reflects fresh gladness in ${f1} and ${f2}—savor the small blessings God placed along your path today.`,
+        `Kind brightness shines through your ${f1} and ${f2}; bring that thankful spirit into every chat in ${roleMsg}.`,
+        `With ${f2} and ${f1}, your cheerful poise naturally encourages others—thank God for this good day.`,
+        `A grateful heart shows clearly in your ${f1} and ${f2}; multiply today’s joy with a sincere word of appreciation.`,
+        `Your ${f1} and ${f2} reflect lively hope today—walk gladly celebrating the Lord’s steady goodness.`,
       ],
       courage: [
         `Your ${f1} and ${f2} reflect quiet determination today. Step forward boldly in ${roleMsg} knowing God walks with you.`,
         `There is real focus in your ${f2} and ${f1}. Trust the Lord to back every brave step you take today.`,
+        `Your ${f1} and ${f2} show steady conviction for today’s challenges in ${roleMsg}—lean confidently on God’s help.`,
+        `With ${f2} and ${f1}, today is a wonderful day to start a delayed task with a brief prayer for strength.`,
+        `Your scan reveals calm courage in ${f1} and ${f2}; move ahead knowing the Lord is your dependable helper.`,
+        `Behind ${f1} and ${f2} stands quiet grit—pair your effort with Christ’s strength today.`,
+        `Clear resolve shines through your ${f2} and ${f1}; may God bless ${roleMsg} with calm victory today.`,
+        `Stand tall today: your ${f1} and ${f2} reflect the steady confidence that comes from trusting God.`,
       ],
       wisdom: [
         `Your ${f1} and ${f2} reveal a thoughtful, discerning spirit today. Invite God into every choice before you.`,
         `With ${f2} and ${f1}, you are ready for clear judgment today—ask God freely for wisdom in ${roleMsg}.`,
+        `Your scan reflects calm reflection in ${f1} and ${f2}; a brief pause in prayer before key choices will light the way.`,
+        `There is quiet clarity in your ${f2} and ${f1}; trust Scripture to guide each step in ${roleMsg} today.`,
+        `Your ${f1} and ${f2} show careful attention to what matters—let the Lord order your priorities calmly today.`,
+        `With ${f1} and ${f2}, patient listening will be your greatest wisdom in today’s conversations.`,
+        `Composed maturity shines through your ${f2} and ${f1}; ask the Father for simple insight and move unhurried.`,
+        `Today your ${f1} and ${f2} reflect a clear mind ready to discern what is truly best in ${roleMsg}.`,
       ],
       love: [
         `Your ${f1} and ${f2} carry genuine kindness today. Your gentle words can bring real comfort in ${roleMsg}.`,
         `There is welcoming warmth in your ${f2} and ${f1}. Let Christ’s love flow naturally through you today.`,
+        `Your scan radiates sincere empathy in ${f1} and ${f2}; one warm greeting from you could brighten someone’s whole day.`,
+        `With ${f2} and ${f1}, your gentle presence puts others at ease throughout ${roleMsg}.`,
+        `Tenderness and patience show through your ${f1} and ${f2}; plant small seeds of grace around you today.`,
+        `Behind ${f1} and ${f2} beats a generous heart—receive God’s love deeply first so it overflows freely.`,
+        `Warm approachability shines in your ${f2} and ${f1}; let your small actions mirror Jesus’ care today.`,
+        `Walk freely in kindness today: your ${f1} and ${f2} reflect warmth that blesses family and neighbors alike.`,
       ],
       peace: [
         `Your ${f1} and ${f2} show a calm, grounded spirit today. Guard that peace as you walk through ${roleMsg}.`,
         `With ${f1} and ${f2}, God’s quiet shalom rests upon you today—move at an unhurried, trusting pace.`,
+        `Your scan reflects harmony and poise in ${f2} and ${f1}; let that steadiness comfort others in ${roleMsg}.`,
+        `There is settled calm in your ${f1} and ${f2} today—hand any rush to God in prayer and enjoy the day.`,
+        `Your ${f1} and ${f2} mirror steady inner peace; stay anchored in God’s unchanging promises today.`,
+        `With ${f2} and ${f1}, you carry a quiet trust that knows the Lord holds every detail safely.`,
+        `Gentle balance shows through your ${f1} and ${f2}; thank God today for the quiet gift of Christ’s peace.`,
+        `Today your ${f2} and ${f1} reflect a serene heart—bring God’s shalom into your home and work.`,
       ],
     };
 
@@ -447,7 +565,7 @@ export function buildPersonalizedDiagnosis(
     return options[(seed >> 2) % options.length];
   }
 
-  // 한국어: 자연스럽고 다정한 현대어 이목구비 + 표정 + 직분 조합
+  // 한국어: 자연스럽고 다정한 현대어 이목구비 + 표정 + 직분 조합 (테마당 8종 × 6테마 = 48종!)
   const p = FACE_FEATURE_PHRASES_KO;
   const featurePool = [
     p.faceShape[f.faceShapeKey],
@@ -466,36 +584,60 @@ export function buildPersonalizedDiagnosis(
       `스캔된 ${displayName}의 ${f2}에서 요즘 마음과 몸이 조금 지쳐 있음이 느껴집니다. ${josa(f1, '이가')} 주는 편안함처럼, 오늘만큼은 무거운 짐을 주님께 내려놓고 넉넉한 위로를 누리시길 축복합니다.`,
       `${displayName}의 ${josa(f1, '과와')} ${f2}에 따뜻한 진심이 담겨 있지만, 잠시 쉼표가 필요한 날로 보입니다. ${roleMsg} 가운데서도 오늘은 주님이 주시는 깊은 안식으로 새 힘을 얻으세요.`,
       `오늘 ${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 묵묵히 견뎌온 수고를 보여줍니다. 혼자 모든 짐을 지지 말고 선한 목자 되신 주님 품에 잠시 기대어 평안히 회복하시길 응원합니다.`,
+      `${displayName}의 ${f1} 뒤에 숨겨진 작은 피로까지 하나님은 다 헤아리고 계십니다. ${josa(roleMsg, '을를')} 잠시 내려놓고 10분만 고요히 숨을 고를 때 주님의 새 힘이 스며듭니다.`,
+      `스캔된 ${displayName}의 ${josa(f2, '과와')} ${f1}에서 성실히 달려온 흔적이 느껴집니다. 오늘은 완벽하려 애쓰기보다 주님의 은혜에 기대어 가볍게 걸어가 보세요.`,
+      `${displayName}의 ${josa(f1, '은는')} 참 따뜻하지만 ${f2} 속에 휴식이 필요한 신호가 보입니다. 오늘 저녁에는 일찍 마음을 내려놓고 주님이 주시는 단잠을 누리시길 기도합니다.`,
+      `오늘 ${displayName}의 ${f2}에서 깊은 수고와 진심이 전해집니다. "수고하고 무거운 짐 진 자들아 다 내게로 오라" 하신 예수님의 품에서 온전한 쉼을 얻으세요.`,
     ],
     joy: [
       `오늘 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 기분 좋은 밝은 에너지가 환하게 전해집니다! ${roleMsg} 가운데 넘치는 감사와 미소가 주변 사람들까지 행복하게 만드는 복된 하루가 될 것입니다.`,
       `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '이가')} 오늘 유난히 밝고 생기 있어 보입니다. 하나님이 주신 이 즐거운 마음을 소중히 간직하며, 만나는 이들에게 따뜻한 응원을 나눠 보세요.`,
       `스캔된 ${displayName}의 ${f1} 속에 감사와 웃음이 자연스럽게 묻어납니다. ${roleMsg}의 자리마다 주님이 부어주시는 기쁨이 향기처럼 퍼져나가는 복된 하루를 보내세요.`,
       `오늘 ${displayName}의 ${josa(f2, '과와')} ${f1}에서 긍정적이고 따뜻한 빛이 느껴집니다. 작은 일상 속 은혜를 발견하며 주변과 기쁨을 나누는 행복한 날이 되길 축복합니다.`,
+      `${displayName}의 ${josa(f1, '과와')} ${f2}에 기분 좋은 설렘과 활력이 가득합니다. 오늘 먼저 건네는 반가운 인사 한마디가 주변의 무거운 분위기까지 환하게 바꿔줄 것입니다.`,
+      `스캔된 ${displayName}의 ${f2}에서 감사가 넘치는 밝은 마음이 전해집니다. ${josa(roleMsg, '을를')} 기쁨으로 감당할 때 주님의 풍성한 복이 함께할 것입니다.`,
+      `오늘 ${displayName}의 ${josa(f1, '과와')} 미소 속에 주님이 주신 즐거움이 반짝입니다. 사소한 일에도 "주님 감사합니다" 고백하며 행복한 하루를 채워 보세요.`,
+      `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '이가')} 참 환하고 기분 좋습니다. 여호와로 인하여 기뻐하는 마음이 오늘 하루의 가장 든든한 힘이 되어줄 것입니다.`,
     ],
     courage: [
       `오늘 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 어떤 일도 해낼 수 있을 것 같은 단단한 의지가 느껴집니다. ${roleMsg} 앞에서 망설이지 말고, 함께하시는 하나님을 믿으며 힘차게 한 걸음 내딛어 보세요.`,
       `${displayName}의 ${f2} 속에 새로운 도전을 향한 맑은 결단이 보입니다. ${josa(f1, '이가')} 주는 든든함처럼, 오늘 마주하는 일들마다 주님이 지혜와 용기를 넉넉히 채워주실 것입니다.`,
       `스캔된 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 흔들리지 않는 담대한 믿음의 빛이 느껴집니다. ${josa(roleMsg, '을를')} 기도로 힘차게 감당할 때 주님이 선한 승리를 허락하실 것입니다.`,
       `오늘 ${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 끝까지 해내는 든든한 용기를 보여줍니다. 내 힘만이 아니라 능력 주시는 주님을 의지하며 당당하게 오늘을 열어 보세요.`,
+      `${displayName}의 ${f1} 속에 두려움을 이겨내는 씩씩한 중심이 자리 잡고 있습니다. 미루어 두었던 일도 오늘 주님과 함께 첫 발을 떼면 시원하게 풀려갈 것입니다.`,
+      `스캔된 ${displayName}의 ${josa(f2, '과와')} ${f1}에서 믿음직한 추진력이 돋보입니다. ${roleMsg} 가운데 주님이 앞서 행하시며 든든한 방패가 되어 주십니다.`,
+      `오늘 ${displayName}의 ${f1}에서 담대하고 정직한 결단력이 느껴집니다. 사람들의 시선보다 하나님의 응원을 바라보며 힘차게 하루를 걸어가 보세요.`,
+      `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '이가')} 보여주는 단단함 위에 주님의 능력이 더해집니다. 오늘 맡겨진 모든 자리에서 넉넉히 이기는 복된 하루가 되길 응원합니다.`,
     ],
     wisdom: [
       `오늘 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 깊이 생각하고 바르게 판단하려는 진중한 분위기가 느껴집니다. ${roleMsg}에서 고민되는 선택이 있다면 혼자 애쓰지 말고 주님께 지혜를 구해 보세요.`,
       `스캔된 ${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 차분하고 맑은 집중력을 보여줍니다. 오늘 서두르지 않고 한 번 더 생각하며 주님께 여쭐 때 가장 좋은 길이 열릴 것입니다.`,
       `${displayName}의 ${josa(f1, '과와')} ${f2} 속에 사려 깊은 통찰이 담겨 있습니다. ${roleMsg} 가운데 중요한 결정을 앞두고 있다면, 짧은 기도로 주님의 선한 인도를 구해 보세요.`,
       `오늘 ${displayName}의 ${f2}에서 차분히 본질을 살피는 지혜로운 태도가 돋보입니다. 복잡한 일정도 주님이 주시는 맑은 분별력으로 깔끔하게 정리되는 하루가 될 것입니다.`,
+      `${displayName}의 ${josa(f1, '과와')} ${f2}에 신중하고 정갈한 지혜의 빛이 비칩니다. 말하기 전에 한 번 더 경청할 때 주변의 깊은 신뢰를 얻는 날이 됩니다.`,
+      `스캔된 ${displayName}의 ${f2}에서 맑고 객관적인 시선이 느껴집니다. ${josa(roleMsg, '을를')} 위해 후히 주시고 꾸짖지 않으시는 하나님께 지혜를 구해 보세요.`,
+      `오늘 ${displayName}의 ${f1} 속에 바른 우선순위를 세우려는 진실한 마음이 담겨 있습니다. 꼭 중요한 한 가지부터 차분히 풀어갈 때 큰 보람이 찾아옵니다.`,
+      `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 오늘의 선택을 잘 이끌어갈 차분한 분별력을 보여줍니다. 말씀의 빛이 오늘 내딛는 한 걸음을 환히 비추어 줄 것입니다.`,
     ],
     love: [
       `오늘 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 사람을 편안하게 해주는 따뜻한 온기가 느껴집니다. ${roleMsg} 속에서 건네는 다정한 말 한마디가 누군가에게 큰 힘이 되는 하루가 될 것입니다.`,
       `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '이가')} 참 부드럽고 친근합니다. 오늘 주변의 가족이나 이웃에게 먼저 웃으며 안부를 건넬 때, 주님의 사랑이 자연스럽게 흘러갈 것입니다.`,
       `스캔된 ${displayName}의 ${josa(f1, '과와')} ${f2}에 이웃을 품는 넉넉한 배려가 담겨 있습니다. ${josa(roleMsg, '을를')} 통해 주님의 따뜻한 사랑을 흘려보내는 복된 통로가 되시길 축복합니다.`,
       `오늘 ${displayName}의 ${josa(f2, '과와')} ${f1}에서 보는 이의 마음을 녹이는 선한 온유함이 전해집니다. 먼저 건네는 작은 친절 하나가 주변을 환하게 밝히는 하루를 만들어 보세요.`,
+      `${displayName}의 ${f1} 속에 상대의 마음을 먼저 헤아리는 다정한 품이 보입니다. 오늘 가정과 일터에서 따뜻한 격려로 서로를 세워주는 기쁨을 누려 보세요.`,
+      `스캔된 ${displayName}의 ${josa(f2, '과와')} ${f1}에서 진심 어린 애정과 부드러움이 묻어납니다. 주님이 먼저 나를 사랑하신 그 넉넉함으로 오늘 이웃을 축복해 보세요.`,
+      `오늘 ${displayName}의 ${f1}에서 포근한 위로의 온기가 느껴집니다. 서운한 일이 있더라도 한 번 더 웃어 넘기는 넓은 사랑이 평화를 불러올 것입니다.`,
+      `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '이가')} 전하는 따뜻한 인상이 참 아름답습니다. 말과 행동에 그리스도의 사랑을 담아 복된 만남을 이어가시길 기도합니다.`,
     ],
     peace: [
       `오늘 ${displayName}의 ${josa(f1, '과와')} ${f2}에서 흔들리지 않는 차분하고 안정된 평안이 느껴집니다. ${roleMsg} 가운데 바쁜 일이 생기더라도 이 고요한 중심을 잃지 않고 평온하게 하루를 보내세요.`,
       `스캔된 ${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 편안하고 조화로운 상태를 보여줍니다. 오늘 마음에 잔잔히 흐르는 하나님의 평강을 누리면서 감사함으로 하루를 채워 보세요.`,
       `${displayName}의 ${josa(f1, '과와')} ${f2}에 세상이 흔들 수 없는 고요한 평온이 머물러 있습니다. ${roleMsg}의 모든 순간마다 주님의 샬롬이 당신과 가정에 가득하길 기도합니다.`,
       `오늘 ${displayName}의 ${f2}에서 여유롭고 안정된 믿음의 결이 느껴집니다. 조급함을 내려놓고 주님과 나란히 걷는 평화로운 하루를 감사히 누리시길 축복합니다.`,
+      `${displayName}의 ${josa(f1, '과와')} ${f2} 속에 잔잔한 호수 같은 깊은 안심이 담겨 있습니다. 주변이 분주할수록 당신의 차분한 태도가 모두에게 큰 위로가 됩니다.`,
+      `스캔된 ${displayName}의 ${f2}에서 염려를 내려놓은 평화로운 여유가 보입니다. ${josa(roleMsg, '을를')} 주님 손에 맡기며 한 걸음씩 평온하게 걸어가 보세요.`,
+      `오늘 ${displayName}의 ${f1}에서 하나님을 신뢰하는 단단한 평강이 전해집니다. 감사의 기도로 하루를 감쌀 때 더 깊은 안심이 찾아올 것입니다.`,
+      `${displayName}의 ${josa(f2, '과와')} ${josa(f1, '은는')} 오늘 하루를 넉넉히 지켜줄 평안의 중심을 보여줍니다. 아침부터 저녁까지 주님의 평강이 함께하시길 축복합니다.`,
     ],
   };
 
@@ -504,7 +646,7 @@ export function buildPersonalizedDiagnosis(
 }
 
 // =========================================================================
-// 4. 대규모 묵상 질문 풀 (5배 확장: 150개 중 매일 중복 없이 3개 조합)
+// 4. 대규모 묵상 질문 풀 (2배 확장: 300개 중 매일 중복 없이 3개 조합)
 // =========================================================================
 export function pickDailyQuestions(
   mood: FaceMetrics['dominantMood'],
@@ -513,10 +655,10 @@ export function pickDailyQuestions(
 ): string[] {
   const pool =
     lang === 'es'
-      ? QUESTIONS_ES[mood]
+      ? [...QUESTIONS_ES[mood], ...WAVE2_QUESTIONS_ES[mood]]
       : lang === 'en'
-      ? QUESTIONS_EN[mood]
-      : QUESTIONS_KO[mood];
+      ? [...QUESTIONS_EN[mood], ...WAVE2_QUESTIONS_EN[mood]]
+      : [...QUESTIONS_KO[mood], ...WAVE2_QUESTIONS_KO[mood]];
   const result: string[] = [];
   const used = new Set<number>();
   const stride = (seed % 7) + 3; // 3~9 사이의 서로소 간격으로 매일 다른 조합
@@ -533,7 +675,7 @@ export function pickDailyQuestions(
 }
 
 // =========================================================================
-// 5. 대규모 실천 과제 풀 (5배 확장: 핵심 미션 90개 + 일상 과제 75개 중 3개 조합)
+// 5. 대규모 실천 과제 풀 (2배 확장: 핵심 미션 180개 + 일상 과제 150개 중 3개 조합)
 // =========================================================================
 export function pickDailyActions(
   mood: FaceMetrics['dominantMood'],
@@ -542,18 +684,18 @@ export function pickDailyActions(
 ): { coreMission: string; items: DailyActionItem[] } {
   const missions =
     lang === 'es'
-      ? CORE_MISSIONS_ES[mood]
+      ? [...CORE_MISSIONS_ES[mood], ...WAVE2_CORE_MISSIONS_ES[mood]]
       : lang === 'en'
-      ? CORE_MISSIONS_EN[mood]
-      : CORE_MISSIONS_KO[mood];
+      ? [...CORE_MISSIONS_EN[mood], ...WAVE2_CORE_MISSIONS_EN[mood]]
+      : [...CORE_MISSIONS_KO[mood], ...WAVE2_CORE_MISSIONS_KO[mood]];
   const coreMission = missions[(seed >>> 1) % missions.length];
 
   const pool =
     lang === 'es'
-      ? ACTION_POOL_ES
+      ? [...ACTION_POOL_ES, ...WAVE2_ACTION_POOL_ES]
       : lang === 'en'
-      ? ACTION_POOL_EN
-      : ACTION_POOL_KO;
+      ? [...ACTION_POOL_EN, ...WAVE2_ACTION_POOL_EN]
+      : [...ACTION_POOL_KO, ...WAVE2_ACTION_POOL_KO];
   const chosen: DailyActionItem[] = [];
   const usedIdx = new Set<number>();
   const stride = ((seed >>> 3) % 11) + 7; // 7~17 간격으로 매일 새로운 3가지 조합
@@ -629,7 +771,7 @@ export function buildPersonalizedPrayer(
 }
 
 // =========================================================================
-// 7. 추천 찬양 (60곡), 영적 습관 (60개), 추천 성경 읽기 (70개) 풀 (5배 확장)
+// 7. 추천 찬양 (120곡), 영적 습관 (120개), 추천 성경 읽기 (140개) 풀 (2배 확장)
 // =========================================================================
 export function pickDailyExtras(seed: number, lang: Language): {
   praise: RecommendedPraise;
@@ -637,11 +779,23 @@ export function pickDailyExtras(seed: number, lang: Language): {
   reading: string;
 } {
   const praises =
-    lang === 'es' ? PRAISE_POOL_ES : lang === 'en' ? PRAISE_POOL_EN : PRAISE_POOL_KO;
+    lang === 'es'
+      ? [...PRAISE_POOL_ES, ...WAVE2_PRAISE_ES]
+      : lang === 'en'
+      ? [...PRAISE_POOL_EN, ...WAVE2_PRAISE_EN]
+      : [...PRAISE_POOL_KO, ...WAVE2_PRAISE_KO];
   const habits =
-    lang === 'es' ? HABIT_POOL_ES : lang === 'en' ? HABIT_POOL_EN : HABIT_POOL_KO;
+    lang === 'es'
+      ? [...HABIT_POOL_ES, ...WAVE2_HABIT_ES]
+      : lang === 'en'
+      ? [...HABIT_POOL_EN, ...WAVE2_HABIT_EN]
+      : [...HABIT_POOL_KO, ...WAVE2_HABIT_KO];
   const readings =
-    lang === 'es' ? READING_POOL_ES : lang === 'en' ? READING_POOL_EN : READING_POOL_KO;
+    lang === 'es'
+      ? [...READING_POOL_ES, ...WAVE2_READING_ES]
+      : lang === 'en'
+      ? [...READING_POOL_EN, ...WAVE2_READING_EN]
+      : [...READING_POOL_KO, ...WAVE2_READING_KO];
   return {
     praise: praises[seed % praises.length],
     habit: habits[(seed >>> 2) % habits.length],

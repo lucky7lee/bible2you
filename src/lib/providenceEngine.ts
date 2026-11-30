@@ -12,6 +12,13 @@ import {
   EXTRA_WEATHER_TITLES,
   ROTATING_SKY_REFLECTIONS,
 } from './providenceExpandedData';
+import {
+  WAVE2_ANCHORS,
+  WAVE2_GRACE_COLORS,
+  WAVE2_HEART_CLIMATE,
+  WAVE2_SKY_REFLECTIONS,
+  WAVE2_WEATHER_TITLES,
+} from './providenceWave2';
 
 // =========================================================================
 // 내부 계산 엔진: 실제 생년월일 일간(오행), 오늘 일진(오행), 상생·상극 관계,
@@ -427,40 +434,52 @@ export function buildCreationProvidence(
   const weatherPool = [
     ...WEATHER_TITLES[lang][rhythmType],
     ...EXTRA_WEATHER_TITLES[lang][rhythmType],
+    ...WAVE2_WEATHER_TITLES[lang][rhythmType],
   ];
   const spiritualWeatherTitle = weatherPool[Math.abs(seed + todayGanji) % weatherPool.length];
   const temperamentBadge = TEMPERAMENT_BADGE[lang][birthElement];
 
   let heartClimateSummary: string;
   if (lang === 'es') {
-    heartClimateSummary = HEART_CLIMATE_ES[birthElement][rhythmType];
+    const esHeartOptions = [
+      HEART_CLIMATE_ES[birthElement][rhythmType],
+      ...WAVE2_HEART_CLIMATE.es[birthElement][rhythmType],
+    ];
+    heartClimateSummary = esHeartOptions[Math.abs((seed >>> 1) + todayGanji) % esHeartOptions.length];
   } else if (lang === 'en') {
-    heartClimateSummary = HEART_CLIMATE_EN[birthElement][rhythmType];
+    const enHeartOptions = [
+      HEART_CLIMATE_EN[birthElement][rhythmType],
+      ...WAVE2_HEART_CLIMATE.en[birthElement][rhythmType],
+    ];
+    heartClimateSummary = enHeartOptions[Math.abs((seed >>> 1) + todayGanji) % enHeartOptions.length];
   } else {
     const koHeartOptions = [
       HEART_CLIMATE_KO[birthElement][rhythmType],
       ...EXTRA_HEART_CLIMATE_KO[birthElement][rhythmType],
+      ...WAVE2_HEART_CLIMATE.ko[birthElement][rhythmType],
     ];
     heartClimateSummary = koHeartOptions[Math.abs((seed >>> 1) + todayGanji) % koHeartOptions.length];
   }
 
-  // 생일 계절별 창조 묵상 + 시편/성경 별 묵상 로테이션 (같은 생일 사용자도 매일 새로운 창조 묵상!)
+  // 생일 계절별 창조 묵상(12) + 시편/성경 별 묵상 로테이션(36) = 총 48종 (매일 새로운 창조 묵상!)
   const baseSkyList = lang === 'es' ? NIGHT_SKY_ES : lang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
-  const rotatingSkyList = ROTATING_SKY_REFLECTIONS[lang];
+  const rotatingSkyList = [...ROTATING_SKY_REFLECTIONS[lang], ...WAVE2_SKY_REFLECTIONS[lang]];
   const sky =
-    (seed + todayGanji) % 4 === 0
+    (seed + todayGanji) % 5 === 0
       ? baseSkyList[constellationIndex % baseSkyList.length]
       : rotatingSkyList[Math.abs(seed + todayGanji * 5 + constellationIndex) % rotatingSkyList.length];
 
   const colorList = [
     ...(lang === 'es' ? GRACE_COLORS_ES : lang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO),
     ...EXTRA_GRACE_COLORS[lang],
+    ...WAVE2_GRACE_COLORS[lang],
   ];
   const graceColor = colorList[Math.abs(seed + todayGanji * 3) % colorList.length];
 
   const anchorList = [
     ...(lang === 'es' ? ANCHORS_ES : lang === 'en' ? ANCHORS_EN : ANCHORS_KO),
     ...EXTRA_ANCHORS[lang],
+    ...WAVE2_ANCHORS[lang],
   ];
   const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji * 7) % anchorList.length];
 

@@ -19,6 +19,13 @@ import {
   MORE_NEIGHBOR_LOVE,
   MORE_STEWARDSHIP_WORK,
 } from './bonusExtraVariety';
+import {
+  WAVE2_HIDDEN_HEART,
+  WAVE2_NEIGHBOR_LOVE,
+  WAVE2_STEWARDSHIP_WORK,
+  WAVE2_TIME_RHYTHM,
+} from './bonusWave2';
+import { WAVE2_BIBLICAL_FIGURES } from './bonusWave2Figures';
 
 const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   rest: {
@@ -331,9 +338,10 @@ export function getBonusGraceData(
   const rhythm = providence?.rhythmType || 'harmony';
   const timePool = TIME_RHYTHM_POOLS[lang];
   const extraTimePool = EXTRA_TIME_RHYTHM[lang];
-  const allMorning = [...timePool.morning, ...extraTimePool.morning];
-  const allAfternoon = [...timePool.afternoon, ...extraTimePool.afternoon];
-  const allEvening = [...timePool.evening, ...extraTimePool.evening];
+  const wave2TimePool = WAVE2_TIME_RHYTHM[lang];
+  const allMorning = [...timePool.morning, ...extraTimePool.morning, ...wave2TimePool.morning];
+  const allAfternoon = [...timePool.afternoon, ...extraTimePool.afternoon, ...wave2TimePool.afternoon];
+  const allEvening = [...timePool.evening, ...extraTimePool.evening, ...wave2TimePool.evening];
   const timeRhythm = {
     morning: allMorning[Math.abs(seed + 3) % allMorning.length],
     afternoon: allAfternoon[Math.abs((seed >>> 2) + 7) % allAfternoon.length],
@@ -343,6 +351,7 @@ export function getBonusGraceData(
   const hiddenHeartOptions = [
     TEMPERAMENT_DEEP_INSIGHT[lang][birthEl][rhythm],
     EXTRA_HIDDEN_HEART[lang][birthEl][rhythm],
+    ...WAVE2_HIDDEN_HEART[lang][birthEl][rhythm],
   ];
   const temperamentDeepInsight =
     hiddenHeartOptions[Math.abs((seed >>> 1) + 5) % hiddenHeartOptions.length];
@@ -355,16 +364,16 @@ export function getBonusGraceData(
     };
   }
 
-  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 15인물 + 확장 60 이웃사랑·일터 풀 다층 교차 조합
+  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 60인물(총 90명) + 확장 120 이웃사랑·일터 풀 다층 교차 조합
   const pickFromMood = (offset: number): BonusGraceData =>
     moodList[Math.abs(seed + offset) % moodList.length];
   const pickFromAll = (shift: number, mult: number): BonusGraceData =>
     allSets[Math.abs((seed >>> shift) * mult + offsetPrime(shift)) % allSets.length];
 
-  const extraFigures = EXTRA_BIBLICAL_FIGURES[lang];
-  const useExtraFigure = (seed >>> 2) % 3 === 0;
+  const allExtraFigures = [...EXTRA_BIBLICAL_FIGURES[lang], ...WAVE2_BIBLICAL_FIGURES[lang]];
+  const useExtraFigure = (seed >>> 2) % 3 !== 0; // 60 extra : 30 base = 2:1 균등 분포 (총 90명)
   const pickedExtraFigure =
-    extraFigures[Math.abs((seed >>> 3) * 7 + 13) % extraFigures.length];
+    allExtraFigures[Math.abs((seed >>> 3) * 7 + 13) % allExtraFigures.length];
 
   const verseSrc = seed % 3 === 0 ? pickFromAll(1, 7) : pickFromMood(0);
   const figureSrc = (seed >>> 1) % 3 === 0 ? pickFromAll(2, 5) : pickFromMood(1);
@@ -374,14 +383,22 @@ export function getBonusGraceData(
   const tipSrc = (seed >>> 4) % 2 === 0 ? pickFromMood(2) : pickFromAll(2, 19);
   const prayerSrc = (seed >>> 5) % 3 === 0 ? pickFromAll(6, 23) : pickFromMood(3);
 
-  const combinedNeighborPool = [...EXTRA_NEIGHBOR_LOVE[lang], ...MORE_NEIGHBOR_LOVE[lang]];
-  const combinedWorkPool = [...EXTRA_STEWARDSHIP_WORK[lang], ...MORE_STEWARDSHIP_WORK[lang]];
+  const combinedNeighborPool = [
+    ...EXTRA_NEIGHBOR_LOVE[lang],
+    ...MORE_NEIGHBOR_LOVE[lang],
+    ...WAVE2_NEIGHBOR_LOVE[lang],
+  ];
+  const combinedWorkPool = [
+    ...EXTRA_STEWARDSHIP_WORK[lang],
+    ...MORE_STEWARDSHIP_WORK[lang],
+    ...WAVE2_STEWARDSHIP_WORK[lang],
+  ];
   const relationshipWisdom =
-    (seed >>> 2) % 3 !== 0
+    (seed >>> 2) % 4 !== 0
       ? combinedNeighborPool[Math.abs(seed * 5 + 13) % combinedNeighborPool.length]
       : relSrc.relationshipWisdom;
   const workWisdom =
-    (seed >>> 3) % 3 !== 0
+    (seed >>> 3) % 4 !== 0
       ? combinedWorkPool[Math.abs((seed >>> 1) * 7 + 17) % combinedWorkPool.length]
       : workSrc.workWisdom;
 

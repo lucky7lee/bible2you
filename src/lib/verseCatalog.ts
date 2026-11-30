@@ -3,6 +3,7 @@ import {
   CatalogVerseEntry,
   expandCompactVerse,
   expandSpanishVerse,
+  expandTriLangVerse,
   SpanishVerseSeed,
 } from './verseTypes';
 import { EXTRA_REST_JOY_VERSES } from './versesRestJoy';
@@ -11,6 +12,9 @@ import { EXTRA_LOVE_PEACE_VERSES } from './versesLovePeace';
 import { VERSES_ES_PART1 } from './versesEsPart1';
 import { VERSES_ES_PART2 } from './versesEsPart2';
 import { VERSES_ES_PART3 } from './versesEsPart3';
+import { WAVE2_REST_JOY } from './versesWave2Part1';
+import { WAVE2_COURAGE_WISDOM } from './versesWave2Part2';
+import { WAVE2_LOVE_PEACE } from './versesWave2Part3';
 
 export type { CatalogVerseEntry };
 
@@ -1410,13 +1414,19 @@ const RAW_VERSE_CATALOG: CatalogVerseEntry[] = [
   ...EXTRA_LOVE_PEACE_VERSES.map(expandCompactVerse),
 ];
 
-export const VERSE_CATALOG: CatalogVerseEntry[] = RAW_VERSE_CATALOG.map((entry) => {
-  const esSeed = ALL_ES_VERSES[entry.id];
-  return {
-    ...entry,
-    es: esSeed ? expandSpanishVerse(esSeed) : entry.en,
-  };
-});
+// 6대 테마 × 60개 구절 = 총 360개 성경 말씀 라이브러리 (한글 + 영어 WEB + 스페인어 RV1909)
+export const VERSE_CATALOG: CatalogVerseEntry[] = [
+  ...RAW_VERSE_CATALOG.map((entry) => {
+    const esSeed = ALL_ES_VERSES[entry.id];
+    return {
+      ...entry,
+      es: esSeed ? expandSpanishVerse(esSeed) : entry.en,
+    };
+  }),
+  ...WAVE2_REST_JOY.map(expandTriLangVerse),
+  ...WAVE2_COURAGE_WISDOM.map(expandTriLangVerse),
+  ...WAVE2_LOVE_PEACE.map(expandTriLangVerse),
+];
 
 export function getVersesByMood(mood: FaceMetrics['dominantMood']): CatalogVerseEntry[] {
   return VERSE_CATALOG.filter((v) => v.mood === mood);
