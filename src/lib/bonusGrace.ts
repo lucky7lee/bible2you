@@ -12,6 +12,13 @@ import {
   TEMPERAMENT_DEEP_INSIGHT,
   TIME_RHYTHM_POOLS,
 } from './bonusDeepPools';
+import {
+  EXTRA_BIBLICAL_FIGURES,
+  EXTRA_HIDDEN_HEART,
+  EXTRA_TIME_RHYTHM,
+  MORE_NEIGHBOR_LOVE,
+  MORE_STEWARDSHIP_WORK,
+} from './bonusExtraVariety';
 
 const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   rest: {
@@ -323,12 +330,22 @@ export function getBonusGraceData(
   const birthEl = providence?.birthElement || 'wood';
   const rhythm = providence?.rhythmType || 'harmony';
   const timePool = TIME_RHYTHM_POOLS[lang];
+  const extraTimePool = EXTRA_TIME_RHYTHM[lang];
+  const allMorning = [...timePool.morning, ...extraTimePool.morning];
+  const allAfternoon = [...timePool.afternoon, ...extraTimePool.afternoon];
+  const allEvening = [...timePool.evening, ...extraTimePool.evening];
   const timeRhythm = {
-    morning: timePool.morning[Math.abs(seed + 3) % timePool.morning.length],
-    afternoon: timePool.afternoon[Math.abs((seed >>> 2) + 7) % timePool.afternoon.length],
-    evening: timePool.evening[Math.abs((seed >>> 4) + 11) % timePool.evening.length],
+    morning: allMorning[Math.abs(seed + 3) % allMorning.length],
+    afternoon: allAfternoon[Math.abs((seed >>> 2) + 7) % allAfternoon.length],
+    evening: allEvening[Math.abs((seed >>> 4) + 11) % allEvening.length],
   };
-  const temperamentDeepInsight = TEMPERAMENT_DEEP_INSIGHT[lang][birthEl][rhythm];
+
+  const hiddenHeartOptions = [
+    TEMPERAMENT_DEEP_INSIGHT[lang][birthEl][rhythm],
+    EXTRA_HIDDEN_HEART[lang][birthEl][rhythm],
+  ];
+  const temperamentDeepInsight =
+    hiddenHeartOptions[Math.abs((seed >>> 1) + 5) % hiddenHeartOptions.length];
 
   if (seed === 0) {
     return {
@@ -338,11 +355,16 @@ export function getBonusGraceData(
     };
   }
 
-  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 이웃사랑·청지기 풀 교차 조합
+  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 15인물 + 확장 60 이웃사랑·일터 풀 다층 교차 조합
   const pickFromMood = (offset: number): BonusGraceData =>
     moodList[Math.abs(seed + offset) % moodList.length];
   const pickFromAll = (shift: number, mult: number): BonusGraceData =>
     allSets[Math.abs((seed >>> shift) * mult + offsetPrime(shift)) % allSets.length];
+
+  const extraFigures = EXTRA_BIBLICAL_FIGURES[lang];
+  const useExtraFigure = (seed >>> 2) % 3 === 0;
+  const pickedExtraFigure =
+    extraFigures[Math.abs((seed >>> 3) * 7 + 13) % extraFigures.length];
 
   const verseSrc = seed % 3 === 0 ? pickFromAll(1, 7) : pickFromMood(0);
   const figureSrc = (seed >>> 1) % 3 === 0 ? pickFromAll(2, 5) : pickFromMood(1);
@@ -352,22 +374,22 @@ export function getBonusGraceData(
   const tipSrc = (seed >>> 4) % 2 === 0 ? pickFromMood(2) : pickFromAll(2, 19);
   const prayerSrc = (seed >>> 5) % 3 === 0 ? pickFromAll(6, 23) : pickFromMood(3);
 
-  const extraNeighborPool = EXTRA_NEIGHBOR_LOVE[lang];
-  const extraWorkPool = EXTRA_STEWARDSHIP_WORK[lang];
+  const combinedNeighborPool = [...EXTRA_NEIGHBOR_LOVE[lang], ...MORE_NEIGHBOR_LOVE[lang]];
+  const combinedWorkPool = [...EXTRA_STEWARDSHIP_WORK[lang], ...MORE_STEWARDSHIP_WORK[lang]];
   const relationshipWisdom =
-    (seed >>> 2) % 2 === 0
-      ? extraNeighborPool[Math.abs(seed + 13) % extraNeighborPool.length]
+    (seed >>> 2) % 3 !== 0
+      ? combinedNeighborPool[Math.abs(seed * 5 + 13) % combinedNeighborPool.length]
       : relSrc.relationshipWisdom;
   const workWisdom =
-    (seed >>> 3) % 2 === 0
-      ? extraWorkPool[Math.abs((seed >>> 1) + 17) % extraWorkPool.length]
+    (seed >>> 3) % 3 !== 0
+      ? combinedWorkPool[Math.abs((seed >>> 1) * 7 + 17) % combinedWorkPool.length]
       : workSrc.workWisdom;
 
   return {
-    companionVerseRef: verseSrc.companionVerseRef,
-    companionVerseText: verseSrc.companionVerseText,
-    biblicalFigureName: figureSrc.biblicalFigureName,
-    biblicalFigureStory: figureSrc.biblicalFigureStory,
+    companionVerseRef: useExtraFigure ? pickedExtraFigure.verseRef : verseSrc.companionVerseRef,
+    companionVerseText: useExtraFigure ? pickedExtraFigure.verseText : verseSrc.companionVerseText,
+    biblicalFigureName: useExtraFigure ? pickedExtraFigure.name : figureSrc.biblicalFigureName,
+    biblicalFigureStory: useExtraFigure ? pickedExtraFigure.story : figureSrc.biblicalFigureStory,
     temperamentDeepInsight,
     timeRhythm,
     relationshipWisdom,

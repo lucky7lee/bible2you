@@ -5,6 +5,13 @@ import {
   GraceColorInfo,
   Language,
 } from '../types/bible';
+import {
+  EXTRA_ANCHORS,
+  EXTRA_GRACE_COLORS,
+  EXTRA_HEART_CLIMATE_KO,
+  EXTRA_WEATHER_TITLES,
+  ROTATING_SKY_REFLECTIONS,
+} from './providenceExpandedData';
 
 // =========================================================================
 // 내부 계산 엔진: 실제 생년월일 일간(오행), 오늘 일진(오행), 상생·상극 관계,
@@ -134,7 +141,7 @@ const WEATHER_TITLES: Record<Language, Record<DailyRhythmType, string[]>> = {
 const HEART_CLIMATE_KO: Record<FiveElement, Record<DailyRhythmType, string>> = {
   wood: {
     support: '하나님께서 심어주신 생명력 넘치는 봄바람 같은 기질 위에, 오늘은 마른 땅을 적시는 단비처럼 위로와 새 힘이 넉넉히 채워지는 흐름입니다. 감사함으로 이 에너지를 받아 누려 보세요.',
-    harmony: '타고난 성장과 도전의 마음이 오늘의 차분한 흐름과 나란히 호흡하는 날입니다. 서두르지 않고 계획한 일들을 하나씩 성실히 이어갈 때 기분 좋은 진전이 열립니다.',
+    harmony: '하나님께서 주신 성장과 도전의 마음이 오늘의 차분한 흐름과 나란히 호흡하는 날입니다. 서두르지 않고 계획한 일들을 하나씩 성실히 이어갈 때 기분 좋은 진전이 열립니다.',
     express: '마음속에 자라난 선한 아이디어와 따뜻한 격려를 주변으로 흘려보내기 좋은 날입니다. 다만 열정이 넘쳐 조금 바빠질 수 있으니 중간중간 숨을 고르며 평안을 지키세요.',
     refine: '새로운 시도를 향한 마음이 크지만, 오늘은 가지를 단정히 다듬듯 우선순위를 정리할 때 더 큰 열매가 맺힙니다. 꼭 필요한 핵심 일에 집중하며 지혜를 구해 보세요.',
     growth: '예상과 다른 속도에 마음이 잠시 흔들릴 수 있지만, 바람을 맞으며 나무뿌리가 깊어지듯 주님 안에서 내면이 한층 단단해지는 성숙의 시간입니다.',
@@ -417,25 +424,45 @@ export function buildCreationProvidence(
   const rhythmType = computeDailyRhythm(birthElement, todayElement);
   const constellationIndex = getConstellationIndex(bMonth, bDay);
 
-  const weatherPool = WEATHER_TITLES[lang][rhythmType];
+  const weatherPool = [
+    ...WEATHER_TITLES[lang][rhythmType],
+    ...EXTRA_WEATHER_TITLES[lang][rhythmType],
+  ];
   const spiritualWeatherTitle = weatherPool[Math.abs(seed + todayGanji) % weatherPool.length];
   const temperamentBadge = TEMPERAMENT_BADGE[lang][birthElement];
 
-  const heartClimateSummary =
-    lang === 'es'
-      ? HEART_CLIMATE_ES[birthElement][rhythmType]
-      : lang === 'en'
-      ? HEART_CLIMATE_EN[birthElement][rhythmType]
-      : HEART_CLIMATE_KO[birthElement][rhythmType];
+  let heartClimateSummary: string;
+  if (lang === 'es') {
+    heartClimateSummary = HEART_CLIMATE_ES[birthElement][rhythmType];
+  } else if (lang === 'en') {
+    heartClimateSummary = HEART_CLIMATE_EN[birthElement][rhythmType];
+  } else {
+    const koHeartOptions = [
+      HEART_CLIMATE_KO[birthElement][rhythmType],
+      ...EXTRA_HEART_CLIMATE_KO[birthElement][rhythmType],
+    ];
+    heartClimateSummary = koHeartOptions[Math.abs((seed >>> 1) + todayGanji) % koHeartOptions.length];
+  }
 
-  const skyList = lang === 'es' ? NIGHT_SKY_ES : lang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
-  const sky = skyList[constellationIndex % skyList.length];
+  // 생일 계절별 창조 묵상 + 시편/성경 별 묵상 로테이션 (같은 생일 사용자도 매일 새로운 창조 묵상!)
+  const baseSkyList = lang === 'es' ? NIGHT_SKY_ES : lang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
+  const rotatingSkyList = ROTATING_SKY_REFLECTIONS[lang];
+  const sky =
+    (seed + todayGanji) % 4 === 0
+      ? baseSkyList[constellationIndex % baseSkyList.length]
+      : rotatingSkyList[Math.abs(seed + todayGanji * 5 + constellationIndex) % rotatingSkyList.length];
 
-  const colorList = lang === 'es' ? GRACE_COLORS_ES : lang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO;
+  const colorList = [
+    ...(lang === 'es' ? GRACE_COLORS_ES : lang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO),
+    ...EXTRA_GRACE_COLORS[lang],
+  ];
   const graceColor = colorList[Math.abs(seed + todayGanji * 3) % colorList.length];
 
-  const anchorList = lang === 'es' ? ANCHORS_ES : lang === 'en' ? ANCHORS_EN : ANCHORS_KO;
-  const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji) % anchorList.length];
+  const anchorList = [
+    ...(lang === 'es' ? ANCHORS_ES : lang === 'en' ? ANCHORS_EN : ANCHORS_KO),
+    ...EXTRA_ANCHORS[lang],
+  ];
+  const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji * 7) % anchorList.length];
 
   const verseConnectionLine =
     lang === 'es'

@@ -113,7 +113,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 >
                   <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
                   <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
-                  <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                  <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
                 </select>
               </div>
 
