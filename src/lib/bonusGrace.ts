@@ -26,6 +26,16 @@ import {
   WAVE2_TIME_RHYTHM,
 } from './bonusWave2';
 import { WAVE2_BIBLICAL_FIGURES } from './bonusWave2Figures';
+import {
+  WAVE3_HIDDEN_HEART,
+  WAVE3_TIME_RHYTHM,
+} from './bonusWave3TimeHidden';
+import {
+  WAVE3_NEIGHBOR_LOVE,
+  WAVE3_STEWARDSHIP_WORK,
+} from './bonusWave3NeighborWork';
+import { WAVE3_BIBLICAL_FIGURES_OT } from './bonusWave3FiguresOT';
+import { WAVE3_BIBLICAL_FIGURES_NT } from './bonusWave3FiguresNT';
 
 const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   rest: {
@@ -339,9 +349,25 @@ export function getBonusGraceData(
   const timePool = TIME_RHYTHM_POOLS[lang];
   const extraTimePool = EXTRA_TIME_RHYTHM[lang];
   const wave2TimePool = WAVE2_TIME_RHYTHM[lang];
-  const allMorning = [...timePool.morning, ...extraTimePool.morning, ...wave2TimePool.morning];
-  const allAfternoon = [...timePool.afternoon, ...extraTimePool.afternoon, ...wave2TimePool.afternoon];
-  const allEvening = [...timePool.evening, ...extraTimePool.evening, ...wave2TimePool.evening];
+  const wave3TimePool = WAVE3_TIME_RHYTHM[lang];
+  const allMorning = [
+    ...timePool.morning,
+    ...extraTimePool.morning,
+    ...wave2TimePool.morning,
+    ...wave3TimePool.morning,
+  ];
+  const allAfternoon = [
+    ...timePool.afternoon,
+    ...extraTimePool.afternoon,
+    ...wave2TimePool.afternoon,
+    ...wave3TimePool.afternoon,
+  ];
+  const allEvening = [
+    ...timePool.evening,
+    ...extraTimePool.evening,
+    ...wave2TimePool.evening,
+    ...wave3TimePool.evening,
+  ];
   const timeRhythm = {
     morning: allMorning[Math.abs(seed + 3) % allMorning.length],
     afternoon: allAfternoon[Math.abs((seed >>> 2) + 7) % allAfternoon.length],
@@ -352,6 +378,7 @@ export function getBonusGraceData(
     TEMPERAMENT_DEEP_INSIGHT[lang][birthEl][rhythm],
     EXTRA_HIDDEN_HEART[lang][birthEl][rhythm],
     ...WAVE2_HIDDEN_HEART[lang][birthEl][rhythm],
+    ...WAVE3_HIDDEN_HEART[lang][birthEl][rhythm],
   ];
   const temperamentDeepInsight =
     hiddenHeartOptions[Math.abs((seed >>> 1) + 5) % hiddenHeartOptions.length];
@@ -364,14 +391,19 @@ export function getBonusGraceData(
     };
   }
 
-  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 60인물(총 90명) + 확장 120 이웃사랑·일터 풀 다층 교차 조합
+  // 시드 기반으로 동일 테마 5세트 + 전체 30세트 + 확장 240인물(총 270명) + 확장 360 이웃사랑·일터 풀 다층 교차 조합
   const pickFromMood = (offset: number): BonusGraceData =>
     moodList[Math.abs(seed + offset) % moodList.length];
   const pickFromAll = (shift: number, mult: number): BonusGraceData =>
     allSets[Math.abs((seed >>> shift) * mult + offsetPrime(shift)) % allSets.length];
 
-  const allExtraFigures = [...EXTRA_BIBLICAL_FIGURES[lang], ...WAVE2_BIBLICAL_FIGURES[lang]];
-  const useExtraFigure = (seed >>> 2) % 3 !== 0; // 60 extra : 30 base = 2:1 균등 분포 (총 90명)
+  const allExtraFigures = [
+    ...EXTRA_BIBLICAL_FIGURES[lang],
+    ...WAVE2_BIBLICAL_FIGURES[lang],
+    ...WAVE3_BIBLICAL_FIGURES_OT[lang],
+    ...WAVE3_BIBLICAL_FIGURES_NT[lang],
+  ];
+  const useExtraFigure = (seed >>> 2) % 9 !== 0; // 240 extra : 30 base = 8:1 균등 분포 (총 270명)
   const pickedExtraFigure =
     allExtraFigures[Math.abs((seed >>> 3) * 7 + 13) % allExtraFigures.length];
 
@@ -387,18 +419,20 @@ export function getBonusGraceData(
     ...EXTRA_NEIGHBOR_LOVE[lang],
     ...MORE_NEIGHBOR_LOVE[lang],
     ...WAVE2_NEIGHBOR_LOVE[lang],
+    ...WAVE3_NEIGHBOR_LOVE[lang],
   ];
   const combinedWorkPool = [
     ...EXTRA_STEWARDSHIP_WORK[lang],
     ...MORE_STEWARDSHIP_WORK[lang],
     ...WAVE2_STEWARDSHIP_WORK[lang],
+    ...WAVE3_STEWARDSHIP_WORK[lang],
   ];
   const relationshipWisdom =
-    (seed >>> 2) % 4 !== 0
+    (seed >>> 2) % 12 !== 0
       ? combinedNeighborPool[Math.abs(seed * 5 + 13) % combinedNeighborPool.length]
       : relSrc.relationshipWisdom;
   const workWisdom =
-    (seed >>> 3) % 4 !== 0
+    (seed >>> 3) % 12 !== 0
       ? combinedWorkPool[Math.abs((seed >>> 1) * 7 + 17) % combinedWorkPool.length]
       : workSrc.workWisdom;
 

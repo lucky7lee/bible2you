@@ -19,6 +19,15 @@ import {
   WAVE2_SKY_REFLECTIONS,
   WAVE2_WEATHER_TITLES,
 } from './providenceWave2';
+import {
+  WAVE3_HEART_CLIMATE,
+  WAVE3_WEATHER_TITLES,
+} from './providenceWave3TitlesClimate';
+import { WAVE3_SKY_REFLECTIONS } from './providenceWave3Sky';
+import {
+  WAVE3_ANCHORS,
+  WAVE3_GRACE_COLORS,
+} from './providenceWave3ColorsAnchors';
 
 // =========================================================================
 // 내부 계산 엔진: 실제 생년월일 일간(오행), 오늘 일진(오행), 상생·상극 관계,
@@ -435,6 +444,7 @@ export function buildCreationProvidence(
     ...WEATHER_TITLES[lang][rhythmType],
     ...EXTRA_WEATHER_TITLES[lang][rhythmType],
     ...WAVE2_WEATHER_TITLES[lang][rhythmType],
+    ...WAVE3_WEATHER_TITLES[lang][rhythmType],
   ];
   const spiritualWeatherTitle = weatherPool[Math.abs(seed + todayGanji) % weatherPool.length];
   const temperamentBadge = TEMPERAMENT_BADGE[lang][birthElement];
@@ -444,12 +454,14 @@ export function buildCreationProvidence(
     const esHeartOptions = [
       HEART_CLIMATE_ES[birthElement][rhythmType],
       ...WAVE2_HEART_CLIMATE.es[birthElement][rhythmType],
+      ...WAVE3_HEART_CLIMATE.es[birthElement][rhythmType],
     ];
     heartClimateSummary = esHeartOptions[Math.abs((seed >>> 1) + todayGanji) % esHeartOptions.length];
   } else if (lang === 'en') {
     const enHeartOptions = [
       HEART_CLIMATE_EN[birthElement][rhythmType],
       ...WAVE2_HEART_CLIMATE.en[birthElement][rhythmType],
+      ...WAVE3_HEART_CLIMATE.en[birthElement][rhythmType],
     ];
     heartClimateSummary = enHeartOptions[Math.abs((seed >>> 1) + todayGanji) % enHeartOptions.length];
   } else {
@@ -457,15 +469,20 @@ export function buildCreationProvidence(
       HEART_CLIMATE_KO[birthElement][rhythmType],
       ...EXTRA_HEART_CLIMATE_KO[birthElement][rhythmType],
       ...WAVE2_HEART_CLIMATE.ko[birthElement][rhythmType],
+      ...WAVE3_HEART_CLIMATE.ko[birthElement][rhythmType],
     ];
     heartClimateSummary = koHeartOptions[Math.abs((seed >>> 1) + todayGanji) % koHeartOptions.length];
   }
 
-  // 생일 계절별 창조 묵상(12) + 시편/성경 별 묵상 로테이션(36) = 총 48종 (매일 새로운 창조 묵상!)
+  // 생일 계절별 창조 묵상(12) + 시편/성경 별·창조 묵상 로테이션(228) = 총 240종 (매일 새로운 창조 묵상!)
   const baseSkyList = lang === 'es' ? NIGHT_SKY_ES : lang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
-  const rotatingSkyList = [...ROTATING_SKY_REFLECTIONS[lang], ...WAVE2_SKY_REFLECTIONS[lang]];
+  const rotatingSkyList = [
+    ...ROTATING_SKY_REFLECTIONS[lang],
+    ...WAVE2_SKY_REFLECTIONS[lang],
+    ...WAVE3_SKY_REFLECTIONS[lang],
+  ];
   const sky =
-    (seed + todayGanji) % 5 === 0
+    (seed + todayGanji) % 20 === 0
       ? baseSkyList[constellationIndex % baseSkyList.length]
       : rotatingSkyList[Math.abs(seed + todayGanji * 5 + constellationIndex) % rotatingSkyList.length];
 
@@ -473,6 +490,7 @@ export function buildCreationProvidence(
     ...(lang === 'es' ? GRACE_COLORS_ES : lang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO),
     ...EXTRA_GRACE_COLORS[lang],
     ...WAVE2_GRACE_COLORS[lang],
+    ...WAVE3_GRACE_COLORS[lang],
   ];
   const graceColor = colorList[Math.abs(seed + todayGanji * 3) % colorList.length];
 
@@ -480,6 +498,7 @@ export function buildCreationProvidence(
     ...(lang === 'es' ? ANCHORS_ES : lang === 'en' ? ANCHORS_EN : ANCHORS_KO),
     ...EXTRA_ANCHORS[lang],
     ...WAVE2_ANCHORS[lang],
+    ...WAVE3_ANCHORS[lang],
   ];
   const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji * 7) % anchorList.length];
 

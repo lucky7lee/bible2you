@@ -74,9 +74,39 @@ import {
   WAVE2_READING_ES,
   WAVE2_READING_KO,
 } from './poolsWave2Extras';
+import {
+  buildWave3FaceMoodTemplates,
+  buildWave3SkipOpenings,
+} from './faceTemplatesWave3';
+import {
+  WAVE3_CORE_MISSIONS_EN,
+  WAVE3_CORE_MISSIONS_ES,
+  WAVE3_CORE_MISSIONS_KO,
+  WAVE3_QUESTIONS_EN,
+  WAVE3_QUESTIONS_ES,
+  WAVE3_QUESTIONS_KO,
+} from './poolsWave3QA';
+import {
+  WAVE3_ACTION_POOL_EN,
+  WAVE3_ACTION_POOL_ES,
+  WAVE3_ACTION_POOL_KO,
+} from './poolsWave3Actions';
+import {
+  WAVE3_PRAISE_EN,
+  WAVE3_PRAISE_ES,
+  WAVE3_PRAISE_KO,
+} from './poolsWave3Praise';
+import {
+  WAVE3_HABIT_EN,
+  WAVE3_HABIT_ES,
+  WAVE3_HABIT_KO,
+  WAVE3_READING_EN,
+  WAVE3_READING_ES,
+  WAVE3_READING_KO,
+} from './poolsWave3HabitsReadings';
 
 const RECENT_VERSES_KEY = 'daybible2u_recent_verses_v2';
-const ANTI_REPEAT_DAYS = 120;
+const ANTI_REPEAT_DAYS = 240;
 
 interface RecentVerseRecord {
   dateKey: string;
@@ -357,6 +387,7 @@ export function buildPersonalizedDiagnosis(
         `Hoy es un buen día para descansar en la fidelidad del Señor mientras sirves en ${roleMsg}.`,
         `Dios camina fielmente al lado de ${displayName} en esta temporada de ${lifeStage.stage.toLowerCase()}.`,
         `Que esta palabra diaria fortalezca tu ánimo y llene de paz ${roleMsg}.`,
+        ...buildWave3SkipOpenings('es', displayName, lifeStage.age, roleMsg, lifeStage.stage),
       ];
       return `${openingsEs[seed % openingsEs.length]} ${lifeStage.stageMessage}`;
     }
@@ -375,6 +406,7 @@ export function buildPersonalizedDiagnosis(
         `Today is a fresh invitation to lean on God’s faithfulness as you walk in ${roleMsg}.`,
         `The Good Shepherd walks closely beside ${displayName} throughout this ${lifeStage.stage.toLowerCase()} season.`,
         `May today’s word steady your heart and fill ${roleMsg} with calm joy.`,
+        ...buildWave3SkipOpenings('en', displayName, lifeStage.age, roleMsg, lifeStage.stage),
       ];
       return `${openings[seed % openings.length]} ${lifeStage.stageMessage}`;
     }
@@ -392,6 +424,7 @@ export function buildPersonalizedDiagnosis(
       `어제보다 더 평안한 오늘을 기대하며, ${displayName}의 ${roleMsg} 가운데 선한 열매가 맺히길 축복합니다.`,
       `선한 목자 되신 주님께서 ${displayName}(${lifeStage.stage}, 만 ${lifeStage.age}세)의 ${josa(roleMsg, '을를')} 친히 인도해 주실 복된 아침입니다.`,
       `오늘 하루 ${displayName}이 서 있는 모든 자리와 ${roleMsg} 위에 하나님의 샬롬과 기쁨이 가득하길 기도합니다.`,
+      ...buildWave3SkipOpenings('ko', displayName, lifeStage.age, roleMsg, lifeStage.stage),
     ];
     return `${openingsKo[seed % openingsKo.length]} ${lifeStage.stageMessage}`;
   }
@@ -481,8 +514,13 @@ export function buildPersonalizedDiagnosis(
       ],
     };
 
-    const optionsEs = moodTailEs[metrics.dominantMood] || moodTailEs.peace;
-    return optionsEs[(seed >> 2) % optionsEs.length];
+    const wave3Es = buildWave3FaceMoodTemplates('es', displayName, f1, f2, roleMsg);
+    const moodKey = metrics.dominantMood || 'peace';
+    const optionsEs = [
+      ...(moodTailEs[moodKey] || moodTailEs.peace),
+      ...(wave3Es[moodKey] || wave3Es.peace),
+    ];
+    return optionsEs[(seed >>> 2) % optionsEs.length];
   }
 
   if (lang === 'en') {
@@ -561,8 +599,13 @@ export function buildPersonalizedDiagnosis(
       ],
     };
 
-    const options = moodTail[metrics.dominantMood] || moodTail.peace;
-    return options[(seed >> 2) % options.length];
+    const wave3En = buildWave3FaceMoodTemplates('en', displayName, f1, f2, roleMsg);
+    const moodKey = metrics.dominantMood || 'peace';
+    const options = [
+      ...(moodTail[moodKey] || moodTail.peace),
+      ...(wave3En[moodKey] || wave3En.peace),
+    ];
+    return options[(seed >>> 2) % options.length];
   }
 
   // 한국어: 자연스럽고 다정한 현대어 이목구비 + 표정 + 직분 조합 (테마당 8종 × 6테마 = 48종!)
@@ -641,12 +684,17 @@ export function buildPersonalizedDiagnosis(
     ],
   };
 
-  const optionsKo = moodTailKo[metrics.dominantMood] || moodTailKo.peace;
-  return optionsKo[(seed >> 2) % optionsKo.length];
+  const wave3Ko = buildWave3FaceMoodTemplates('ko', displayName, f1, f2, roleMsg);
+  const moodKeyKo = metrics.dominantMood || 'peace';
+  const optionsKo = [
+    ...(moodTailKo[moodKeyKo] || moodTailKo.peace),
+    ...(wave3Ko[moodKeyKo] || wave3Ko.peace),
+  ];
+  return optionsKo[(seed >>> 2) % optionsKo.length];
 }
 
 // =========================================================================
-// 4. 대규모 묵상 질문 풀 (2배 확장: 300개 중 매일 중복 없이 3개 조합)
+// 4. 대규모 묵상 질문 풀 (Wave 3 2배 확장: 600개 중 매일 중복 없이 3개 조합)
 // =========================================================================
 export function pickDailyQuestions(
   mood: FaceMetrics['dominantMood'],
@@ -655,10 +703,10 @@ export function pickDailyQuestions(
 ): string[] {
   const pool =
     lang === 'es'
-      ? [...QUESTIONS_ES[mood], ...WAVE2_QUESTIONS_ES[mood]]
+      ? [...QUESTIONS_ES[mood], ...WAVE2_QUESTIONS_ES[mood], ...WAVE3_QUESTIONS_ES[mood]]
       : lang === 'en'
-      ? [...QUESTIONS_EN[mood], ...WAVE2_QUESTIONS_EN[mood]]
-      : [...QUESTIONS_KO[mood], ...WAVE2_QUESTIONS_KO[mood]];
+      ? [...QUESTIONS_EN[mood], ...WAVE2_QUESTIONS_EN[mood], ...WAVE3_QUESTIONS_EN[mood]]
+      : [...QUESTIONS_KO[mood], ...WAVE2_QUESTIONS_KO[mood], ...WAVE3_QUESTIONS_KO[mood]];
   const result: string[] = [];
   const used = new Set<number>();
   const stride = (seed % 7) + 3; // 3~9 사이의 서로소 간격으로 매일 다른 조합
@@ -675,7 +723,7 @@ export function pickDailyQuestions(
 }
 
 // =========================================================================
-// 5. 대규모 실천 과제 풀 (2배 확장: 핵심 미션 180개 + 일상 과제 150개 중 3개 조합)
+// 5. 대규모 실천 과제 풀 (Wave 3 확장: 핵심 미션 360개 + 일상 과제 450개 중 3개 조합)
 // =========================================================================
 export function pickDailyActions(
   mood: FaceMetrics['dominantMood'],
@@ -684,18 +732,18 @@ export function pickDailyActions(
 ): { coreMission: string; items: DailyActionItem[] } {
   const missions =
     lang === 'es'
-      ? [...CORE_MISSIONS_ES[mood], ...WAVE2_CORE_MISSIONS_ES[mood]]
+      ? [...CORE_MISSIONS_ES[mood], ...WAVE2_CORE_MISSIONS_ES[mood], ...WAVE3_CORE_MISSIONS_ES[mood]]
       : lang === 'en'
-      ? [...CORE_MISSIONS_EN[mood], ...WAVE2_CORE_MISSIONS_EN[mood]]
-      : [...CORE_MISSIONS_KO[mood], ...WAVE2_CORE_MISSIONS_KO[mood]];
+      ? [...CORE_MISSIONS_EN[mood], ...WAVE2_CORE_MISSIONS_EN[mood], ...WAVE3_CORE_MISSIONS_EN[mood]]
+      : [...CORE_MISSIONS_KO[mood], ...WAVE2_CORE_MISSIONS_KO[mood], ...WAVE3_CORE_MISSIONS_KO[mood]];
   const coreMission = missions[(seed >>> 1) % missions.length];
 
   const pool =
     lang === 'es'
-      ? [...ACTION_POOL_ES, ...WAVE2_ACTION_POOL_ES]
+      ? [...ACTION_POOL_ES, ...WAVE2_ACTION_POOL_ES, ...WAVE3_ACTION_POOL_ES]
       : lang === 'en'
-      ? [...ACTION_POOL_EN, ...WAVE2_ACTION_POOL_EN]
-      : [...ACTION_POOL_KO, ...WAVE2_ACTION_POOL_KO];
+      ? [...ACTION_POOL_EN, ...WAVE2_ACTION_POOL_EN, ...WAVE3_ACTION_POOL_EN]
+      : [...ACTION_POOL_KO, ...WAVE2_ACTION_POOL_KO, ...WAVE3_ACTION_POOL_KO];
   const chosen: DailyActionItem[] = [];
   const usedIdx = new Set<number>();
   const stride = ((seed >>> 3) % 11) + 7; // 7~17 간격으로 매일 새로운 3가지 조합
@@ -771,7 +819,7 @@ export function buildPersonalizedPrayer(
 }
 
 // =========================================================================
-// 7. 추천 찬양 (120곡), 영적 습관 (120개), 추천 성경 읽기 (140개) 풀 (2배 확장)
+// 7. 추천 찬양 (360곡), 영적 습관 (360개), 추천 성경 읽기 (420개) 풀 (Wave 3 3배 확장)
 // =========================================================================
 export function pickDailyExtras(seed: number, lang: Language): {
   praise: RecommendedPraise;
@@ -780,22 +828,22 @@ export function pickDailyExtras(seed: number, lang: Language): {
 } {
   const praises =
     lang === 'es'
-      ? [...PRAISE_POOL_ES, ...WAVE2_PRAISE_ES]
+      ? [...PRAISE_POOL_ES, ...WAVE2_PRAISE_ES, ...WAVE3_PRAISE_ES]
       : lang === 'en'
-      ? [...PRAISE_POOL_EN, ...WAVE2_PRAISE_EN]
-      : [...PRAISE_POOL_KO, ...WAVE2_PRAISE_KO];
+      ? [...PRAISE_POOL_EN, ...WAVE2_PRAISE_EN, ...WAVE3_PRAISE_EN]
+      : [...PRAISE_POOL_KO, ...WAVE2_PRAISE_KO, ...WAVE3_PRAISE_KO];
   const habits =
     lang === 'es'
-      ? [...HABIT_POOL_ES, ...WAVE2_HABIT_ES]
+      ? [...HABIT_POOL_ES, ...WAVE2_HABIT_ES, ...WAVE3_HABIT_ES]
       : lang === 'en'
-      ? [...HABIT_POOL_EN, ...WAVE2_HABIT_EN]
-      : [...HABIT_POOL_KO, ...WAVE2_HABIT_KO];
+      ? [...HABIT_POOL_EN, ...WAVE2_HABIT_EN, ...WAVE3_HABIT_EN]
+      : [...HABIT_POOL_KO, ...WAVE2_HABIT_KO, ...WAVE3_HABIT_KO];
   const readings =
     lang === 'es'
-      ? [...READING_POOL_ES, ...WAVE2_READING_ES]
+      ? [...READING_POOL_ES, ...WAVE2_READING_ES, ...WAVE3_READING_ES]
       : lang === 'en'
-      ? [...READING_POOL_EN, ...WAVE2_READING_EN]
-      : [...READING_POOL_KO, ...WAVE2_READING_KO];
+      ? [...READING_POOL_EN, ...WAVE2_READING_EN, ...WAVE3_READING_EN]
+      : [...READING_POOL_KO, ...WAVE2_READING_KO, ...WAVE3_READING_KO];
   return {
     praise: praises[seed % praises.length],
     habit: habits[(seed >>> 2) % habits.length],
