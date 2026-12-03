@@ -64,19 +64,21 @@ html, body {
   position: relative;
 }
 
-/* 상단 글로벌 내비 */
+/* 상단 글로벌 내비 (화면 좌우 끝까지 빈틈없는 프로스트 글래스) */
 .global-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 4px;
+  margin: 0 -14px;
+  padding: 12px 16px;
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(7, 11, 25, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(7, 11, 25, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.12);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 .brand-logo {
@@ -278,14 +280,25 @@ html, body {
 .select-input {
   width: 100%;
   height: 42px;
-  background: rgba(10, 17, 40, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 17, 40, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-sm);
   color: #ffffff;
   padding: 0 11px;
   font-size: 13.5px;
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.select-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fde68a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 12px 12px;
+  text-overflow: ellipsis;
 }
 
 .select-input option {
@@ -296,7 +309,17 @@ html, body {
 .text-input:focus,
 .select-input:focus {
   border-color: var(--gold-primary);
+  background-color: rgba(15, 25, 56, 0.98);
   box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.22);
+}
+
+@media (max-width: 350px) {
+  .form-group-row {
+    flex-wrap: wrap;
+  }
+  .form-group-row > .form-group:first-child {
+    flex: 1 1 100% !important;
+  }
 }
 
 .spin-icon {
@@ -327,11 +350,13 @@ html, body {
 }
 
 .primary-scan-button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   padding: 13px 18px;
   border-radius: var(--radius-md);
   border: none;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
   color: #0a1128;
   font-weight: 700;
   display: flex;
@@ -339,13 +364,51 @@ html, body {
   justify-content: center;
   gap: 12px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
-  transition: all 0.2s ease;
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.primary-scan-button .btn-glow {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: btnSheen 4.2s ease-in-out infinite;
+}
+
+@keyframes btnSheen {
+  0%, 72% {
+    left: -60%;
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
 }
 
 .primary-scan-button:hover {
   transform: translateY(-1px);
-  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  filter: brightness(1.04);
+  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.primary-scan-button:active,
+.view-today-button.enabled:active,
+.secondary-action-button:active,
+.demo-action-button:active,
+.reward-watch-btn:active,
+.btn-share-master:active,
+.btn-sub-nav:active,
+.amen-glow-btn:active {
+  transform: scale(0.985);
 }
 
 .btn-text-wrap {
@@ -494,8 +557,73 @@ html, body {
 }
 
 /* ==========================================================================
-   카메라 스캐너 (오늘 관상 운세 앱 100% 동일 CSS)
+   카메라 스캐너
    ========================================================================== */
+.scanner-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.scanner-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scanner-back-btn {
+  padding: 7px 13px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.scanner-back-btn:hover,
+.scanner-switch-btn:hover {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: var(--gold-border);
+  color: var(--gold-light);
+}
+
+.scanner-back-btn:active,
+.scanner-switch-btn:active {
+  transform: scale(0.96);
+}
+
+.scanner-title {
+  font-size: 13.5px;
+  color: var(--gold-light);
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scanner-switch-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
 .camera-stage {
   position: relative;
   width: 100%;
@@ -902,15 +1030,34 @@ html, body {
   font-family: var(--font-cinzel), var(--font-sans);
 }
 
-/* 한눈에 보는 6단계 빠른 목차 네비게이션 */
+/* 한눈에 보는 빠른 목차 네비게이션 (1~6 기본 + 7~11 심층 은혜) */
+.quick-nav-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .quick-nav-strip {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 5px;
 }
 
+.quick-nav-bonus-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  animation: fadeSlideUp 0.3s ease both;
+}
+
 html[lang='es'] .quick-nav-strip,
 html[lang='en'] .quick-nav-strip {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+html[lang='es'] .quick-nav-bonus-strip,
+html[lang='en'] .quick-nav-bonus-strip {
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
@@ -930,6 +1077,18 @@ html[lang='en'] .quick-nav-strip {
   text-overflow: ellipsis;
   text-align: center;
   transition: all 0.18s ease;
+}
+
+.quick-nav-pill.purple {
+  border-color: rgba(192, 132, 252, 0.34);
+  background: rgba(139, 92, 246, 0.14);
+  color: #e9d5ff;
+}
+
+.quick-nav-pill.purple:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  background: rgba(139, 92, 246, 0.26);
+  color: #ffffff;
 }
 
 @media (max-width: 375px) {
@@ -1274,6 +1433,35 @@ html[lang='en'] .quick-nav-strip {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-copy-verse {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.btn-copy-verse:hover {
+  background: rgba(251, 191, 36, 0.22);
+  border-color: var(--gold-primary);
+}
+
+.btn-copy-verse.copied {
+  background: rgba(52, 211, 153, 0.2);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
 }
 
 .testament-pill {
@@ -1402,6 +1590,21 @@ html[lang='en'] .quick-nav-strip {
 /* =========================================================================
    3. 실천 카드 세부 스타일
    ========================================================================= */
+.action-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.action-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #10b981 0%, #34d399 55%, #6ee7b7 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .core-mission-box {
   background: rgba(52, 211, 153, 0.12);
   border: 1px solid rgba(52, 211, 153, 0.25);
@@ -1733,6 +1936,19 @@ html[lang='en'] .quick-nav-strip {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 24px rgba(251, 191, 36, 0.12);
+  animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal-header {
@@ -2058,6 +2274,40 @@ html[lang='en'] .quick-nav-strip {
   font-size: 12.5px;
   font-weight: 700;
   color: #fef08a;
+}
+
+/* 결과 화면 플로팅 맨 위로 이동 버튼 */
+.floating-top-btn {
+  position: fixed;
+  right: max(16px, calc((100vw - 480px) / 2 + 16px));
+  bottom: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(15, 25, 56, 0.92);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 60;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 12px rgba(251, 191, 36, 0.22);
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+  animation: fadeSlideUp 0.25s ease both;
+}
+
+.floating-top-btn:hover {
+  background: var(--gold-primary);
+  color: #0a1128;
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.floating-top-btn:active {
+  transform: scale(0.94);
 }
 
 /* 글로벌 푸터 */

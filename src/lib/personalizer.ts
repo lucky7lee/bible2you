@@ -423,7 +423,7 @@ export function buildPersonalizedDiagnosis(
       `이 귀한 ${lifeStage.stage}(만 ${lifeStage.age}세)의 시간 속에서 ${josa(roleMsg, '을를')} 지켜가는 ${displayName}에게 주님이 따뜻한 말씀으로 다가오십니다.`,
       `어제보다 더 평안한 오늘을 기대하며, ${displayName}의 ${roleMsg} 가운데 선한 열매가 맺히길 축복합니다.`,
       `선한 목자 되신 주님께서 ${displayName}(${lifeStage.stage}, 만 ${lifeStage.age}세)의 ${josa(roleMsg, '을를')} 친히 인도해 주실 복된 아침입니다.`,
-      `오늘 하루 ${displayName}이 서 있는 모든 자리와 ${roleMsg} 위에 하나님의 샬롬과 기쁨이 가득하길 기도합니다.`,
+      `오늘 하루 ${josa(displayName, '이가')} 서 있는 모든 자리와 ${roleMsg} 위에 하나님의 샬롬과 기쁨이 가득하길 기도합니다.`,
       ...buildWave3SkipOpenings('ko', displayName, lifeStage.age, roleMsg, lifeStage.stage),
     ];
     return `${openingsKo[seed % openingsKo.length]} ${lifeStage.stageMessage}`;

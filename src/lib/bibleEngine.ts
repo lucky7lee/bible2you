@@ -108,7 +108,7 @@ export function generateLocalBibleResult(
   }_${todayKey}_${mood}_${featureSig}`;
   const seed = hashString(seedStr);
 
-  // 1. 최근 60일 중복을 피해서 180개 성경 말씀 중 오늘의 구절 선택
+  // 1. 최근 240일 중복을 피해서 720개 성경 말씀 중 오늘의 구절 선택
   const pickedEntry = pickDailyVerse(mood, seed, todayKey);
   const localized = (lang === 'es' ? pickedEntry.es : pickedEntry[lang]) || pickedEntry.en;
 

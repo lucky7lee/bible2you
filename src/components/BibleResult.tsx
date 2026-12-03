@@ -27,6 +27,8 @@ import {
   Anchor,
   Loader2,
   Lock,
+  Copy,
+  ArrowUp,
 } from 'lucide-react';
 import { BibleResultData, Language } from '../types/bible';
 import { triggerBlessingConfetti } from '../lib/confetti';
@@ -96,9 +98,29 @@ export const BibleResult: React.FC<BibleResultProps> = ({
   const [isLoadingRewardAd, setIsLoadingRewardAd] = useState(false);
   const [rewardNotice, setRewardNotice] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState(false);
+  const [copiedVerse, setCopiedVerse] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [checkedActions, setCheckedActions] = useState<Record<string, boolean>>(
     initialCheckedActions || {}
   );
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleCopyVerse = async () => {
+    try {
+      await navigator.clipboard.writeText(`📖 ${verse.reference}\n"${verse.text}"`);
+      setCopiedVerse(true);
+      setTimeout(() => setCopiedVerse(false), 2000);
+    } catch {
+      alert(t.copyFailAlert);
+    }
+  };
 
   // Android 보상형 광고 완료/취소 글로벌 콜백 등록
   useEffect(() => {
@@ -374,26 +396,47 @@ ${prayer.body}
         </div>
       </section>
 
-      {/* 한눈에 보는 6단계 빠른 목차 바 */}
-      <nav className="quick-nav-strip" aria-label="Quick navigation">
-        <button type="button" className="quick-nav-pill gold" onClick={() => scrollToSection('sec-1')}>
-          {t.nav1}
-        </button>
-        <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-2')}>
-          {t.nav2}
-        </button>
-        <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-3')}>
-          {t.nav3}
-        </button>
-        <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-4')}>
-          {t.nav4}
-        </button>
-        <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-5')}>
-          {t.nav5}
-        </button>
-        <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-6')}>
-          {t.nav6}
-        </button>
+      {/* 한눈에 보는 빠른 목차 바 (1~6 기본 + 잠금 해제 시 7~11 심층 은혜 바로가기) */}
+      <nav className="quick-nav-wrap" aria-label="Quick navigation">
+        <div className="quick-nav-strip">
+          <button type="button" className="quick-nav-pill gold" onClick={() => scrollToSection('sec-1')}>
+            {t.nav1}
+          </button>
+          <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-2')}>
+            {t.nav2}
+          </button>
+          <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-3')}>
+            {t.nav3}
+          </button>
+          <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-4')}>
+            {t.nav4}
+          </button>
+          <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-5')}>
+            {t.nav5}
+          </button>
+          <button type="button" className="quick-nav-pill" onClick={() => scrollToSection('sec-6')}>
+            {t.nav6}
+          </button>
+        </div>
+        {bonusUnlocked && (
+          <div className="quick-nav-bonus-strip">
+            <button type="button" className="quick-nav-pill purple" onClick={() => scrollToSection('sec-7')}>
+              {t.nav7}
+            </button>
+            <button type="button" className="quick-nav-pill purple" onClick={() => scrollToSection('sec-8')}>
+              {t.nav8}
+            </button>
+            <button type="button" className="quick-nav-pill purple" onClick={() => scrollToSection('sec-9')}>
+              {t.nav9}
+            </button>
+            <button type="button" className="quick-nav-pill purple" onClick={() => scrollToSection('sec-10')}>
+              {t.nav10}
+            </button>
+            <button type="button" className="quick-nav-pill gold" onClick={() => scrollToSection('sec-11')}>
+              {t.nav11}
+            </button>
+          </div>
+        )}
       </nav>
 
       {/* =========================================================================
@@ -468,6 +511,15 @@ ${prayer.body}
           <div className="verse-meta-row">
             <span className="testament-pill">{verse.testament}</span>
             <span className="verse-reference-title">{verse.reference}</span>
+            <button
+              type="button"
+              className={`btn-copy-verse ${copiedVerse ? 'copied' : ''}`}
+              onClick={handleCopyVerse}
+              aria-label={t.copyVerseBtn}
+            >
+              {copiedVerse ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedVerse ? t.copyVerseDone : t.copyVerseBtn}</span>
+            </button>
           </div>
 
           <div className="verse-theme-quote-tag">
@@ -533,6 +585,13 @@ ${prayer.body}
         </div>
 
         <div className="section-card-content">
+          <div className="action-progress-track" aria-hidden="true">
+            <div
+              className="action-progress-fill"
+              style={{ width: `${totalActions > 0 ? Math.round((completedCount / totalActions) * 100) : 0}%` }}
+            />
+          </div>
+
           <div className="core-mission-box">
             <span className="mission-tag">{t.coreMissionTag}</span>
             <p className="mission-content">{action.coreMission}</p>
@@ -544,8 +603,17 @@ ${prayer.body}
               return (
                 <div
                   key={item.id}
+                  role="checkbox"
+                  aria-checked={isDone}
+                  tabIndex={0}
                   className={`check-card ${isDone ? 'checked' : ''}`}
                   onClick={() => handleToggleAction(item.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleToggleAction(item.id);
+                    }
+                  }}
                 >
                   <div className="check-box-icon">
                     {isDone ? (
@@ -877,6 +945,18 @@ ${prayer.body}
           </button>
         </div>
       </footer>
+
+      {showBackToTop && (
+        <button
+          type="button"
+          className="floating-top-btn"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={t.backToTopLabel}
+          title={t.backToTopLabel}
+        >
+          <ArrowUp size={18} />
+        </button>
+      )}
     </div>
   );
 };

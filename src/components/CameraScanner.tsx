@@ -295,58 +295,24 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
   };
 
   return (
-    <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <section className="scanner-wrapper">
       {/* 상단 툴바 */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <button
-          type="button"
-          className="btn-ghost"
-          onClick={onCancel}
-          style={{
-            padding: '7px 12px',
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            borderRadius: 999,
-            color: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            fontSize: 12.5,
-            cursor: 'pointer',
-          }}
-        >
+      <div className="scanner-toolbar">
+        <button type="button" className="scanner-back-btn" onClick={onCancel}>
           <ArrowLeft size={16} />
           <span>{t.backBtn}</span>
         </button>
 
-        <span style={{ fontSize: 13.5, color: 'var(--gold-light)', fontWeight: 600 }}>
+        <span className="scanner-title">
           {userName ? t.scanHeaderWithUser(userName) : t.scanHeaderDefault}
         </span>
 
         <button
           type="button"
-          className="icon-btn"
+          className="scanner-switch-btn"
           onClick={() =>
             setFacingMode((prev) => (prev === 'user' ? 'environment' : 'user'))
           }
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: 999,
-            background: 'rgba(255, 255, 255, 0.08)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            color: '#ffffff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-          }}
           aria-label={t.switchCamTitle}
           title={t.switchCamTitle}
         >

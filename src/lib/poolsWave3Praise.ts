@@ -12,7 +12,7 @@ export const WAVE3_PRAISE_KO: RecommendedPraise[] = [
   { title: '성부 성자와 성령', artist: '전통 찬송가', lyricSnippet: '영원토록 변함없는 하나님을 높여드리는 경건한 찬송', theme: '경배' },
   { title: '이 천지간 만물들아', artist: '전통 찬송가', lyricSnippet: '하늘과 땅의 모든 피조물과 함께 주님을 찬송하는 노래', theme: '찬양' },
   { title: '목소리 높여서', artist: '전통 찬송가', lyricSnippet: '기쁜 목소리로 왕 되신 하나님을 힘차게 찬양하는 고백', theme: '기쁨' },
-  { title: '하늘에 가득찬 영광의 하나님', artist: '전통 찬송가', lyricSnippet: '온 우주에 충만한 주의 영광을 경외하며 부르는 찬송', theme: '경배' },
+  { title: '하늘에 가득찬 영광의 하나님', artist: '전통 찬송가', lyricSnippet: '온 하늘과 땅에 충만한 주의 영광을 경외하며 부르는 찬송', theme: '경배' },
   { title: '홀로 한 분 하나님께', artist: '전통 찬송가', lyricSnippet: '오직 참되신 하나님 한 분께만 감사와 영광을 드리는 노래', theme: '감사' },
   { title: '다 함께 주를 경배하세', artist: '전통 찬송가', lyricSnippet: '한마음으로 모여 선하신 하나님을 경배하는 기쁨의 찬송', theme: '예배' },
   { title: '영원한 하늘나라', artist: '전통 찬송가', lyricSnippet: '영원한 주의 나라와 변치 않는 통치를 높이는 찬양', theme: '소망' },
