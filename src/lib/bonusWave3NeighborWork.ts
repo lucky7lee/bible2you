@@ -1,4 +1,4 @@
-import { Language } from '../types/bible';
+import { CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜 Wave 3 대규모 확장 풀 (이웃 사랑 3배 & 일터·재정 청지기 3배)
@@ -6,7 +6,7 @@ import { Language } from '../types/bible';
 // - WAVE3_STEWARDSHIP_WORK: KO 240 + EN 240 + ES 240 (기존 120 + 240 = 언어별 360개, 정확히 3배)
 // =========================================================================
 
-export const WAVE3_NEIGHBOR_LOVE: Record<Language, string[]> = {
+export const WAVE3_NEIGHBOR_LOVE: Record<CoreLanguage, string[]> = {
   ko: [
     // 1. 부부와 가정의 사랑 (1~20)
     '배우자의 하루가 어땠는지 결과를 묻기보다 "오늘 제일 힘들었던 순간이 뭐였어?"라고 다정히 물어보세요.',
@@ -804,7 +804,7 @@ export const WAVE3_NEIGHBOR_LOVE: Record<Language, string[]> = {
   ],
 };
 
-export const WAVE3_STEWARDSHIP_WORK: Record<Language, string[]> = {
+export const WAVE3_STEWARDSHIP_WORK: Record<CoreLanguage, string[]> = {
   ko: [
     // 1. 아침의 소명과 바른 출발 (1~20)
     '업무용 컴퓨터나 공부를 열기 전 30초만 두 손을 모으고 오늘의 노동이 이웃의 유익이 되기를 기도해 보세요.',

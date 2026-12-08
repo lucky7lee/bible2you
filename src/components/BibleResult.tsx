@@ -79,13 +79,11 @@ export const BibleResult: React.FC<BibleResultProps> = ({
 
   // 이전 저장 데이터 호환용 폴백 포함
   const fallbackName =
-    lang === 'es'
-      ? user.name?.trim() || TITLE_LABELS.es[user.title || '성도']
-      : lang === 'en'
-      ? user.name?.trim() || TITLE_LABELS.en[user.title || '성도']
-      : user.name?.trim()
-      ? `${user.name.trim()} ${TITLE_LABELS.ko[user.title || '성도']}님`
-      : `${TITLE_LABELS.ko[user.title || '성도']}님`;
+    lang === 'ko'
+      ? user.name?.trim()
+        ? `${user.name.trim()} ${TITLE_LABELS.ko[user.title || '성도']}님`
+        : `${TITLE_LABELS.ko[user.title || '성도']}님`
+      : user.name?.trim() || TITLE_LABELS[lang][user.title || '성도'];
   const providence =
     data.providence || buildCreationProvidence(user.birthDate, spiritualScore, lang, fallbackName);
   const bonus =
@@ -216,87 +214,37 @@ export const BibleResult: React.FC<BibleResultProps> = ({
 
   const titleKey = user.title || '성도';
   const displayName =
-    lang === 'es'
+    lang === 'ko'
       ? user.name?.trim()
-        ? `${user.name.trim()} (${TITLE_LABELS.es[titleKey]})`
-        : TITLE_LABELS.es[titleKey]
-      : lang === 'en'
-      ? user.name?.trim()
-        ? `${user.name.trim()} (${TITLE_LABELS.en[titleKey]})`
-        : TITLE_LABELS.en[titleKey]
+        ? `${user.name.trim()} ${TITLE_LABELS.ko[titleKey]}님`
+        : `${TITLE_LABELS.ko[titleKey]}님`
       : user.name?.trim()
-      ? `${user.name.trim()} ${TITLE_LABELS.ko[titleKey]}님`
-      : `${TITLE_LABELS.ko[titleKey]}님`;
+      ? `${user.name.trim()} (${TITLE_LABELS[lang][titleKey]})`
+      : TITLE_LABELS[lang][titleKey];
 
   const expressionLabel = metrics.expressionKey
     ? EXPRESSION_LABELS[lang][metrics.expressionKey]
     : metrics.isSkippedScan
     ? EXPRESSION_LABELS[lang].skipped
-    : lang === 'es'
-    ? EXPRESSION_LABELS.es.peaceful
-    : lang === 'en'
-    ? EXPRESSION_LABELS.en.peaceful
-    : metrics.expression;
+    : lang === 'ko'
+    ? metrics.expression
+    : EXPRESSION_LABELS[lang].peaceful;
 
   // 전체 말씀 및 기도문 텍스트 클립보드 복사
   const handleCopyShare = async () => {
-    const text =
-      lang === 'es'
-        ? `[${t.appName}]
-Palabra y Oración de Hoy para ${displayName}
-
-1. ${t.sec1Title}
-📖 ${verse.reference}
-"${verse.text}"
-
-2. ${t.sec2Title}
-${meditation.reflectionText}
-
-3. ${t.sec3Title}
-${action.items.map((it, i) => `${i + 1}) ${it.title}: ${it.description}`).join('\n')}
-
-4. ${prayer.title}
-${prayer.body}
-(${t.confessionLabel}"${prayer.oneLineConfession}")
-
-5. ${t.sec5Title}
-🎵 ${christianDaily.recommendedPraise.title} (${christianDaily.recommendedPraise.artist})
-"${christianDaily.recommendedPraise.lyricSnippet}"
-
-6. ${t.sec6Title}
-🌿 ${christianDaily.spiritualHabit}
-📖 ${t.readingLabel}: ${christianDaily.readingSuggestion}
-
-- ${t.appName}: https://lucky7lee.github.io/bible2you/`
+    const introLine =
+      lang === 'fr'
+        ? `Parole et Prière du Jour pour ${displayName}`
+        : lang === 'ru'
+        ? `Слово и молитва дня для ${displayName}`
+        : lang === 'es'
+        ? `Palabra y Oración de Hoy para ${displayName}`
         : lang === 'en'
-        ? `[${t.appName}]
-Today's Word & Prayer for ${displayName}
+        ? `Today's Word & Prayer for ${displayName}`
+        : `${josa(displayName, '을를')} 위한 오늘 하루의 말씀과 기도입니다.`;
 
-1. ${t.sec1Title}
-📖 ${verse.reference}
-"${verse.text}"
-
-2. ${t.sec2Title}
-${meditation.reflectionText}
-
-3. ${t.sec3Title}
-${action.items.map((it, i) => `${i + 1}) ${it.title}: ${it.description}`).join('\n')}
-
-4. ${prayer.title}
-${prayer.body}
-(${t.confessionLabel}"${prayer.oneLineConfession}")
-
-5. ${t.sec5Title}
-🎵 ${christianDaily.recommendedPraise.title} (${christianDaily.recommendedPraise.artist})
-"${christianDaily.recommendedPraise.lyricSnippet}"
-
-6. ${t.sec6Title}
-🌿 ${christianDaily.spiritualHabit}
-📖 ${t.readingLabel}: ${christianDaily.readingSuggestion}
-
-- ${t.appName}: https://lucky7lee.github.io/bible2you/`
-        : `[${t.appName}]
-${josa(displayName, '을를')} 위한 오늘 하루의 말씀과 기도입니다.
+    const text = `[${t.appName}]
+${introLine}
 
 1. ${t.sec1Title}
 📖 ${verse.reference}
@@ -440,7 +388,50 @@ ${prayer.body}
       </nav>
 
       {/* =========================================================================
-          0-B. 오늘의 영적 기상도 (마음 날씨 · 창조 묵상 · 묵상 컬러 · 마음 쉼표)
+          1. 나에게 들려주는 오늘의 말씀 (골드 테두리 강조, 1.5배 큰 글씨)
+          ========================================================================= */}
+      <section id="sec-1" className="ordered-section-card verse-highlight-card">
+        <div className="section-header-bar">
+          <div className="section-number-badge gold">1</div>
+          <h3 className="section-title-text gold">{t.sec1Title}</h3>
+        </div>
+
+        <div className="verse-card-body">
+          <p className="verse-connection-bridge">{providence.verseConnectionLine}</p>
+
+          <div className="verse-meta-row">
+            <span className="testament-pill">{verse.testament}</span>
+            <span className="verse-reference-title">{verse.reference}</span>
+            <button
+              type="button"
+              className={`btn-copy-verse ${copiedVerse ? 'copied' : ''}`}
+              onClick={handleCopyVerse}
+              aria-label={t.copyVerseBtn}
+            >
+              {copiedVerse ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copiedVerse ? t.copyVerseDone : t.copyVerseBtn}</span>
+            </button>
+          </div>
+
+          <div className="verse-theme-quote-tag">
+            <span>
+              {t.themeLabel} {todayTheme}
+            </span>
+          </div>
+
+          <blockquote className="verse-magnified-text">
+            “{verse.text}”
+          </blockquote>
+
+          <div className="verse-meaning-box">
+            <span className="meaning-title">{t.meaningTitle}</span>
+            <p className="meaning-desc">{verse.context}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          오늘의 영적 기상도 (1번 말씀 바로 아래 배치: 마음 날씨 · 창조 묵상 · 묵상 컬러 · 마음 쉼표)
           ========================================================================= */}
       <section className="providence-card" aria-label={t.providenceHeader}>
         <div className="providence-top-row">
@@ -492,49 +483,6 @@ ${prayer.body}
             </div>
             <strong className="grace-color-name">{providence.spiritualAnchorTitle}</strong>
             <p className="providence-mini-desc">{providence.spiritualAnchorGuide}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          1. 나에게 들려주는 오늘의 말씀 (골드 테두리 강조, 1.5배 큰 글씨)
-          ========================================================================= */}
-      <section id="sec-1" className="ordered-section-card verse-highlight-card">
-        <div className="section-header-bar">
-          <div className="section-number-badge gold">1</div>
-          <h3 className="section-title-text gold">{t.sec1Title}</h3>
-        </div>
-
-        <div className="verse-card-body">
-          <p className="verse-connection-bridge">{providence.verseConnectionLine}</p>
-
-          <div className="verse-meta-row">
-            <span className="testament-pill">{verse.testament}</span>
-            <span className="verse-reference-title">{verse.reference}</span>
-            <button
-              type="button"
-              className={`btn-copy-verse ${copiedVerse ? 'copied' : ''}`}
-              onClick={handleCopyVerse}
-              aria-label={t.copyVerseBtn}
-            >
-              {copiedVerse ? <Check size={12} /> : <Copy size={12} />}
-              <span>{copiedVerse ? t.copyVerseDone : t.copyVerseBtn}</span>
-            </button>
-          </div>
-
-          <div className="verse-theme-quote-tag">
-            <span>
-              {t.themeLabel} {todayTheme}
-            </span>
-          </div>
-
-          <blockquote className="verse-magnified-text">
-            “{verse.text}”
-          </blockquote>
-
-          <div className="verse-meaning-box">
-            <span className="meaning-title">{t.meaningTitle}</span>
-            <p className="meaning-desc">{verse.context}</p>
           </div>
         </div>
       </section>

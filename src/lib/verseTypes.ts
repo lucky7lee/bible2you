@@ -15,6 +15,59 @@ export interface CatalogVerseEntry {
   ko: LocalizedVerseContent;
   en: LocalizedVerseContent;
   es?: LocalizedVerseContent;
+  fr?: LocalizedVerseContent;
+  ru?: LocalizedVerseContent;
+}
+
+export interface LocalizedVerseSeed {
+  testament: string;
+  ref: string;
+  text: string;
+  theme: string;
+  context: string;
+  reflect: string;
+  keyword: string;
+  confess: string;
+}
+
+export function expandFrenchVerse(s: LocalizedVerseSeed): LocalizedVerseContent {
+  const book = s.ref.split(' ')[0] || s.ref;
+  return {
+    themeTitle: s.theme,
+    themeSubtitle: `Une journée guidée par ${s.keyword.toLowerCase()}`,
+    verse: {
+      reference: s.ref,
+      testament: s.testament,
+      book,
+      chapter: 1,
+      verseRange: '1',
+      text: s.text,
+      context: s.context,
+      keyword: s.keyword,
+    },
+    reflectionCore: s.reflect,
+    confession: s.confess,
+  };
+}
+
+export function expandRussianVerse(s: LocalizedVerseSeed): LocalizedVerseContent {
+  const book = s.ref.split(' ')[0] || s.ref;
+  return {
+    themeTitle: s.theme,
+    themeSubtitle: `День, наполненный темой: ${s.keyword}`,
+    verse: {
+      reference: s.ref,
+      testament: s.testament,
+      book,
+      chapter: 1,
+      verseRange: '1',
+      text: s.text,
+      context: s.context,
+      keyword: s.keyword,
+    },
+    reflectionCore: s.reflect,
+    confession: s.confess,
+  };
 }
 
 export interface SpanishVerseSeed {

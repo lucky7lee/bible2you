@@ -1,4 +1,5 @@
 import {
+  CoreLanguage,
   CreationProvidenceData,
   DailyRhythmType,
   FiveElement,
@@ -28,6 +29,15 @@ import {
   WAVE3_ANCHORS,
   WAVE3_GRACE_COLORS,
 } from './providenceWave3ColorsAnchors';
+import {
+  ANCHORS_FR_RU,
+  GRACE_COLORS_FR_RU,
+  HEART_CLIMATE_FR_RU,
+  NIGHT_SKY_BASE_FR_RU,
+  NIGHT_SKY_ROTATING_FR_RU,
+  TEMPERAMENT_BADGE_FR_RU,
+  WEATHER_TITLES_FR_RU,
+} from './providenceFrRu';
 
 // =========================================================================
 // 내부 계산 엔진: 실제 생년월일 일간(오행), 오늘 일진(오행), 상생·상극 관계,
@@ -106,7 +116,7 @@ function getConstellationIndex(month: number, day: number): number {
 // =========================================================================
 // 1. 창조 기질(5가지 마음의 결) & 오늘의 리듬(5가지) = 25가지 마음 기후 해석
 // =========================================================================
-const TEMPERAMENT_BADGE: Record<Language, Record<FiveElement, string>> = {
+const TEMPERAMENT_BADGE: Record<CoreLanguage, Record<FiveElement, string>> = {
   ko: {
     wood: '봄바람 성장형',
     fire: '햇살 온기형',
@@ -130,7 +140,7 @@ const TEMPERAMENT_BADGE: Record<Language, Record<FiveElement, string>> = {
   },
 };
 
-const WEATHER_TITLES: Record<Language, Record<DailyRhythmType, string[]>> = {
+const WEATHER_TITLES: Record<CoreLanguage, Record<DailyRhythmType, string[]>> = {
   ko: {
     support: ['단비처럼 은혜가 채워지는 날', '따뜻한 햇살이 마음을 감싸는 날', '새 힘이 고요히 스며드는 날'],
     harmony: ['마음의 결이 편안히 맞닿는 날', '잔잔한 호수처럼 중심이 서는 날', '익숙한 평안이 깊어지는 날'],
@@ -440,24 +450,63 @@ export function buildCreationProvidence(
   const rhythmType = computeDailyRhythm(birthElement, todayElement);
   const constellationIndex = getConstellationIndex(bMonth, bDay);
 
+  if (lang === 'fr' || lang === 'ru') {
+    const weatherPool = WEATHER_TITLES_FR_RU[lang][rhythmType];
+    const spiritualWeatherTitle = weatherPool[Math.abs(seed + todayGanji) % weatherPool.length];
+    const temperamentBadge = TEMPERAMENT_BADGE_FR_RU[lang][birthElement];
+    const heartOptions = HEART_CLIMATE_FR_RU[lang][birthElement][rhythmType];
+    const heartClimateSummary = heartOptions[Math.abs((seed >>> 1) + todayGanji) % heartOptions.length];
+    const baseSkyList = NIGHT_SKY_BASE_FR_RU[lang];
+    const rotatingSkyList = NIGHT_SKY_ROTATING_FR_RU[lang];
+    const sky =
+      (seed + todayGanji) % 5 === 0
+        ? baseSkyList[constellationIndex % baseSkyList.length]
+        : rotatingSkyList[Math.abs(seed + todayGanji * 5 + constellationIndex) % rotatingSkyList.length];
+    const colorList = GRACE_COLORS_FR_RU[lang];
+    const graceColor = colorList[Math.abs(seed + todayGanji * 3) % colorList.length];
+    const anchorList = ANCHORS_FR_RU[lang];
+    const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji * 7) % anchorList.length];
+    const verseConnectionLine =
+      lang === 'fr'
+        ? `Aujourd’hui, dans l’élan de « ${spiritualWeatherTitle.toLowerCase()} » pour ${displayName}, cette Parole vous apporte lumière et paix.`
+        : `Сегодня, в ритме «${spiritualWeatherTitle.toLowerCase()}» для ${displayName}, это Слово Писания несёт утешение и свет.`;
+
+    return {
+      birthElement,
+      todayElement,
+      rhythmType,
+      constellationIndex,
+      spiritualWeatherTitle,
+      temperamentBadge,
+      heartClimateSummary,
+      nightSkyTitle: sky.title,
+      nightSkyMeditation: sky.body,
+      graceColor,
+      spiritualAnchorTitle: anchor.title,
+      spiritualAnchorGuide: anchor.guide,
+      verseConnectionLine,
+    };
+  }
+
+  const coreLang: CoreLanguage = lang;
   const weatherPool = [
-    ...WEATHER_TITLES[lang][rhythmType],
-    ...EXTRA_WEATHER_TITLES[lang][rhythmType],
-    ...WAVE2_WEATHER_TITLES[lang][rhythmType],
-    ...WAVE3_WEATHER_TITLES[lang][rhythmType],
+    ...WEATHER_TITLES[coreLang][rhythmType],
+    ...EXTRA_WEATHER_TITLES[coreLang][rhythmType],
+    ...WAVE2_WEATHER_TITLES[coreLang][rhythmType],
+    ...WAVE3_WEATHER_TITLES[coreLang][rhythmType],
   ];
   const spiritualWeatherTitle = weatherPool[Math.abs(seed + todayGanji) % weatherPool.length];
-  const temperamentBadge = TEMPERAMENT_BADGE[lang][birthElement];
+  const temperamentBadge = TEMPERAMENT_BADGE[coreLang][birthElement];
 
   let heartClimateSummary: string;
-  if (lang === 'es') {
+  if (coreLang === 'es') {
     const esHeartOptions = [
       HEART_CLIMATE_ES[birthElement][rhythmType],
       ...WAVE2_HEART_CLIMATE.es[birthElement][rhythmType],
       ...WAVE3_HEART_CLIMATE.es[birthElement][rhythmType],
     ];
     heartClimateSummary = esHeartOptions[Math.abs((seed >>> 1) + todayGanji) % esHeartOptions.length];
-  } else if (lang === 'en') {
+  } else if (coreLang === 'en') {
     const enHeartOptions = [
       HEART_CLIMATE_EN[birthElement][rhythmType],
       ...WAVE2_HEART_CLIMATE.en[birthElement][rhythmType],
@@ -475,11 +524,11 @@ export function buildCreationProvidence(
   }
 
   // 생일 계절별 창조 묵상(12) + 시편/성경 별·창조 묵상 로테이션(228) = 총 240종 (매일 새로운 창조 묵상!)
-  const baseSkyList = lang === 'es' ? NIGHT_SKY_ES : lang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
+  const baseSkyList = coreLang === 'es' ? NIGHT_SKY_ES : coreLang === 'en' ? NIGHT_SKY_EN : NIGHT_SKY_KO;
   const rotatingSkyList = [
-    ...ROTATING_SKY_REFLECTIONS[lang],
-    ...WAVE2_SKY_REFLECTIONS[lang],
-    ...WAVE3_SKY_REFLECTIONS[lang],
+    ...ROTATING_SKY_REFLECTIONS[coreLang],
+    ...WAVE2_SKY_REFLECTIONS[coreLang],
+    ...WAVE3_SKY_REFLECTIONS[coreLang],
   ];
   const sky =
     (seed + todayGanji) % 20 === 0
@@ -487,25 +536,25 @@ export function buildCreationProvidence(
       : rotatingSkyList[Math.abs(seed + todayGanji * 5 + constellationIndex) % rotatingSkyList.length];
 
   const colorList = [
-    ...(lang === 'es' ? GRACE_COLORS_ES : lang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO),
-    ...EXTRA_GRACE_COLORS[lang],
-    ...WAVE2_GRACE_COLORS[lang],
-    ...WAVE3_GRACE_COLORS[lang],
+    ...(coreLang === 'es' ? GRACE_COLORS_ES : coreLang === 'en' ? GRACE_COLORS_EN : GRACE_COLORS_KO),
+    ...EXTRA_GRACE_COLORS[coreLang],
+    ...WAVE2_GRACE_COLORS[coreLang],
+    ...WAVE3_GRACE_COLORS[coreLang],
   ];
   const graceColor = colorList[Math.abs(seed + todayGanji * 3) % colorList.length];
 
   const anchorList = [
-    ...(lang === 'es' ? ANCHORS_ES : lang === 'en' ? ANCHORS_EN : ANCHORS_KO),
-    ...EXTRA_ANCHORS[lang],
-    ...WAVE2_ANCHORS[lang],
-    ...WAVE3_ANCHORS[lang],
+    ...(coreLang === 'es' ? ANCHORS_ES : coreLang === 'en' ? ANCHORS_EN : ANCHORS_KO),
+    ...EXTRA_ANCHORS[coreLang],
+    ...WAVE2_ANCHORS[coreLang],
+    ...WAVE3_ANCHORS[coreLang],
   ];
   const anchor = anchorList[Math.abs((seed >>> 2) + todayGanji * 7) % anchorList.length];
 
   const verseConnectionLine =
-    lang === 'es'
+    coreLang === 'es'
       ? `Hoy, con "${spiritualWeatherTitle.toLowerCase()}" en tu corazón, te compartimos esta Palabra de consuelo y guía.`
-      : lang === 'en'
+      : coreLang === 'en'
       ? `Because today brings "${spiritualWeatherTitle.toLowerCase()}" for ${displayName}, this Scripture speaks right into your day.`
       : `오늘 ${displayName}의 마음 날씨가 '${spiritualWeatherTitle}' 흐름을 지나고 있어, 주님께서 이 말씀을 꼭 맞게 예비해 주셨습니다.`;
 

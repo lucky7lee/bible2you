@@ -20,9 +20,25 @@ import {
   pickDailyVerse,
 } from './personalizer';
 
-// 오늘 날짜 포맷 (한글 / 영어 / 스페인어)
+// 오늘 날짜 포맷 (한글 / 영어 / 스페인어 / 프랑스어 / 러시아어)
 export function getTodayDateText(lang: Language = 'ko'): string {
   const now = new Date();
+  if (lang === 'fr') {
+    const days = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'];
+    const months = [
+      'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin',
+      'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.',
+    ];
+    return `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
+  if (lang === 'ru') {
+    const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const months = [
+      'янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня',
+      'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.',
+    ];
+    return `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  }
   if (lang === 'es') {
     const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
     const months = [
@@ -51,9 +67,9 @@ export function getTodayDateText(lang: Language = 'ko'): string {
 function formatDisplayName(user: UserProfile, lang: Language): string {
   const rawName = user.name?.trim() || '';
   const titleKey = user.title || '성도';
-  if (lang === 'es') {
-    const esTitle = TITLE_LABELS.es[titleKey] || 'Creyente';
-    if (!rawName) return esTitle;
+  if (lang === 'fr' || lang === 'ru' || lang === 'es' || lang === 'en') {
+    const locTitle = TITLE_LABELS[lang][titleKey] || TITLE_LABELS[lang]['성도'];
+    if (!rawName) return locTitle;
     if (
       titleKey === '목회자' ||
       titleKey === '장로' ||
@@ -63,23 +79,7 @@ function formatDisplayName(user: UserProfile, lang: Language): string {
       titleKey === '형제' ||
       titleKey === '자매'
     ) {
-      return `${esTitle} ${rawName}`;
-    }
-    return rawName;
-  }
-  if (lang === 'en') {
-    const enTitle = TITLE_LABELS.en[titleKey] || 'Believer';
-    if (!rawName) return enTitle;
-    if (
-      titleKey === '목회자' ||
-      titleKey === '장로' ||
-      titleKey === '집사' ||
-      titleKey === '안수집사' ||
-      titleKey === '권사' ||
-      titleKey === '형제' ||
-      titleKey === '자매'
-    ) {
-      return `${enTitle} ${rawName}`;
+      return `${locTitle} ${rawName}`;
     }
     return rawName;
   }
@@ -108,9 +108,16 @@ export function generateLocalBibleResult(
   }_${todayKey}_${mood}_${featureSig}`;
   const seed = hashString(seedStr);
 
-  // 1. 최근 240일 중복을 피해서 720개 성경 말씀 중 오늘의 구절 선택
-  const pickedEntry = pickDailyVerse(mood, seed, todayKey);
-  const localized = (lang === 'es' ? pickedEntry.es : pickedEntry[lang]) || pickedEntry.en;
+  // 1. 최근 240일 중복을 피해서 성경 말씀 중 오늘의 구절 선택 (fr/ru는 고유 번역 구절 풀에서 100% 선택)
+  const pickedEntry = pickDailyVerse(mood, seed, todayKey, lang);
+  const localized =
+    (lang === 'fr'
+      ? pickedEntry.fr
+      : lang === 'ru'
+      ? pickedEntry.ru
+      : lang === 'es'
+      ? pickedEntry.es
+      : pickedEntry[lang]) || pickedEntry.en;
 
   // 은혜 지수 (0~100)
   const baseSpiritual = Math.round(
@@ -218,7 +225,11 @@ export async function generateGeminiBibleResult(
   const titleLabel = TITLE_LABELS[lang][user.title || '성도'];
 
   const langInstruction =
-    lang === 'es'
+    lang === 'fr'
+      ? 'Respond entirely in warm, everyday, easy-to-read French (use public domain Louis Segond 1910 scripture style).'
+      : lang === 'ru'
+      ? 'Respond entirely in warm, everyday, easy-to-read Russian (use public domain Russian Synodal Bible scripture style).'
+      : lang === 'es'
       ? 'Respond entirely in warm, everyday, easy-to-read Spanish (use public domain Reina-Valera 1909 scripture style).'
       : lang === 'en'
       ? 'Respond entirely in warm, everyday, easy-to-read English (use public domain WEB/KJV scripture style).'
@@ -246,7 +257,7 @@ Return pure JSON (no markdown fences) with these exact fields:
   "todayTheme": "Theme title",
   "themeSubtitle": "Subtitle",
   "verseReference": "Book Chapter:Verse",
-  "testament": "${lang === 'es' ? 'AT o NT' : lang === 'en' ? 'OT or NT' : '구약 또는 신약'}",
+  "testament": "${lang === 'fr' ? 'AT ou NT' : lang === 'ru' ? 'ВЗ или НЗ' : lang === 'es' ? 'AT o NT' : lang === 'en' ? 'OT or NT' : '구약 또는 신약'}",
   "verseText": "Scripture text",
   "verseContext": "Brief easy-to-understand context (2 sentences)",
   "keyword": "Key theme word",

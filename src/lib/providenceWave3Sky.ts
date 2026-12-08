@@ -1,4 +1,4 @@
-import { Language } from '../types/bible';
+import { CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 성경 속 하늘·별·창조 묵상 Wave 3 확장 풀 (KO / EN / ES)
@@ -7,7 +7,7 @@ import { Language } from '../types/bible';
 // =========================================================================
 
 export const WAVE3_SKY_REFLECTIONS: Record<
-  Language,
+  CoreLanguage,
   Array<{ title: string; body: string }>
 > = {
   ko: [

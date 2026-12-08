@@ -15,3 +15,9 @@
     public *;
 }
 -dontwarn com.google.android.gms.**
+
+# Keep Google Play In-App Updates classes safely
+-keep class com.google.android.play.core.** {
+    *;
+}
+-dontwarn com.google.android.play.core.**

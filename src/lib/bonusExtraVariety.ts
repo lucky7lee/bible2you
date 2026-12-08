@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜(7~11번) 초고밀도 확장 풀 (KO / EN / ES)
@@ -10,7 +10,7 @@ import { DailyRhythmType, FiveElement, Language } from '../types/bible';
 // =========================================================================
 
 export const EXTRA_TIME_RHYTHM: Record<
-  Language,
+  CoreLanguage,
   { morning: string[]; afternoon: string[]; evening: string[] }
 > = {
   ko: {
@@ -180,7 +180,7 @@ EXTRA_TIME_RHYTHM.es = {
 
 // 나의 숨겨진 마음 추가 심층 풀이 (5기질 × 5리듬 = +25개 -> 기존 25개와 합쳐 50개!)
 export const EXTRA_HIDDEN_HEART: Record<
-  Language,
+  CoreLanguage,
   Record<FiveElement, Record<DailyRhythmType, string>>
 > = {
   ko: {
@@ -298,7 +298,7 @@ export const EXTRA_HIDDEN_HEART: Record<
 
 // 추가 성경 인물 15명 (+ 기존 30명 = 총 45명의 다양한 성경 인물 묵상!)
 export const EXTRA_BIBLICAL_FIGURES: Record<
-  Language,
+  CoreLanguage,
   Array<{ verseRef: string; verseText: string; name: string; story: string }>
 > = {
   ko: [
@@ -355,7 +355,7 @@ export const EXTRA_BIBLICAL_FIGURES: Record<
 };
 
 // 추가 이웃 사랑 & 일터 지혜 (+18개씩 -> 기존 42개와 합쳐 각각 60개!)
-export const MORE_NEIGHBOR_LOVE: Record<Language, string[]> = {
+export const MORE_NEIGHBOR_LOVE: Record<CoreLanguage, string[]> = {
   ko: [
     '상대의 말투가 조금 차갑게 느껴지더라도 오늘만큼은 "많이 바쁘고 피곤하겠구나"라고 넉넉히 품어 보세요.',
     '먼저 반갑게 이름을 불러주며 인사할 때, 그 사람은 오늘 자신이 소중히 여겨짐을 느끼게 됩니다.',
@@ -418,7 +418,7 @@ export const MORE_NEIGHBOR_LOVE: Record<Language, string[]> = {
   ],
 };
 
-export const MORE_STEWARDSHIP_WORK: Record<Language, string[]> = {
+export const MORE_STEWARDSHIP_WORK: Record<CoreLanguage, string[]> = {
   ko: [
     '오늘 해야 할 일을 30분 단위로 작게 나누어 시작하면 부담이 줄고 몰입이 훨씬 쉬워집니다.',
     '재정이나 소비 결정을 앞두고 있다면 하루만 더 기도하며 "지금 꼭 필요한가?" 점검해 보세요.',

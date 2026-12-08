@@ -1,4 +1,4 @@
-import { GraceColorInfo, Language } from '../types/bible';
+import { GraceColorInfo, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 오늘의 묵상 컬러 & 오늘의 마음 쉼표 Wave 3 확장 풀 (KO / EN / ES)
@@ -8,7 +8,7 @@ import { GraceColorInfo, Language } from '../types/bible';
 //   ※ 일상에서 1~5분 실천하는 기독교 영적 쉼표와 감사 습관
 // =========================================================================
 
-export const WAVE3_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
+export const WAVE3_GRACE_COLORS: Record<CoreLanguage, GraceColorInfo[]> = {
   ko: [
     // 1~12: 푸른 초장과 숲의 생명 (Greens)
     { name: '메도우 클로버', hex: '#16a34a', meaning: '푸른 초장의 넉넉한 쉼', reminderText: '싱그러운 풀빛을 볼 때마다 "나를 푸른 풀밭에 누이시며" 하신 선한 목자의 돌보심을 떠올려 보세요.' },
@@ -351,7 +351,7 @@ export const WAVE3_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
 };
 
 
-export const WAVE3_ANCHORS: Record<Language, Array<{ title: string; guide: string }>> = {
+export const WAVE3_ANCHORS: Record<CoreLanguage, Array<{ title: string; guide: string }>> = {
   ko: [
     // 1~16: 아침 기상과 하루의 첫 호흡
     { title: '기상 직후 침대 끝 1분 감사 호흡', guide: '발을 바닥에 딛기 전 침대 끝에 앉아 1분간 천천히 숨 쉬며 "오늘도 생명을 주셔서 감사합니다" 고백해 보세요.' },

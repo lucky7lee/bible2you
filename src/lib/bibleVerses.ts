@@ -708,6 +708,94 @@ export function getLifeStageInfo(
     }
   }
 
+  if (lang === 'fr') {
+    if (age <= 19) {
+      return {
+        stage: 'Jeunesse',
+        age,
+        stageMessage:
+          'Vous vivez une précieuse saison de rêves et de croissance. Que Dieu vous fasse grandir en sagesse et en grâce.',
+        prayerFocus: 'Sagesse dans les études, identité ferme en Christ, belles amitiés',
+      };
+    } else if (age <= 35) {
+      return {
+        stage: 'Jeune adulte',
+        age,
+        stageMessage:
+          'Vous avancez avec foi et élan vers l’avenir. Que le Seigneur éclaire votre vocation, vos liens et vos projets.',
+        prayerFocus: 'Orientation professionnelle, relations saines, foi courageuse',
+      };
+    } else if (age <= 50) {
+      return {
+        stage: 'Âge adulte',
+        age,
+        stageMessage:
+          'Vous êtes un pilier fidèle pour votre foyer et votre travail. Que le Seigneur bénisse l’œuvre de vos mains.',
+        prayerFocus: 'Harmonie familiale, intégrité au travail, transmission de la foi',
+      };
+    } else if (age <= 65) {
+      return {
+        stage: 'Maturité',
+        age,
+        stageMessage:
+          'Vous traversez une belle saison de sagesse et de fruits. Soyez aujourd’hui une source de réconfort autour de vous.',
+        prayerFocus: 'Force du corps et de l’esprit, discernement, bénédiction des proches',
+      };
+    } else {
+      return {
+        stage: 'Aîné',
+        age,
+        stageMessage:
+          'Votre vie est un témoignage vivant de la fidélité de Dieu. Recevez aujourd’hui des forces renouvelées et une joie paisible.',
+        prayerFocus: 'Gratitude profonde, espérance éternelle, paix et santé pour la famille',
+      };
+    }
+  }
+
+  if (lang === 'ru') {
+    if (age <= 19) {
+      return {
+        stage: 'Юность',
+        age,
+        stageMessage:
+          'Вы в драгоценной поре роста и мечтаний. Пусть Господь укрепляет вас в мудрости, вере и доброте.',
+        prayerFocus: 'Мудрость в учёбе, твёрдая вера во Христе, верные друзья',
+      };
+    } else if (age <= 35) {
+      return {
+        stage: 'Молодость',
+        age,
+        stageMessage:
+          'Вы смело строите свой путь с верой и надеждой. Пусть Бог направляет ваше призвание, дела и отношения.',
+        prayerFocus: 'Призвание и работа, крепкие отношения, смелость в вере',
+      };
+    } else if (age <= 50) {
+      return {
+        stage: 'Зрелость',
+        age,
+        stageMessage:
+          'Вы надёжная опора для семьи и в труде. Пусть Господь обильно благословит дело ваших рук сегодня.',
+        prayerFocus: 'Мир в доме, честность в труде, передача веры детям',
+      };
+    } else if (age <= 65) {
+      return {
+        stage: 'Мудрый возраст',
+        age,
+        stageMessage:
+          'Вы в плодоносной поре жизненной мудрости. Пусть через вас сегодня прольются утешение и поддержка близким.',
+        prayerFocus: 'Крепость души и тела, мудрое наставничество, благословение ближних',
+      };
+    } else {
+      return {
+        stage: 'Почтенный возраст',
+        age,
+        stageMessage:
+          'Ваша жизнь — живое свидетельство Божьей верности. Пусть каждый день приносит свежие силы и тихую благодарность.',
+        prayerFocus: 'Благодарность за жизнь, вечная надежда, мир и здоровье семье',
+      };
+    }
+  }
+
   if (lang === 'es') {
     if (age <= 19) {
       return {

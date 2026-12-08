@@ -1,4 +1,4 @@
-import { Language } from '../types/bible';
+import { CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜(7번) 성경 인물 & 연관 말씀 Wave 2 확장 풀 (KO / EN / ES)
@@ -8,7 +8,7 @@ import { Language } from '../types/bible';
 // =========================================================================
 
 export const WAVE2_BIBLICAL_FIGURES: Record<
-  Language,
+  CoreLanguage,
   Array<{ verseRef: string; verseText: string; name: string; story: string }>
 > = {
   ko: [

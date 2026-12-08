@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, GraceColorInfo, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, GraceColorInfo, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 오늘의 영적 기상도 대폭 확장 데이터 (KO / EN / ES)
@@ -10,7 +10,7 @@ import { DailyRhythmType, FiveElement, GraceColorInfo, Language } from '../types
 // ※ 100% 기독교적 창조 섭리·은혜·감사 언어 사용 (타고난·기운·운세 등 배제)
 // =========================================================================
 
-export const EXTRA_WEATHER_TITLES: Record<Language, Record<DailyRhythmType, string[]>> = {
+export const EXTRA_WEATHER_TITLES: Record<CoreLanguage, Record<DailyRhythmType, string[]>> = {
   ko: {
     support: [
       '아침 이슬처럼 은혜가 내려앉는 날',
@@ -270,7 +270,7 @@ export const EXTRA_HEART_CLIMATE_KO: Record<FiveElement, Record<DailyRhythmType,
 
 // 계절별 밤하늘 창조 묵상 로테이션 추가 풀 (같은 생일 사용자도 매일 새로운 별·창조 묵상 제공!)
 export const ROTATING_SKY_REFLECTIONS: Record<
-  Language,
+  CoreLanguage,
   Array<{ title: string; body: string }>
 > = {
   ko: [
@@ -318,7 +318,7 @@ export const ROTATING_SKY_REFLECTIONS: Record<
 };
 
 // 추가 묵상 컬러 (+12개 -> 기존 12개와 합쳐 총 24개!)
-export const EXTRA_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
+export const EXTRA_GRACE_COLORS: Record<CoreLanguage, GraceColorInfo[]> = {
   ko: [
     { name: '민트 브리즈', hex: '#2dd4bf', meaning: '상쾌한 회복과 새 호흡', reminderText: '산뜻한 민트빛을 볼 때마다 답답한 생각을 내려놓고 "주님, 새 마음을 주세요"라고 짧게 기도해 보세요.' },
     { name: '허니 골드', hex: '#eab308', meaning: '꿀보다 단 말씀의 위로', reminderText: '따뜻한 꿀빛을 볼 때마다 "주의 말씀의 맛이 내게 어찌 그리 단지요"라는 감사를 떠올려 보세요.' },
@@ -364,7 +364,7 @@ export const EXTRA_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
 };
 
 // 추가 오늘의 마음 쉼표 (+24개 -> 기존 12개와 합쳐 총 36개!)
-export const EXTRA_ANCHORS: Record<Language, Array<{ title: string; guide: string }>> = {
+export const EXTRA_ANCHORS: Record<CoreLanguage, Array<{ title: string; guide: string }>> = {
   ko: [
     { title: '창문 열고 신선한 공기 3번 마시기', guide: '잠시 창문을 열어 바깥 공기를 들이마시며 오늘도 생명을 주신 창조주께 감사해 보세요.' },
     { title: '두 손 펴고 내려놓기 10초', guide: '무릎 위에 두 손바닥을 위로 펴고 "주님, 오늘의 걱정을 올려드립니다"라고 조용히 고백해 보세요.' },

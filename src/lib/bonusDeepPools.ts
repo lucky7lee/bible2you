@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜 10배 확장 풀 (KO / EN / ES)
@@ -9,7 +9,7 @@ import { DailyRhythmType, FiveElement, Language } from '../types/bible';
 // =========================================================================
 
 export const TIME_RHYTHM_POOLS: Record<
-  Language,
+  CoreLanguage,
   { morning: string[]; afternoon: string[]; evening: string[] }
 > = {
   ko: {
@@ -175,7 +175,7 @@ export const TIME_RHYTHM_POOLS: Record<
 
 // 창조 기질 × 오늘의 리듬 심층 풀이 (보상형 심층 은혜 전용)
 export const TEMPERAMENT_DEEP_INSIGHT: Record<
-  Language,
+  CoreLanguage,
   Record<FiveElement, Record<DailyRhythmType, string>>
 > = {
   ko: {
@@ -292,7 +292,7 @@ export const TEMPERAMENT_DEEP_INSIGHT: Record<
 };
 
 // 이웃 사랑 가이드 추가 풀 (관계 지혜 10배 확장용)
-export const EXTRA_NEIGHBOR_LOVE: Record<Language, string[]> = {
+export const EXTRA_NEIGHBOR_LOVE: Record<CoreLanguage, string[]> = {
   ko: [
     '오늘은 가까운 가족이나 동료의 작은 수고를 구체적으로 칭찬해 보세요. 진심 어린 인정 한마디가 마음을 활짝 엽니다.',
     '감정이 살짝 예민해질 수 있는 날입니다. 날 선 말이 나가기 전에 5초만 숨을 고르고 따뜻한 인사부터 건네 보세요.',
@@ -338,7 +338,7 @@ export const EXTRA_NEIGHBOR_LOVE: Record<Language, string[]> = {
 };
 
 // 일터·학업 & 청지기 지혜 추가 풀 (재정/일터 10배 확장용)
-export const EXTRA_STEWARDSHIP_WORK: Record<Language, string[]> = {
+export const EXTRA_STEWARDSHIP_WORK: Record<CoreLanguage, string[]> = {
   ko: [
     '오늘 맡겨진 일 중 가장 중요한 핵심 2가지에 먼저 집중하세요. 선택과 집중이 지혜로운 청지기의 비결입니다.',
     '충동적인 지출이나 성급한 약속을 잠시 멈추고, 꼭 필요한 일인지 1분만 기도하며 분별해 보세요.',

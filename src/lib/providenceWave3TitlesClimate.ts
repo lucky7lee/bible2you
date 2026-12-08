@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 오늘의 영적 기상도 & 창조 섭리 Wave 3 확장 풀 (KO / EN / ES)
@@ -10,7 +10,7 @@ import { DailyRhythmType, FiveElement, Language } from '../types/bible';
 // ※ 100% 기독교적 창조 섭리·은혜·감사·일상 마음 돌봄 언어 사용
 // =========================================================================
 
-export const WAVE3_WEATHER_TITLES: Record<Language, Record<DailyRhythmType, string[]>> = {
+export const WAVE3_WEATHER_TITLES: Record<CoreLanguage, Record<DailyRhythmType, string[]>> = {
   ko: {
     support: [
       '햇빛이 창가에 고요히 내려앉는 날',
@@ -649,7 +649,7 @@ export const WAVE3_WEATHER_TITLES: Record<Language, Record<DailyRhythmType, stri
   },
 };
 
-export const WAVE3_HEART_CLIMATE: Record<Language, Record<FiveElement, Record<DailyRhythmType, string[]>>> = {
+export const WAVE3_HEART_CLIMATE: Record<CoreLanguage, Record<FiveElement, Record<DailyRhythmType, string[]>>> = {
   ko: {
     wood: {
       support: [

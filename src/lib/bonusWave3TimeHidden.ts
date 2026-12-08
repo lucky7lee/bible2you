@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜(8번) Wave 3 대규모 확장 풀 (KO / EN / ES)
@@ -7,7 +7,7 @@ import { DailyRhythmType, FiveElement, Language } from '../types/bible';
 // =========================================================================
 
 export const WAVE3_TIME_RHYTHM: Record<
-  Language,
+  CoreLanguage,
   { morning: string[]; afternoon: string[]; evening: string[] }
 > = {
   ko: {
@@ -578,7 +578,7 @@ export const WAVE3_TIME_RHYTHM: Record<
 
 // 나의 숨겨진 마음 심층 풀이 Wave 3 (5기질 × 5리듬 × 8개 = 언어당 200개 -> 기존 100개와 합쳐 총 300개, 정확히 3배!)
 export const WAVE3_HIDDEN_HEART: Record<
-  Language,
+  CoreLanguage,
   Record<FiveElement, Record<DailyRhythmType, string[]>>
 > = {
   ko: {

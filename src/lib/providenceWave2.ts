@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, GraceColorInfo, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, GraceColorInfo, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 오늘의 영적 기상도 & 창조 섭리 Wave 2 확장 풀 (KO / EN / ES)
@@ -10,7 +10,7 @@ import { DailyRhythmType, FiveElement, GraceColorInfo, Language } from '../types
 // ※ 100% 예수 그리스도 중심의 창조 섭리·은혜·감사 언어 사용
 // =========================================================================
 
-export const WAVE2_WEATHER_TITLES: Record<Language, Record<DailyRhythmType, string[]>> = {
+export const WAVE2_WEATHER_TITLES: Record<CoreLanguage, Record<DailyRhythmType, string[]>> = {
   ko: {
     support: [
       '은혜의 봄비가 마음을 적시는 날',
@@ -199,7 +199,7 @@ export const WAVE2_WEATHER_TITLES: Record<Language, Record<DailyRhythmType, stri
   },
 };
 
-export const WAVE2_HEART_CLIMATE: Record<Language, Record<FiveElement, Record<DailyRhythmType, string[]>>> = {
+export const WAVE2_HEART_CLIMATE: Record<CoreLanguage, Record<FiveElement, Record<DailyRhythmType, string[]>>> = {
   ko: {
     wood: {
       support: [
@@ -613,7 +613,7 @@ export const WAVE2_HEART_CLIMATE: Record<Language, Record<FiveElement, Record<Da
   },
 };
 
-export const WAVE2_SKY_REFLECTIONS: Record<Language, Array<{ title: string; body: string }>> = {
+export const WAVE2_SKY_REFLECTIONS: Record<CoreLanguage, Array<{ title: string; body: string }>> = {
   ko: [
     { title: '욥기 38장 · 새벽별들이 함께 노래하던 아침', body: '하나님께서 땅의 기초를 놓으실 때 새벽별들이 기뻐 노래했습니다. 오늘 당신이 맞이한 이 아침에도 창조주의 기쁨과 찬양이 조용히 흐르고 있습니다.' },
     { title: '창세기 9장 · 구름 속에 두신 언약의 무지개', body: '비구름이 걷힌 하늘에 무지개를 띄우시며 신실한 언약을 기억하신 하나님처럼, 오늘 스치는 작은 어려움 뒤에도 주님의 따뜻한 약속이 기다리고 있습니다.' },
@@ -694,7 +694,7 @@ export const WAVE2_SKY_REFLECTIONS: Record<Language, Array<{ title: string; body
   ],
 };
 
-export const WAVE2_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
+export const WAVE2_GRACE_COLORS: Record<CoreLanguage, GraceColorInfo[]> = {
   ko: [
     { name: '시더 그린', hex: '#15803d', meaning: '레바논 백향목의 든든함', reminderText: '깊은 소나무빛을 볼 때마다 주님의 집에 깊이 뿌리내린 의인의 든든한 평안을 떠올려 보세요.' },
     { name: '던 로즈', hex: '#fda4af', meaning: '새벽을 여는 따뜻한 자비', reminderText: '여린 새벽빛 분홍을 볼 때마다 밤이 지나고 새 자비를 부어주시는 하나님께 감사해 보세요.' },
@@ -775,7 +775,7 @@ export const WAVE2_GRACE_COLORS: Record<Language, GraceColorInfo[]> = {
   ],
 };
 
-export const WAVE2_ANCHORS: Record<Language, Array<{ title: string; guide: string }>> = {
+export const WAVE2_ANCHORS: Record<CoreLanguage, Array<{ title: string; guide: string }>> = {
   ko: [
     { title: '아침 커튼 열며 5초 감사 인사', guide: '커튼을 젖히고 새 빛을 맞이하며 "주님, 오늘이라는 선물을 감사합니다"라고 첫인사를 올려 보세요.' },
     { title: '가슴에 손 얹고 3번 평안 호흡', guide: '가슴에 손을 가볍게 얹고 숨을 천천히 내쉬며 "주님의 평강이 내 마음을 지킵니다"라고 고백해 보세요.' },

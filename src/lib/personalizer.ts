@@ -104,6 +104,38 @@ import {
   WAVE3_READING_ES,
   WAVE3_READING_KO,
 } from './poolsWave3HabitsReadings';
+import {
+  ACTION_POOL_FR,
+  buildFrFaceMoodTemplates,
+  buildFrSkipOpenings,
+  CORE_MISSIONS_FR,
+  FACE_FEATURE_PHRASES_FR,
+  HABIT_POOL_FR,
+  PRAISE_POOL_FR,
+  PRAYER_CLOSINGS_FR,
+  PRAYER_MIDDLES_FR,
+  PRAYER_OPENINGS_FR,
+  PRAYER_TITLES_FR,
+  QUESTIONS_FR,
+  READING_POOL_FR,
+  ROLE_CONTEXT_FR,
+} from './poolsFr';
+import {
+  ACTION_POOL_RU,
+  buildRuFaceMoodTemplates,
+  buildRuSkipOpenings,
+  CORE_MISSIONS_RU,
+  FACE_FEATURE_PHRASES_RU,
+  HABIT_POOL_RU,
+  PRAISE_POOL_RU,
+  PRAYER_CLOSINGS_RU,
+  PRAYER_MIDDLES_RU,
+  PRAYER_OPENINGS_RU,
+  PRAYER_TITLES_RU,
+  QUESTIONS_RU,
+  READING_POOL_RU,
+  ROLE_CONTEXT_RU,
+} from './poolsRu';
 
 const RECENT_VERSES_KEY = 'daybible2u_recent_verses_v2';
 const ANTI_REPEAT_DAYS = 240;
@@ -149,32 +181,40 @@ function recordVerseUsed(dateKey: string, verseId: string): void {
   }
 }
 
-// 최근 60일 중복을 피하면서 180개 성경 구절 중 오늘의 말씀 선정
+// 최근 240일 중복을 피하면서 성경 구절 중 오늘의 말씀 선정 (fr/ru는 고유 번역 구절 풀에서 100% 선택)
 export function pickDailyVerse(
   mood: FaceMetrics['dominantMood'],
   seed: number,
-  dateKey: string
+  dateKey: string,
+  lang: Language = 'ko'
 ): CatalogVerseEntry {
   const recent = loadRecentVerses();
-  // 어제 이전 최대 60일 동안 나온 구절 ID들 (같은 날 재스캔은 허용)
+  // 어제 이전 최대 240일 동안 나온 구절 ID들 (같은 날 재스캔은 허용)
   const pastUsedIds = new Set(
     recent.filter((r) => r.dateKey !== dateKey).map((r) => r.verseId)
   );
 
-  // 1순위: 현재 얼굴/상태 테마와 일치하면서 최근 60일간 안 나온 구절 (테마당 30개)
-  const moodMatches = VERSE_CATALOG.filter((v) => v.mood === mood);
+  const eligibleCatalog =
+    lang === 'fr'
+      ? VERSE_CATALOG.filter((v) => Boolean(v.fr))
+      : lang === 'ru'
+      ? VERSE_CATALOG.filter((v) => Boolean(v.ru))
+      : VERSE_CATALOG;
+
+  // 1순위: 현재 얼굴/상태 테마와 일치하면서 최근 중복 회피 기간 내 안 나온 구절
+  const moodMatches = eligibleCatalog.filter((v) => v.mood === mood);
   const freshMoodMatches = moodMatches.filter((v) => !pastUsedIds.has(v.id));
 
   let chosen: CatalogVerseEntry;
   if (freshMoodMatches.length > 0) {
     chosen = freshMoodMatches[seed % freshMoodMatches.length];
   } else {
-    // 2순위: 해당 테마 30개가 최근 60일 내 다 나왔다면 전체 180개 중 최근 60일간 안 나온 구절로 확장
-    const freshAny = VERSE_CATALOG.filter((v) => !pastUsedIds.has(v.id));
+    // 2순위: 해당 테마가 모두 나왔다면 전체 풀 중 최근 미사용 구절로 확장
+    const freshAny = eligibleCatalog.filter((v) => !pastUsedIds.has(v.id));
     if (freshAny.length > 0) {
       chosen = freshAny[seed % freshAny.length];
     } else {
-      chosen = moodMatches[seed % moodMatches.length] || VERSE_CATALOG[seed % VERSE_CATALOG.length];
+      chosen = moodMatches[seed % moodMatches.length] || eligibleCatalog[seed % eligibleCatalog.length];
     }
   }
 
@@ -365,13 +405,27 @@ export function buildPersonalizedDiagnosis(
   const title: ChristianTitle = user.title || '성도';
 
   if (metrics.isSkippedScan || !metrics.faceFeatures) {
-    // 스캔없이 진행: 이름, 성별, 나이, 직분, 오늘 요일만으로 다채롭게 조합
+    // 스캔 없이 진행: 이름, 성별, 나이, 직분, 오늘 요일만으로 다채롭게 조합
     const roleMsg =
-      lang === 'es'
+      lang === 'fr'
+        ? ROLE_CONTEXT_FR[title][gender]
+        : lang === 'ru'
+        ? ROLE_CONTEXT_RU[title][gender]
+        : lang === 'es'
         ? ROLE_CONTEXT_ES[title][gender]
         : lang === 'en'
         ? ROLE_CONTEXT_EN[title][gender]
         : ROLE_CONTEXT_KO[title][gender];
+
+    if (lang === 'fr') {
+      const openingsFr = buildFrSkipOpenings(displayName, lifeStage.age, roleMsg, lifeStage.stage);
+      return `${openingsFr[seed % openingsFr.length]} ${lifeStage.stageMessage}`;
+    }
+
+    if (lang === 'ru') {
+      const openingsRu = buildRuSkipOpenings(displayName, lifeStage.age, roleMsg, lifeStage.stage);
+      return `${openingsRu[seed % openingsRu.length]} ${lifeStage.stageMessage}`;
+    }
 
     if (lang === 'es') {
       const openingsEs = [
@@ -432,11 +486,49 @@ export function buildPersonalizedDiagnosis(
   // 얼굴 스캔 진행 시: 실제 이목구비(얼굴형, 눈, 눈썹, 코, 입, 균형) + 표정 + 성별/직분 조합!
   const f: FaceFeatureDetails = metrics.faceFeatures;
   const roleMsg =
-    lang === 'es'
+    lang === 'fr'
+      ? ROLE_CONTEXT_FR[title][gender]
+      : lang === 'ru'
+      ? ROLE_CONTEXT_RU[title][gender]
+      : lang === 'es'
       ? ROLE_CONTEXT_ES[title][gender]
       : lang === 'en'
       ? ROLE_CONTEXT_EN[title][gender]
       : ROLE_CONTEXT_KO[title][gender];
+
+  if (lang === 'fr') {
+    const p = FACE_FEATURE_PHRASES_FR;
+    const featurePool = [
+      p.faceShape[f.faceShapeKey],
+      p.eyeShape[f.eyeShapeKey],
+      p.eyebrowShape[f.eyebrowShapeKey],
+      p.noseShape[f.noseShapeKey],
+      p.mouthShape[f.mouthShapeKey],
+      p.balance[f.balanceKey],
+    ];
+    const f1 = featurePool[seed % featurePool.length];
+    const f2 = featurePool[(seed + 2) % featurePool.length];
+    const moodTailFr = buildFrFaceMoodTemplates(displayName, f1, f2, roleMsg);
+    const optionsFr = moodTailFr[metrics.dominantMood] || moodTailFr.peace;
+    return optionsFr[(seed >>> 2) % optionsFr.length];
+  }
+
+  if (lang === 'ru') {
+    const p = FACE_FEATURE_PHRASES_RU;
+    const featurePool = [
+      p.faceShape[f.faceShapeKey],
+      p.eyeShape[f.eyeShapeKey],
+      p.eyebrowShape[f.eyebrowShapeKey],
+      p.noseShape[f.noseShapeKey],
+      p.mouthShape[f.mouthShapeKey],
+      p.balance[f.balanceKey],
+    ];
+    const f1 = featurePool[seed % featurePool.length];
+    const f2 = featurePool[(seed + 2) % featurePool.length];
+    const moodTailRu = buildRuFaceMoodTemplates(displayName, f1, f2, roleMsg);
+    const optionsRu = moodTailRu[metrics.dominantMood] || moodTailRu.peace;
+    return optionsRu[(seed >>> 2) % optionsRu.length];
+  }
 
   if (lang === 'es') {
     const p = FACE_FEATURE_PHRASES_ES;
@@ -702,7 +794,11 @@ export function pickDailyQuestions(
   lang: Language
 ): string[] {
   const pool =
-    lang === 'es'
+    lang === 'fr'
+      ? QUESTIONS_FR[mood]
+      : lang === 'ru'
+      ? QUESTIONS_RU[mood]
+      : lang === 'es'
       ? [...QUESTIONS_ES[mood], ...WAVE2_QUESTIONS_ES[mood], ...WAVE3_QUESTIONS_ES[mood]]
       : lang === 'en'
       ? [...QUESTIONS_EN[mood], ...WAVE2_QUESTIONS_EN[mood], ...WAVE3_QUESTIONS_EN[mood]]
@@ -731,7 +827,11 @@ export function pickDailyActions(
   lang: Language
 ): { coreMission: string; items: DailyActionItem[] } {
   const missions =
-    lang === 'es'
+    lang === 'fr'
+      ? CORE_MISSIONS_FR[mood]
+      : lang === 'ru'
+      ? CORE_MISSIONS_RU[mood]
+      : lang === 'es'
       ? [...CORE_MISSIONS_ES[mood], ...WAVE2_CORE_MISSIONS_ES[mood], ...WAVE3_CORE_MISSIONS_ES[mood]]
       : lang === 'en'
       ? [...CORE_MISSIONS_EN[mood], ...WAVE2_CORE_MISSIONS_EN[mood], ...WAVE3_CORE_MISSIONS_EN[mood]]
@@ -739,7 +839,11 @@ export function pickDailyActions(
   const coreMission = missions[(seed >>> 1) % missions.length];
 
   const pool =
-    lang === 'es'
+    lang === 'fr'
+      ? ACTION_POOL_FR
+      : lang === 'ru'
+      ? ACTION_POOL_RU
+      : lang === 'es'
       ? [...ACTION_POOL_ES, ...WAVE2_ACTION_POOL_ES, ...WAVE3_ACTION_POOL_ES]
       : lang === 'en'
       ? [...ACTION_POOL_EN, ...WAVE2_ACTION_POOL_EN, ...WAVE3_ACTION_POOL_EN]
@@ -773,6 +877,36 @@ export function buildPersonalizedPrayer(
 ): { title: string; body: string } {
   const gender: Gender = user.gender || 'male';
   const title: ChristianTitle = user.title || '성도';
+
+  if (lang === 'fr') {
+    const titles = PRAYER_TITLES_FR[mood] || PRAYER_TITLES_FR.peace;
+    const openings = PRAYER_OPENINGS_FR(displayName, lifeStage.stage, lifeStage.age);
+    const rolePrayers = `Bénis ${ROLE_CONTEXT_FR[title][gender]} aujourd’hui, et éclaire chaque échange et chaque responsabilité.`;
+    const middles = PRAYER_MIDDLES_FR[mood] || PRAYER_MIDDLES_FR.peace;
+    const closings = PRAYER_CLOSINGS_FR(verseKeyword);
+
+    return {
+      title: titles[seed % titles.length],
+      body: `${openings[(seed >>> 1) % openings.length]} ${rolePrayers} ${
+        middles[(seed >>> 3) % middles.length]
+      } ${closings[(seed >>> 5) % closings.length]}`,
+    };
+  }
+
+  if (lang === 'ru') {
+    const titles = PRAYER_TITLES_RU[mood] || PRAYER_TITLES_RU.peace;
+    const openings = PRAYER_OPENINGS_RU(displayName, lifeStage.stage, lifeStage.age);
+    const rolePrayers = `Благослови сегодня ${ROLE_CONTEXT_RU[title][gender]} и направь каждый разговор и дело.`;
+    const middles = PRAYER_MIDDLES_RU[mood] || PRAYER_MIDDLES_RU.peace;
+    const closings = PRAYER_CLOSINGS_RU(verseKeyword);
+
+    return {
+      title: titles[seed % titles.length],
+      body: `${openings[(seed >>> 1) % openings.length]} ${rolePrayers} ${
+        middles[(seed >>> 3) % middles.length]
+      } ${closings[(seed >>> 5) % closings.length]}`,
+    };
+  }
 
   if (lang === 'es') {
     const titles = PRAYER_TITLES_ES[mood] || PRAYER_TITLES_ES.peace;
@@ -827,19 +961,31 @@ export function pickDailyExtras(seed: number, lang: Language): {
   reading: string;
 } {
   const praises =
-    lang === 'es'
+    lang === 'fr'
+      ? PRAISE_POOL_FR
+      : lang === 'ru'
+      ? PRAISE_POOL_RU
+      : lang === 'es'
       ? [...PRAISE_POOL_ES, ...WAVE2_PRAISE_ES, ...WAVE3_PRAISE_ES]
       : lang === 'en'
       ? [...PRAISE_POOL_EN, ...WAVE2_PRAISE_EN, ...WAVE3_PRAISE_EN]
       : [...PRAISE_POOL_KO, ...WAVE2_PRAISE_KO, ...WAVE3_PRAISE_KO];
   const habits =
-    lang === 'es'
+    lang === 'fr'
+      ? HABIT_POOL_FR
+      : lang === 'ru'
+      ? HABIT_POOL_RU
+      : lang === 'es'
       ? [...HABIT_POOL_ES, ...WAVE2_HABIT_ES, ...WAVE3_HABIT_ES]
       : lang === 'en'
       ? [...HABIT_POOL_EN, ...WAVE2_HABIT_EN, ...WAVE3_HABIT_EN]
       : [...HABIT_POOL_KO, ...WAVE2_HABIT_KO, ...WAVE3_HABIT_KO];
   const readings =
-    lang === 'es'
+    lang === 'fr'
+      ? READING_POOL_FR
+      : lang === 'ru'
+      ? READING_POOL_RU
+      : lang === 'es'
       ? [...READING_POOL_ES, ...WAVE2_READING_ES, ...WAVE3_READING_ES]
       : lang === 'en'
       ? [...READING_POOL_EN, ...WAVE2_READING_EN, ...WAVE3_READING_EN]

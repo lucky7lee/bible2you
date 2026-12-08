@@ -2,8 +2,11 @@ import { FaceMetrics } from '../types/bible';
 import {
   CatalogVerseEntry,
   expandCompactVerse,
+  expandFrenchVerse,
+  expandRussianVerse,
   expandSpanishVerse,
   expandTriLangVerse,
+  LocalizedVerseSeed,
   SpanishVerseSeed,
 } from './verseTypes';
 import { EXTRA_REST_JOY_VERSES } from './versesRestJoy';
@@ -12,6 +15,10 @@ import { EXTRA_LOVE_PEACE_VERSES } from './versesLovePeace';
 import { VERSES_ES_PART1 } from './versesEsPart1';
 import { VERSES_ES_PART2 } from './versesEsPart2';
 import { VERSES_ES_PART3 } from './versesEsPart3';
+import { VERSES_FR_PART1 } from './versesFrPart1';
+import { VERSES_FR_PART2 } from './versesFrPart2';
+import { VERSES_RU_PART1 } from './versesRuPart1';
+import { VERSES_RU_PART2 } from './versesRuPart2';
 import { WAVE2_REST_JOY } from './versesWave2Part1';
 import { WAVE2_COURAGE_WISDOM } from './versesWave2Part2';
 import { WAVE2_LOVE_PEACE } from './versesWave2Part3';
@@ -25,6 +32,16 @@ const ALL_ES_VERSES: Record<string, SpanishVerseSeed> = {
   ...VERSES_ES_PART1,
   ...VERSES_ES_PART2,
   ...VERSES_ES_PART3,
+};
+
+const ALL_FR_VERSES: Record<string, LocalizedVerseSeed> = {
+  ...VERSES_FR_PART1,
+  ...VERSES_FR_PART2,
+};
+
+const ALL_RU_VERSES: Record<string, LocalizedVerseSeed> = {
+  ...VERSES_RU_PART1,
+  ...VERSES_RU_PART2,
 };
 
 // 6대 테마 × 30개 구절 = 총 180개 성경 말씀 라이브러리 (한글 + 영어 Public Domain WEB)
@@ -1417,13 +1434,17 @@ const RAW_VERSE_CATALOG: CatalogVerseEntry[] = [
   ...EXTRA_LOVE_PEACE_VERSES.map(expandCompactVerse),
 ];
 
-// 6대 테마 × 120개 구절 = 총 720개 성경 말씀 라이브러리 (한글 + 영어 WEB + 스페인어 RV1909)
+// 6대 테마 × 120개 구절 = 총 720개 성경 말씀 라이브러리 (한·영·스 720구절 + 프·러 각 180구절 고유 번역)
 export const VERSE_CATALOG: CatalogVerseEntry[] = [
   ...RAW_VERSE_CATALOG.map((entry) => {
     const esSeed = ALL_ES_VERSES[entry.id];
+    const frSeed = ALL_FR_VERSES[entry.id];
+    const ruSeed = ALL_RU_VERSES[entry.id];
     return {
       ...entry,
       es: esSeed ? expandSpanishVerse(esSeed) : entry.en,
+      fr: frSeed ? expandFrenchVerse(frSeed) : undefined,
+      ru: ruSeed ? expandRussianVerse(ruSeed) : undefined,
     };
   }),
   ...WAVE2_REST_JOY.map(expandTriLangVerse),

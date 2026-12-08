@@ -103,7 +103,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title =
-      lang === 'es'
+      lang === 'fr'
+        ? 'DayBible2U - Parole du Jour, Méditation et Prière'
+        : lang === 'ru'
+        ? 'DayBible2U - Слово дня, Размышление и Молитва'
+        : lang === 'es'
         ? 'DayBible2U - Palabra Diaria, Meditación y Oración'
         : lang === 'en'
         ? 'DayBible2U - Daily Bible Word, Meditation & Prayer'
@@ -336,7 +340,7 @@ export default function App() {
         </div>
 
         <div className="navbar-actions">
-          {/* 설정 버튼 바로 앞쪽: 한글 / ENG / ESP 언어 선택 버튼 */}
+          {/* 설정 버튼 바로 앞쪽: 한글 / ENG / ESP / FRA / RUS 언어 선택 버튼 */}
           <div className="lang-toggle-group" role="group" aria-label="Language">
             <button
               type="button"
@@ -358,6 +362,20 @@ export default function App() {
               onClick={() => handleSelectLanguage('es')}
             >
               ESP
+            </button>
+            <button
+              type="button"
+              className={`lang-toggle-btn ${lang === 'fr' ? 'active' : ''}`}
+              onClick={() => handleSelectLanguage('fr')}
+            >
+              FRA
+            </button>
+            <button
+              type="button"
+              className={`lang-toggle-btn ${lang === 'ru' ? 'active' : ''}`}
+              onClick={() => handleSelectLanguage('ru')}
+            >
+              RUS
             </button>
           </div>
 

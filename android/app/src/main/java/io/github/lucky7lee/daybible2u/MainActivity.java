@@ -41,6 +41,12 @@ import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.gms.ads.rewarded.RewardedAd;
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
+import com.google.android.play.core.appupdate.AppUpdateInfo;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,6 +57,7 @@ public class MainActivity extends Activity {
     private static final String APP_START_URL = "https://appassets.androidplatform.net/assets/index.html";
     private static final int REQ_CAMERA_PERMISSION = 1001;
     private static final int REQ_FILE_CHOOSER = 1002;
+    private static final int REQ_APP_UPDATE = 1003;
     private static final long INTERSTITIAL_COOLDOWN_MS = 60_000L; // 전면 광고 최소 60초 간격
 
     // =========================================================================
@@ -65,6 +72,8 @@ public class MainActivity extends Activity {
     private AdView bannerAdView;
     private InterstitialAd interstitialAd;
     private RewardedAd rewardedAd;
+    private AppUpdateManager appUpdateManager;
+    private boolean hasCheckedUpdateThisLaunch = false;
     private boolean isLoadingInterstitial = false;
     private boolean isLoadingRewarded = false;
     private long lastInterstitialShownAt = 0L;
@@ -250,6 +259,68 @@ public class MainActivity extends Activity {
 
         // Google AdMob SDK 초기화 및 배너·전면 광고 로드
         initAdMob();
+
+        // Google Play 공식 인앱 업데이트 자동 확인 (새 버전 출시 시 즉시 구글 플레이 업데이트 화면 표시)
+        initAndCheckAppUpdate();
+    }
+
+    /**
+     * Google Play In-App Updates (영구 반영):
+     * 앱 실행 시 Google Play에 새 버전이 등록되어 있으면 공식 Google Play 업데이트 화면을 즉시 띄워
+     * 사용자가 스토어에서 직접 검색할 필요 없이 바로 업데이트를 진행할 수 있도록 합니다.
+     */
+    private void initAndCheckAppUpdate() {
+        if (hasCheckedUpdateThisLaunch) return;
+        hasCheckedUpdateThisLaunch = true;
+        try {
+            appUpdateManager = AppUpdateManagerFactory.create(this);
+            appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) {
+                    if (appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
+                        startImmediatePlayUpdate(appUpdateInfo);
+                    } else {
+                        // IMMEDIATE가 허용되지 않는 특수 환경에서는 구글 플레이 업데이트 페이지로 바로 안내
+                        openPlayStoreUpdatePage();
+                    }
+                }
+            });
+        } catch (Exception ignored) {
+            // Play 스토어가 없는 기기나 로컬 APK 테스트 환경에서도 안전하게 무시
+        }
+    }
+
+    private void startImmediatePlayUpdate(AppUpdateInfo appUpdateInfo) {
+        try {
+            appUpdateManager.startUpdateFlowForResult(
+                    appUpdateInfo,
+                    this,
+                    AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build(),
+                    REQ_APP_UPDATE
+            );
+        } catch (Exception ignored) {
+            openPlayStoreUpdatePage();
+        }
+    }
+
+    private void openPlayStoreUpdatePage() {
+        try {
+            Intent marketIntent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("market://details?id=" + getPackageName())
+            );
+            marketIntent.setPackage("com.android.vending");
+            startActivity(marketIntent);
+        } catch (Exception e) {
+            try {
+                Intent webIntent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=" + getPackageName())
+                );
+                startActivity(webIntent);
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     private void initAdMob() {
@@ -450,10 +521,19 @@ public class MainActivity extends Activity {
             super.onBackPressed();
         } else {
             lastBackPressTime = now;
-            boolean isKo = Locale.getDefault().getLanguage().startsWith("ko");
-            String msg = isKo
-                    ? "한 번 더 누르면 앱이 종료됩니다."
-                    : "Press back again to exit.";
+            String deviceLang = Locale.getDefault().getLanguage().toLowerCase(Locale.US);
+            String msg;
+            if (deviceLang.startsWith("ko")) {
+                msg = "한 번 더 누르면 앱이 종료됩니다.";
+            } else if (deviceLang.startsWith("es")) {
+                msg = "Pulsa atrás otra vez para salir.";
+            } else if (deviceLang.startsWith("fr")) {
+                msg = "Appuyez encore une fois pour quitter.";
+            } else if (deviceLang.startsWith("ru")) {
+                msg = "Нажмите ещё раз для выхода.";
+            } else {
+                msg = "Press back again to exit.";
+            }
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
         }
     }
@@ -468,6 +548,18 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (bannerAdView != null) bannerAdView.resume();
+        // 진행 중이던 Google Play 즉시 업데이트가 백그라운드 전환으로 중단된 경우 자동 재개
+        if (appUpdateManager != null) {
+            try {
+                appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (appUpdateInfo.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
+                        startImmediatePlayUpdate(appUpdateInfo);
+                    }
+                });
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     @Override

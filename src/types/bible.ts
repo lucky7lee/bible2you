@@ -1,4 +1,5 @@
-export type Language = 'ko' | 'en' | 'es';
+export type CoreLanguage = 'ko' | 'en' | 'es';
+export type Language = 'ko' | 'en' | 'es' | 'fr' | 'ru';
 
 export type Gender = 'male' | 'female';
 

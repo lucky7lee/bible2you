@@ -1,4 +1,4 @@
-import { DailyRhythmType, FiveElement, Language } from '../types/bible';
+import { DailyRhythmType, FiveElement, CoreLanguage } from '../types/bible';
 
 // =========================================================================
 // 보상형 심층 은혜(7~11번) Wave 2 대규모 확장 풀 (KO / EN / ES)
@@ -9,7 +9,7 @@ import { DailyRhythmType, FiveElement, Language } from '../types/bible';
 // =========================================================================
 
 export const WAVE2_TIME_RHYTHM: Record<
-  Language,
+  CoreLanguage,
   { morning: string[]; afternoon: string[]; evening: string[] }
 > = {
   ko: {
@@ -310,7 +310,7 @@ export const WAVE2_TIME_RHYTHM: Record<
 
 // 나의 숨겨진 마음 심층 풀이 Wave 2 (5기질 × 5리듬 × 2개 = 언어당 50개 -> 기존 50개와 합쳐 총 100개!)
 export const WAVE2_HIDDEN_HEART: Record<
-  Language,
+  CoreLanguage,
   Record<FiveElement, Record<DailyRhythmType, string[]>>
 > = {
   ko: {
@@ -652,7 +652,7 @@ export const WAVE2_HIDDEN_HEART: Record<
 };
 
 // 이웃 사랑 & 관계 지혜 Wave 2 (+60개/언어 -> 기존 60개와 합쳐 총 120개!)
-export const WAVE2_NEIGHBOR_LOVE: Record<Language, string[]> = {
+export const WAVE2_NEIGHBOR_LOVE: Record<CoreLanguage, string[]> = {
   ko: [
     '오늘 처음 마주친 가족이나 동료에게 눈을 맞추며 진심 어린 미소로 먼저 인사해 보세요.',
     '상대가 말을 끝낼 때까지 중간에 끊지 않고 끝까지 들어주는 것만으로도 깊은 사랑이 전해집니다.',
@@ -842,7 +842,7 @@ export const WAVE2_NEIGHBOR_LOVE: Record<Language, string[]> = {
 };
 
 // 일터·학업·재정 청지기 지혜 Wave 2 (+60개/언어 -> 기존 60개와 합쳐 총 120개!)
-export const WAVE2_STEWARDSHIP_WORK: Record<Language, string[]> = {
+export const WAVE2_STEWARDSHIP_WORK: Record<CoreLanguage, string[]> = {
   ko: [
     '하루 업무나 공부를 시작하기 전 1분만 "주님, 오늘 제 손의 수고에 지혜를 더해주세요" 기도해 보세요.',
     '가장 부담스럽고 미루고 싶은 일 하나를 오전에 먼저 시작하면 하루 전체가 놀랍게 수월해집니다.',
