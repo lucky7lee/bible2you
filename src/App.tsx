@@ -322,7 +322,7 @@ export default function App() {
   const hasTodayWord = !!todayRecord && todayRecord.dateKey === getLocalDateKey();
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${step === 'landing' ? 'is-landing' : ''}`}>
       {/* 글로벌 상단 브랜드 내비게이션 바 */}
       <nav className="global-navbar">
         <div className="brand-logo" onClick={() => setStep('landing')}>
