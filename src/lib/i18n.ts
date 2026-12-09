@@ -706,7 +706,7 @@ export const UI_TEXT = {
     errGenFail: 'Impossible de préparer la parole du jour. Veuillez réessayer.',
     scanBtnMain: 'Scanner mon visage',
     scanBtnSub: 'Scan de 5 s pour recevoir votre verset',
-    viewTodayBtnMain: 'Voir la parole du jour (après scan)',
+    viewTodayBtnMain: 'Parole du jour (après scan)',
     viewTodayBtnSub: 'Relire votre verset et vos actions du jour',
     uploadBtn: 'Importer photo',
     uploadingBtn: 'Analyse...',

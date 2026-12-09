@@ -183,15 +183,15 @@ html, body {
 }
 
 /* ==========================================================================
-   랜딩 뷰 (LandingView - 스마트폰 한 화면에 시원하고 균형 있게 꽉 차는 디자인)
+   랜딩 뷰 (LandingView - 스크롤·잘림 없이 스마트폰 한 화면에 균형 배치)
    ========================================================================== */
 .landing-container {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  gap: 14px;
-  padding: 8px 0 4px;
+  gap: 10px;
+  padding: 6px 0 2px;
 }
 
 .sacred-header {
@@ -199,46 +199,46 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 0 0;
+  padding: 2px 0 0;
 }
 
 .cross-badge-compact {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(10, 17, 40, 0.84) 75%);
   border: 1.5px solid var(--gold-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8px;
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+  margin-bottom: 6px;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
 }
 
 .cross-badge-compact .holy-cross-icon {
-  width: 28px;
-  height: 28px;
+  width: 25px;
+  height: 25px;
 }
 
 .date-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12.5px;
-  padding: 4px 13px;
+  font-size: 11.5px;
+  padding: 3px 11px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--gold-light);
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 
 .landing-title {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 5px;
+  margin-bottom: 3px;
   letter-spacing: -0.4px;
   line-height: 1.24;
 }
@@ -249,9 +249,9 @@ html, body {
 }
 
 .landing-subtitle {
-  font-size: 14px;
+  font-size: 12.8px;
   color: var(--text-secondary);
-  line-height: 1.42;
+  line-height: 1.38;
 }
 
 .landing-subtitle strong {
@@ -265,30 +265,30 @@ html, body {
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-lg);
-  padding: 18px 16px 15px;
+  padding: 15px 14px 12px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 11px;
 }
 
 .form-group-row {
   display: flex;
-  gap: 8px;
+  gap: 7px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
 .form-label {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 13px;
+  gap: 4px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -297,13 +297,13 @@ html, body {
 .text-input,
 .select-input {
   width: 100%;
-  height: 46px;
+  height: 42px;
   background: rgba(10, 17, 40, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-sm);
   color: #ffffff;
-  padding: 0 12px;
-  font-size: 14.5px;
+  padding: 0 10px;
+  font-size: 13.5px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -311,11 +311,12 @@ html, body {
 .select-input {
   appearance: none;
   -webkit-appearance: none;
-  padding-right: 26px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fde68a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  padding: 0 22px 0 9px;
+  font-size: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23fde68a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 9px center;
-  background-size: 12px 12px;
+  background-position: right 7px center;
+  background-size: 11px 11px;
   text-overflow: ellipsis;
 }
 
@@ -363,15 +364,15 @@ html, body {
 .action-buttons-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8.5px;
+  margin-top: 2px;
 }
 
 .primary-scan-button {
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 15px 18px;
+  padding: 12.5px 15px;
   border-radius: var(--radius-md);
   border: none;
   background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
@@ -380,7 +381,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(217, 119, 6, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -433,27 +434,28 @@ html, body {
   display: flex;
   flex-direction: column;
   text-align: left;
+  min-width: 0;
 }
 
 .btn-main-text {
-  font-size: 16.5px;
+  font-size: 15px;
   color: #0a1128;
   letter-spacing: -0.25px;
-  line-height: 1.24;
+  line-height: 1.22;
 }
 
 .btn-sub-text {
-  font-size: 12px;
+  font-size: 11px;
   color: rgba(10, 17, 40, 0.82);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 /* 오늘 말씀 확인하기 (스캔 후 활성화 - 모바일 좁은 화면에서도 글자 이탈 없이 깔끔하게 표시) */
 .view-today-button {
   width: 100%;
-  min-height: 52px;
-  padding: 9px 14px;
+  min-height: 46px;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -461,7 +463,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -489,12 +491,12 @@ html, body {
   justify-content: center;
   text-align: left;
   min-width: 0;
-  line-height: 1.25;
-  gap: 2px;
+  line-height: 1.22;
+  gap: 1.5px;
 }
 
 .view-today-main {
-  font-size: 13.8px;
+  font-size: 12.8px;
   font-weight: 700;
   color: inherit;
   word-break: keep-all;
@@ -505,11 +507,11 @@ html[lang='en'] .view-today-main,
 html[lang='es'] .view-today-main,
 html[lang='fr'] .view-today-main,
 html[lang='ru'] .view-today-main {
-  font-size: 12.8px;
+  font-size: 11.8px;
 }
 
 .view-today-sub {
-  font-size: 11.5px;
+  font-size: 10.6px;
   font-weight: 500;
   color: var(--text-muted);
   word-break: keep-all;
@@ -519,25 +521,25 @@ html[lang='ru'] .view-today-main {
 .secondary-buttons-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  gap: 8px;
 }
 
 .secondary-action-button,
 .demo-action-button {
-  min-height: 46px;
-  padding: 8px 8px;
+  min-height: 42px;
+  padding: 7px 6px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.13);
   color: var(--text-main);
-  font-size: 13.2px;
+  font-size: 12.2px;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   line-height: 1.2;
-  gap: 6px;
+  gap: 5px;
   white-space: normal;
   word-break: keep-all;
   cursor: pointer;
@@ -550,7 +552,7 @@ html[lang='fr'] .secondary-action-button,
 html[lang='fr'] .demo-action-button,
 html[lang='ru'] .secondary-action-button,
 html[lang='ru'] .demo-action-button {
-  font-size: 12.4px;
+  font-size: 11.5px;
 }
 
 .secondary-action-button:hover,
@@ -563,12 +565,12 @@ html[lang='ru'] .demo-action-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11px;
   color: var(--text-muted);
   text-align: center;
-  padding: 4px 0 0;
-  line-height: 1.35;
+  padding: 2px 0 0;
+  line-height: 1.32;
 }
 
 .service-tags-bar {
@@ -576,10 +578,10 @@ html[lang='ru'] .demo-action-button {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 7px;
-  font-size: 12.8px;
+  gap: 6px;
+  font-size: 11.8px;
   color: var(--text-secondary);
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .service-tag-item {
@@ -1157,48 +1159,48 @@ html[lang='ru'] .quick-nav-bonus-strip {
   }
 }
 
-@media (max-height: 640px) {
+@media (max-height: 660px) {
   .landing-container {
-    gap: 8px;
+    gap: 7px;
     padding: 4px 0 2px;
   }
   .cross-badge-compact {
-    width: 38px;
-    height: 38px;
-    margin-bottom: 5px;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
   }
   .cross-badge-compact .holy-cross-icon {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
   }
   .landing-title {
-    font-size: 22px;
+    font-size: 20.5px;
   }
   .landing-subtitle {
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .input-card {
-    padding: 13px 13px 11px;
-    gap: 9px;
+    padding: 12px 12px 10px;
+    gap: 8px;
   }
   .text-input,
   .select-input {
-    height: 40px;
-    font-size: 13.5px;
+    height: 38px;
+    font-size: 12.8px;
   }
   .primary-scan-button {
-    padding: 11px 14px;
+    padding: 10px 13px;
   }
   .btn-main-text {
-    font-size: 15px;
+    font-size: 14px;
   }
   .view-today-button {
-    min-height: 44px;
-    padding: 7px 12px;
+    min-height: 41px;
+    padding: 6px 10px;
   }
   .secondary-action-button,
   .demo-action-button {
-    min-height: 40px;
+    min-height: 38px;
   }
 }
 
@@ -2409,22 +2411,22 @@ html[lang='ru'] .quick-nav-bonus-strip {
 
 /* 글로벌 푸터 (메인 화면에서는 하단 배너 바로 위까지 자연스럽게 배치) */
 .global-footer {
-  margin-top: 20px;
+  margin-top: 16px;
   text-align: center;
-  font-size: 12.2px;
+  font-size: 11.4px;
   color: var(--text-muted);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .app-shell.is-landing .global-footer {
   margin-top: auto;
-  padding: 8px 0 4px;
+  padding: 6px 2px 3px;
 }
 
 .footer-sub {
-  font-size: 11.4px;
+  font-size: 10.4px;
   color: rgba(148, 163, 184, 0.78);
-  line-height: 1.4;
+  line-height: 1.35;
 }

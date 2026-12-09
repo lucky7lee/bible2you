@@ -194,9 +194,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <section className="input-card">
         {/* 이름 · 성별 · 직분 */}
         <div className="form-group-row">
-          <div className="form-group" style={{ flex: 1.3 }}>
+          <div className="form-group" style={{ flex: 1.15 }}>
             <label className="form-label" htmlFor="user-name">
-              <User size={13} />
+              <User size={12} />
               <span>{t.nameLabel}</span>
             </label>
             <input
@@ -211,7 +211,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             />
           </div>
 
-          <div className="form-group" style={{ flex: 0.85 }}>
+          <div className="form-group" style={{ flex: 0.9 }}>
             <label className="form-label" htmlFor="user-gender">
               <span>{t.genderLabel}</span>
             </label>
@@ -226,9 +226,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </select>
           </div>
 
-          <div className="form-group" style={{ flex: 1.05 }}>
+          <div className="form-group" style={{ flex: 1.15 }}>
             <label className="form-label" htmlFor="user-title">
-              <Heart size={13} />
+              <Heart size={12} />
               <span>{t.titleLabel}</span>
             </label>
             <select
