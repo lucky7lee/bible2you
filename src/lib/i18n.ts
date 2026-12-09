@@ -513,7 +513,7 @@ export const UI_TEXT = {
     savedBtn: 'Saved!',
 
     // Footer
-    footerSub: 'Scripture: World English Bible (Public Domain) · Walk in Grace Today',
+    footerSub: 'Scripture: World English Bible (Public Domain)',
   },
   es: {
     appName: 'DayBible2U',
@@ -678,7 +678,7 @@ export const UI_TEXT = {
     savedBtn: '¡Guardado!',
 
     // Footer
-    footerSub: 'Escritura: Reina-Valera 1909 (Dominio Público) · Camina en Gracia Hoy',
+    footerSub: 'Escritura: Reina-Valera 1909 (Dominio Público)',
   },
   fr: {
     appName: 'DayBible2U',
@@ -843,7 +843,7 @@ export const UI_TEXT = {
     savedBtn: 'Enregistré !',
 
     // Footer
-    footerSub: 'Écritures : Louis Segond 1910 (Domaine public) · Marchez dans la grâce',
+    footerSub: 'Écritures : Louis Segond 1910 (Domaine public)',
   },
   ru: {
     appName: 'DayBible2U',
@@ -1008,6 +1008,6 @@ export const UI_TEXT = {
     savedBtn: 'Сохранено!',
 
     // Footer
-    footerSub: 'Писание: Синодальный перевод (Общественное достояние) · Живите в благодати',
+    footerSub: 'Писание: Синодальный перевод (Общественное достояние)',
   },
 } as const;

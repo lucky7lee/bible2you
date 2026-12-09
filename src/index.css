@@ -1464,7 +1464,9 @@ html[lang='ru'] .quick-nav-bonus-strip {
   font-size: 15px;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.65;
+  line-height: 1.68;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .biblical-figure-box {
@@ -1598,6 +1600,8 @@ html[lang='ru'] .quick-nav-bonus-strip {
   letter-spacing: -0.4px;
   padding: 6px 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 420px) {
@@ -1896,12 +1900,13 @@ html[lang='ru'] .quick-nav-bonus-strip {
 }
 
 .praise-lyric-quote {
-  font-family: var(--font-serif);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   color: var(--text-secondary);
-  font-style: italic;
-  line-height: 1.45;
+  line-height: 1.5;
   padding-left: 22px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* =========================================================================

@@ -46,7 +46,7 @@ export const PRAISE_POOL_KO: RecommendedPraise[] = [
   { title: '당신은 사랑받기 위해 태어난 사람', artist: '이민섭', lyricSnippet: '존재 자체로 귀하고 사랑받는 사람임을 전하는 노래', theme: '사랑' },
   { title: '주만 바라볼지라', artist: '찬양', lyricSnippet: '흔들리는 순간마다 오직 하나님만 바라보는 결단', theme: '믿음' },
   { title: '날 세우시네 (You Raise Me Up)', artist: '찬양', lyricSnippet: '지쳐 주저앉을 때 나를 일으켜 세우시는 주님의 힘', theme: '회복' },
-  { title: '여호와는 나의 목자시니', artist: '시편 찬양', lyricSnippet: '푸른 풀밭과 쉴 만한 물가로 이끄시는 목자 주님', theme: '쉼' },
+  { title: '여호와는 나의 목자시니', artist: '시편 찬양', lyricSnippet: '푸른 초장과 쉴 만한 물가로 이끄시는 목자 주님', theme: '쉼' },
   { title: '내 이름 아시죠', artist: '찬양', lyricSnippet: '나의 모든 생각과 눈물까지 아시는 주님의 따뜻한 위로', theme: '위로' },
   { title: '주의 손에 나의 손을 포개고', artist: '찬양', lyricSnippet: '주님과 발맞추어 차분히 걸어가는 동행의 고백', theme: '동행' },
   { title: '감사해 시험이 닥쳐올 때에', artist: '찬양', lyricSnippet: '어려움 속에서도 주님이 함께하심을 믿고 감사하는 노래', theme: '용기' },

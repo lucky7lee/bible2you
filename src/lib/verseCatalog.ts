@@ -89,7 +89,7 @@ const BASE_VERSE_CATALOG: CatalogVerseEntry[] = [
     id: 'rest-2',
     mood: 'rest',
     ko: {
-      themeTitle: '푸른 풀밭과 잔잔한 물가로 이끄시는 주님',
+      themeTitle: '푸른 초장과 잔잔한 물가로 이끄시는 주님',
       themeSubtitle: '부족함 없이 내 마음을 다시 일으켜 주시는 은혜',
       verse: {
         reference: '시편 23편 1-3절',

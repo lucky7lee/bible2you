@@ -110,9 +110,22 @@ export const BibleResult: React.FC<BibleResultProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const bibleVersionShort =
+    lang === 'fr'
+      ? 'LSG 1910'
+      : lang === 'ru'
+      ? 'Синодальный'
+      : lang === 'es'
+      ? 'RVR 1909'
+      : lang === 'en'
+      ? 'WEB'
+      : '개역한글';
+
   const handleCopyVerse = async () => {
     try {
-      await navigator.clipboard.writeText(`📖 ${verse.reference}\n"${verse.text}"`);
+      await navigator.clipboard.writeText(
+        `📖 ${verse.reference} (${bibleVersionShort})\n"${verse.text}"`
+      );
       setCopiedVerse(true);
       setTimeout(() => setCopiedVerse(false), 2000);
     } catch {
@@ -247,7 +260,7 @@ export const BibleResult: React.FC<BibleResultProps> = ({
 ${introLine}
 
 1. ${t.sec1Title}
-📖 ${verse.reference}
+📖 ${verse.reference} (${bibleVersionShort})
 "${verse.text}"
 
 2. ${t.sec2Title}
@@ -262,7 +275,7 @@ ${prayer.body}
 
 5. ${t.sec5Title}
 🎵 ${christianDaily.recommendedPraise.title} (${christianDaily.recommendedPraise.artist})
-"${christianDaily.recommendedPraise.lyricSnippet}"
+${christianDaily.recommendedPraise.lyricSnippet}
 
 6. ${t.sec6Title}
 🌿 ${christianDaily.spiritualHabit}
@@ -629,7 +642,7 @@ ${prayer.body}
               <strong className="praise-title">{christianDaily.recommendedPraise.title}</strong>
               <span className="praise-artist">({christianDaily.recommendedPraise.artist})</span>
             </div>
-            <p className="praise-lyric-quote">“{christianDaily.recommendedPraise.lyricSnippet}”</p>
+            <p className="praise-lyric-quote">{christianDaily.recommendedPraise.lyricSnippet}</p>
           </div>
         </div>
       </section>

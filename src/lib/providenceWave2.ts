@@ -15,7 +15,7 @@ export const WAVE2_WEATHER_TITLES: Record<CoreLanguage, Record<DailyRhythmType, 
     support: [
       '은혜의 봄비가 마음을 적시는 날',
       '주님의 평강이 부드럽게 감싸는 날',
-      '푸른 풀밭의 쉼이 찾아오는 날',
+      '푸른 초장의 쉼이 찾아오는 날',
       '감사한 손길이 곁에 머무는 날',
       '새벽빛처럼 소망이 차오르는 날',
       '아버지의 품처럼 포근한 안식의 날',

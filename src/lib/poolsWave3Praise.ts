@@ -137,7 +137,7 @@ export const WAVE3_PRAISE_KO: RecommendedPraise[] = [
   { title: '평화의 주님 오셔서', artist: '전통 찬송가', lyricSnippet: '다툼과 불안이 사라지고 온유한 평화가 머물길 구하는 기도', theme: '평안' },
   { title: '위로의 하나님', artist: '전통 찬송가', lyricSnippet: '말 못 할 아픔까지 헤아리시고 보듬어 주시는 주님을 찬송함', theme: '위로' },
   { title: '주님은 나의 목자', artist: '전통 찬송가', lyricSnippet: '부족함 없이 돌보시고 바른 길로 이끄시는 목자 주님을 신뢰함', theme: '인도' },
-  { title: '푸른 초장 맑은 시내', artist: '전통 찬송가', lyricSnippet: '지친 영혼을 푸른 풀밭과 쉴 만한 물가로 이끄시는 은혜를 노래', theme: '쉼' },
+  { title: '푸른 초장 맑은 시내', artist: '전통 찬송가', lyricSnippet: '지친 영혼을 푸른 초장과 쉴 만한 물가로 이끄시는 은혜를 노래', theme: '쉼' },
   { title: '주 예수 넓은 품에', artist: '전통 찬송가', lyricSnippet: '어린아이처럼 안심하고 기댈 수 있는 주님의 넓은 품을 고백', theme: '위로' },
   { title: '인애하신 구세주여', artist: '전통 찬송가', lyricSnippet: '간절한 기도에 귀 기울이시는 인자한 주님을 의지하는 찬송', theme: '위로' },
   { title: '내 구주 살아 계셔서', artist: '전통 찬송가', lyricSnippet: '오늘도 살아 역사하시는 주님 덕분에 내일을 담대히 맞이함', theme: '소망' },
