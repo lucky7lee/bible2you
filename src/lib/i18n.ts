@@ -348,7 +348,7 @@ export const UI_TEXT = {
     savedBtn: '저장 완료!',
 
     // Footer
-    footerSub: '성경 본문: 개역개정 · 말씀과 기도로 거룩해지는 하루',
+    footerSub: '성경 본문: 개역한글(대한성서공회 · 저작권 만료)',
   },
   en: {
     appName: 'DayBible2U',

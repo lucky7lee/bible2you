@@ -5,7 +5,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
   rest: [
     {
       companionVerseRef: '시편 62편 1절',
-      companionVerseText: '나의 영혼이 잠잠히 하나님만 바람이여 나의 구원이 그에게서 나오는도다',
+      companionVerseText: '나의 영혼이 잠잠히 하나님만 바람이여 나의 구원이 그에게서 나는도다',
       biblicalFigureName: '목자 다윗 (시편 23편)',
       biblicalFigureStory: '광야에서 양 떼를 돌보며 쫓기던 시절에도 다윗은 하나님을 자신의 목자로 부르며 푸른 풀밭 같은 쉼을 누렸습니다. 환경이 바빠도 주님 품은 늘 고요합니다.',
       relationshipWisdom: '모든 부탁에 억지로 "네"라고 답하려 애쓰지 마세요. 정중하게 여백을 지키는 것이 서로를 오래 아끼는 길입니다.',
@@ -18,7 +18,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '마가복음 6장 31절',
-      companionVerseText: '너희는 따로 한적한 곳에 가서 잠깐 쉬어라 하시니',
+      companionVerseText: '이르시되 너희는 따로 한적한 곳에 와서 잠간 쉬어라 하시니 이는 오고 가는 사람이 많아 음식 먹을 겨를도 없음이라',
       biblicalFigureName: '열두 제자들 (마가복음 6장)',
       biblicalFigureStory: '밥 먹을 틈도 없이 바쁘게 사역하고 돌아온 제자들에게 예수님은 더 일하라고 재촉하지 않으시고 "따로 한적한 곳에 가서 잠깐 쉬어라"고 먼저 챙겨주셨습니다.',
       relationshipWisdom: '피곤할 때는 긴 설명보다 "오늘은 조금 쉬고 내일 이야기할게요"라고 솔직하게 말하는 것이 관계를 더 건강하게 지킵니다.',
@@ -31,7 +31,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '시편 55편 22절',
-      companionVerseText: '네 짐을 여호와께 맡기라 그가 너를 붙드시고 의인의 요동함을 영원히 허락하지 아니하시리로다',
+      companionVerseText: '네 짐을 여호와께 맡겨 버리라 너를 붙드시고 의인의 요동함을 영영히 허락지 아니하시리로다',
       biblicalFigureName: '한나 (사무엘상 1장)',
       biblicalFigureStory: '오랜 마음고생으로 지쳐 있던 한나는 성전에서 솔직한 눈물로 모든 짐을 하나님께 털어놓은 뒤, 얼굴에 다시는 근심 빛이 없었습니다.',
       relationshipWisdom: '혼자 속으로만 삭이던 서운함이나 피로가 있다면, 믿을 만한 가족이나 친구에게 부드럽게 마음을 나눠 보세요.',
@@ -44,7 +44,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '예레미야 31장 25절',
-      companionVerseText: '이는 내가 그 피곤한 심령을 상쾌하게 하며 모든 연약한 심령을 만족하게 하였음이라',
+      companionVerseText: '이는 내가 그 피곤한 심령을 만족케 하며 무릇 슬픈 심령을 상쾌케 하였음이니라 하시기로',
       biblicalFigureName: '야곱 (창세기 28장)',
       biblicalFigureStory: '돌베개를 베고 잠든 막막한 광야 한가운데서도 하나님은 야곱에게 찾아와 "내가 너와 함께 있어 어디로 가든지 너를 지키리라"고 위로해 주셨습니다.',
       relationshipWisdom: '상대가 지쳐 보일 때 해결책을 잔뜩 말해주기보다, 그저 곁에서 따뜻하게 "많이 고생했지" 한마디 건네주세요.',
@@ -59,7 +59,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
   joy: [
     {
       companionVerseRef: '시편 118편 24절',
-      companionVerseText: '이 날은 여호와께서 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다',
+      companionVerseText: '이 날은 여호와의 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다',
       biblicalFigureName: '사도 바울과 실라 (사도행전 16장)',
       biblicalFigureStory: '어려운 상황 속에서도 한밤중에 하나님을 찬양했던 바울과 실라처럼, 감사는 상황이 완벽해서가 아니라 주님을 신뢰할 때 피어나는 힘입니다.',
       relationshipWisdom: '오늘 누군가의 작은 호의에 평소보다 한 번 더 환하게 웃으며 "덕분에 정말 기분이 좋아졌어요"라고 표현해 보세요.',
@@ -72,7 +72,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '잠언 17장 22절',
-      companionVerseText: '마음의 즐거움은 양약이라도 심령의 근심은 뼈를 마르게 하느니라',
+      companionVerseText: '마음의 즐거움은 양약이라도 심령의 근심은 뼈로 마르게 하느니라',
       biblicalFigureName: '사라 (창세기 21장)',
       biblicalFigureStory: '오랜 기다림 끝에 약속의 아들 이삭(웃음)을 품에 안은 사라는 "하나님이 나를 웃게 하시니 듣는 자가 다 나와 함께 웃으리로다"라고 기뻐했습니다.',
       relationshipWisdom: '가정이나 모임의 분위기가 살짝 무거울 때, 따뜻한 유머나 밝은 칭찬 한마디가 모두의 마음을 녹여줍니다.',
@@ -85,7 +85,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '데살로니가전서 5장 16-18절',
-      companionVerseText: '항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라',
+      companionVerseText: '항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라',
       biblicalFigureName: '하박국 선지자 (하박국 3장)',
       biblicalFigureStory: '눈앞에 풍성한 열매가 아직 보이지 않을 때도 하박국은 "나는 구원의 하나님으로 말미암아 기뻐하리로다"라고 고백하며 흔들리지 않는 기쁨을 선택했습니다.',
       relationshipWisdom: '가까운 사이일수록 당연하게 넘기기 쉬운 일들에 "매번 챙겨줘서 고마워"라고 자주 말해 보세요.',
@@ -98,7 +98,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '시편 16편 11절',
-      companionVerseText: '주의 앞에는 충만한 기쁨이 있고 주의 오른쪽에는 영원한 즐거움이 있나이다',
+      companionVerseText: '주께서 생명의 길로 내게 보이시리니 주의 앞에는 기쁨이 충만하고 주의 우편에는 영원한 즐거움이 있나이다',
       biblicalFigureName: '마리아 (누가복음 1장)',
       biblicalFigureStory: '하나님의 크신 일을 기대하며 "내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은"이라고 노래한 마리아의 찬가처럼 순수한 기쁨이 삶을 빛냅니다.',
       relationshipWisdom: '다른 사람의 좋은 소식을 들었을 때 진심으로 크게 축하해 주면, 그 기쁨이 내 마음에도 고스란히 전해집니다.',
@@ -113,7 +113,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
   courage: [
     {
       companionVerseRef: '여호수아 1장 9절',
-      companionVerseText: '강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라',
+      companionVerseText: '내가 네게 명한 것이 아니냐 마음을 강하게 하고 담대히 하라 두려워 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라',
       biblicalFigureName: '여호수아 (여호수아 1장)',
       biblicalFigureStory: '큰 지도자 모세의 뒤를 이어 막중한 책임을 맡았을 때 두려워하던 여호수아에게, 하나님은 완벽한 능력 대신 "내가 너와 함께한다"는 가장 든든한 약속을 주셨습니다.',
       relationshipWisdom: '눈치 보며 망설이기보다 예의 바르고 솔직하게 내 생각을 전할 때 오히려 관계가 더 단단해집니다.',
@@ -139,7 +139,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '디모데후서 1장 7절',
-      companionVerseText: '하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 절제하는 마음이니',
+      companionVerseText: '하나님이 우리에게 주신 것은 두려워하는 마음이 아니요 오직 능력과 사랑과 근신하는 마음이니',
       biblicalFigureName: '에스더 왕비 (에스더 4장)',
       biblicalFigureStory: '위기 앞에서 두려움이 밀려왔지만, 에스더는 함께 기도하며 마음을 다잡고 담대히 나아가 공동체 전체를 살리는 귀한 통로가 되었습니다.',
       relationshipWisdom: '오해가 쌓여 불편한 관계가 있다면 피하기보다 부드럽고 진실한 대화로 먼저 매듭을 풀어 보세요.',
@@ -152,7 +152,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '로마서 8장 31절',
-      companionVerseText: '만일 하나님이 우리를 위하시면 누가 우리를 대적하리요',
+      companionVerseText: '그런즉 이 일에 대하여 우리가 무슨 말 하리요 만일 하나님이 우리를 위하시면 누가 우리를 대적하리요',
       biblicalFigureName: '기드온 (사사기 6장)',
       biblicalFigureStory: '스스로를 가장 작고 약한 사람이라 여기던 기드온을 향해 하나님은 "큰 용사여, 내가 너와 함께 있느니라"고 부르시며 놀라운 승리를 주셨습니다.',
       relationshipWisdom: '남과 비교하며 스스로를 작게 보지 마세요. 하나님이 내 편이시라는 당당함이 건강한 관계의 바탕입니다.',
@@ -167,7 +167,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
   wisdom: [
     {
       companionVerseRef: '잠언 3장 5-6절',
-      companionVerseText: '너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라',
+      companionVerseText: '너는 마음을 다하여 여호와를 의뢰하고 네 명철을 의지하지 말라 너는 범사에 그를 인정하라 그리하면 네 길을 지도하시리라',
       biblicalFigureName: '요셉 (창세기 41장)',
       biblicalFigureStory: '어려운 위기 속에서도 요셉은 자기 지혜를 자랑하지 않고 "하나님이 대답하시리이다"라며 겸손히 주님을 인정했고, 가장 뛰어난 지혜로 나라를 살렸습니다.',
       relationshipWisdom: '내가 100% 옳다고 느껴질 때일수록 한 번 더 부드럽게 상대의 입장을 물어보면 지혜로운 해법이 보입니다.',
@@ -193,7 +193,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '잠언 16장 9절',
-      companionVerseText: '사람이 마음으로 자기의 길을 계획할지라도 그의 걸음을 인도하시는 이는 여호와시니라',
+      companionVerseText: '사람이 마음으로 자기의 길을 계획할지라도 그 걸음을 인도하는 자는 여호와시니라',
       biblicalFigureName: '느헤미야 (느헤미야 2장)',
       biblicalFigureStory: '왕 앞에 서기 전 단 몇 초의 순간에도 하늘의 하나님께 묵도하고 지혜롭게 답했던 느헤미야처럼, 짧은 기도가 가장 현명한 계획을 열어줍니다.',
       relationshipWisdom: '중요한 대화를 앞두고 있다면 먼저 10초만 속으로 기도하고 부드러운 첫 마디를 열어 보세요.',
@@ -234,7 +234,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '고린도전서 13장 4절',
-      companionVerseText: '사랑은 오래 참고 사랑은 온유하며 시기하지 아니하며',
+      companionVerseText: '사랑은 오래 참고 사랑은 온유하며 투기하는 자가 되지 아니하며 사랑은 자랑하지 아니하며 교만하지 아니하며',
       biblicalFigureName: '룻 (룻기 1장)',
       biblicalFigureStory: '어려워진 시어머니 나오미 곁을 떠나지 않고 끝까지 동행하며 정성껏 섬긴 룻의 따뜻한 사랑은 결국 온 가문을 다시 세우는 큰 복이 되었습니다.',
       relationshipWisdom: '가까운 가족이 내 기대만큼 빨리 바뀌지 않더라도 조급해하지 말고, 믿어주며 따뜻하게 기다려 주세요.',
@@ -275,7 +275,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
   peace: [
     {
       companionVerseRef: '이사야 26장 3절',
-      companionVerseText: '주께서 심지가 견고한 자를 평강하고 평강하도록 지키시리니 이는 그가 주를 신뢰함이니이다',
+      companionVerseText: '주께서 심지가 견고한 자를 평강에 평강으로 지키시리니 이는 그가 주를 의뢰함이니이다',
       biblicalFigureName: '이삭 (창세기 26장)',
       biblicalFigureStory: '우물을 파는 곳마다 다툼이 생겼지만 이삭은 싸우지 않고 양보하며 이동했고, 마침내 하나님이 넓은 땅(르호봇)과 깊은 평화를 허락해 주셨습니다.',
       relationshipWisdom: '사소한 자존심 싸움에서 한 발 양보하는 여유가 오히려 더 넓고 평화로운 길을 열어줍니다.',
@@ -288,7 +288,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '빌립보서 4장 6-7절',
-      companionVerseText: '아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라',
+      companionVerseText: '아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라 그리하면 모든 지각에 뛰어난 하나님의 평강이 그리스도 예수 안에서 너희 마음과 생각을 지키시리라',
       biblicalFigureName: '사도 바울 (빌립보서 4장)',
       biblicalFigureStory: '어려운 처지 속에서도 바울은 감사와 기도로 염려를 바꾸어, 세상의 계산을 뛰어넘는 하나님의 평강을 누리며 오히려 다른 사람들을 위로했습니다.',
       relationshipWisdom: '상대에 대한 걱정이나 불만이 쌓일 때 혼자 상상을 키우기보다, 먼저 짧은 감사 기도로 마음을 가라앉혀 보세요.',
@@ -301,7 +301,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '시편 46편 10절',
-      companionVerseText: '이르시기를 너희는 가만히 있어 내가 하나님 됨을 알지어다',
+      companionVerseText: '이르시기를 너희는 가만히 있어 내가 하나님 됨을 알찌어다 내가 열방과 세계 중에서 높임을 받으리라 하시도다',
       biblicalFigureName: '모세와 이스라엘 (출애굽기 14장)',
       biblicalFigureStory: '홍해 앞에서 어쩔 줄 몰라 당황하던 백성에게 모세는 "너희는 가만히 있어 오늘 여호와께서 행하시는 구원을 보라"고 말했고, 하나님이 친히 길을 여셨습니다.',
       relationshipWisdom: '모든 오해를 지금 당장 다 해명하려 애쓰기보다, 잠시 시간을 두고 차분히 기다리면 자연스럽게 풀리는 일이 많습니다.',
@@ -314,7 +314,7 @@ export const EXTRA_BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData[
     },
     {
       companionVerseRef: '민수기 6장 24-26절',
-      companionVerseText: '여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라',
+      companionVerseText: '여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그 얼굴로 네게 비취사 은혜 베푸시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라 할찌니라 하라',
       biblicalFigureName: '아브라함 (창세기 13장)',
       biblicalFigureStory: '조카 롯과의 다툼을 피하기 위해 좋은 땅을 먼저 양보한 아브라함에게, 하나님은 동서남북 모든 땅을 바라보게 하시며 더 큰 복과 평강을 부어주셨습니다.',
       relationshipWisdom: '가족이나 이웃과 헤어질 때 "평안하세요", "축복해요" 같은 따뜻한 인사를 자주 건네 보세요.',

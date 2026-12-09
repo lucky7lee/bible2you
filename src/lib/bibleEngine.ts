@@ -233,7 +233,7 @@ export async function generateGeminiBibleResult(
       ? 'Respond entirely in warm, everyday, easy-to-read Spanish (use public domain Reina-Valera 1909 scripture style).'
       : lang === 'en'
       ? 'Respond entirely in warm, everyday, easy-to-read English (use public domain WEB/KJV scripture style).'
-      : '모든 풀이·묵상·실천·기도문은 "세미한", "소성케", "앙망" 같은 일상에서 잘 안 쓰는 딱딱한 표현을 피하고, 실제 사람들이 매일 쓰는 쉽고 따뜻하고 자연스러운 현대 한국어로 작성해 주세요.';
+      : '성경 구절(verseText)은 반드시 저작권이 만료된 1961년 개역한글판 본문만 정확히 인용하고, 모든 풀이·묵상·실천·기도문은 "세미한", "소성케", "앙망" 같은 일상에서 잘 안 쓰는 딱딱한 표현을 피하고 실제 사람들이 매일 쓰는 쉽고 따뜻하고 자연스러운 현대 한국어로 작성해 주세요.';
 
   const scanInfo = metrics.isSkippedScan
     ? 'Face scan was skipped. Base the reflection purely on name, gender, role, age/life stage, and today.'
@@ -275,7 +275,7 @@ Return pure JSON (no markdown fences) with these exact fields:
   "prayerConfession": "One-line faith confession",
   "praiseTitle": "Recommended hymn/praise title",
   "praiseArtist": "Artist or Traditional Hymn",
-  "praiseLyric": "One short inspiring line",
+  "praiseLyric": "One short original description of the hymn/praise theme (do NOT quote copyrighted song lyrics verbatim)",
   "spiritualHabit": "One small spiritual habit for today",
   "readingSuggestion": "Recommended Bible chapter"
 }`;

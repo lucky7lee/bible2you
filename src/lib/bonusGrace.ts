@@ -50,7 +50,7 @@ const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   rest: {
     companionVerseRef: '이사야 40장 31절',
     companionVerseText:
-      '오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요 달음박질하여도 곤비하지 아니하겠고 걸어가도 피곤하지 아니하리로다',
+      '오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라감 같을 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다',
     biblicalFigureName: '선지자 엘리야 (열왕기상 19장)',
     biblicalFigureStory:
       '큰 사역을 마친 뒤 탈진해 로뎀나무 아래 쓰러졌던 엘리야에게 하나님은 꾸짖지 않으시고 먼저 잠과 구운 떡과 물을 주셨습니다. 오늘 주님도 지친 당신에게 똑같은 로뎀나무의 쉼을 선물하십니다.',
@@ -72,7 +72,7 @@ const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   },
   joy: {
     companionVerseRef: '느헤미야 8장 10절',
-    companionVerseText: '여호와로 인하여 기뻐하는 것이 너희의 힘이니라',
+    companionVerseText: '느헤미야가 또 이르기를 너희는 가서 살진 것을 먹고 단 것을 마시되 예비치 못한 자에게는 너희가 나누어 주라 이 날은 우리 주의 성일이니 근심하지 말라 여호와를 기뻐하는 것이 너희의 힘이니라 하고',
     biblicalFigureName: '다윗 왕 (사무엘하 6장)',
     biblicalFigureStory:
       '하나님의 언약궤가 돌아올 때 다윗은 체면도 잊고 온 힘을 다해 춤추며 기뻐했습니다. 주님 한 분으로 기뻐하는 마음은 어떤 상황도 이겨내는 가장 강한 영적 원동력입니다.',
@@ -95,7 +95,7 @@ const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   courage: {
     companionVerseRef: '이사야 41장 10절',
     companionVerseText:
-      '두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라',
+      '두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라',
     biblicalFigureName: '다니엘 (다니엘 6장)',
     biblicalFigureStory:
       '사자굴의 위협 앞에서도 다니엘은 흔들리지 않고 평소처럼 하루 세 번 창문을 열고 기도했습니다. 진정한 담대함은 상황이 안전해서가 아니라, 살아계신 하나님을 신뢰하는 습관에서 나옵니다.',
@@ -141,7 +141,7 @@ const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   love: {
     companionVerseRef: '에베소서 4장 32절',
     companionVerseText:
-      '서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
+      '서로 인자하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
     biblicalFigureName: '선한 사마리아인 (누가복음 10장)',
     biblicalFigureStory:
       '바쁜 길 위에서 멈춰 서서 상처 입은 이웃을 돌본 선한 사마리아인처럼, 주님이 기뻐하시는 사랑은 거창한 구호가 아니라 지금 내 눈앞의 한 사람을 외면하지 않는 작은 친절입니다.',
@@ -164,7 +164,7 @@ const BONUS_KO: Record<FaceMetrics['dominantMood'], BonusGraceData> = {
   peace: {
     companionVerseRef: '요한복음 14장 27절',
     companionVerseText:
-      '평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라',
+      '평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라',
     biblicalFigureName: '베다니의 마리아 (누가복음 10장)',
     biblicalFigureStory:
       '분주한 일들 속에서 염려하던 마르다와 달리, 마리아는 예수님의 발치에 앉아 말씀 듣는 가장 좋은 편을 택했습니다. 오늘 잠시 분주함을 내려놓고 주님 발치에 머무는 시간이 당신의 평안입니다.',

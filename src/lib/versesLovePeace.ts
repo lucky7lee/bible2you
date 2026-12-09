@@ -27,7 +27,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-9', mood: 'love', testament: 'NT',
-    koRef: '에베소서 4장 32절', koText: '서로 친절하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
+    koRef: '에베소서 4장 32절', koText: '서로 인자하게 하며 불쌍히 여기며 서로 용서하기를 하나님이 그리스도 안에서 너희를 용서하심과 같이 하라',
     koTheme: '친절과 용서로 마음이 넓어지는 날', koContext: '우리가 먼저 용서받은 은혜를 기억할 때, 곁에 있는 사람에게도 넉넉히 친절할 수 있습니다.',
     koReflect: '마음속에 남아 있는 작은 서운함이 있다면 오늘 살짝 놓아주고, 가까운 사람에게 먼저 부드러운 말을 건네 보세요.',
     koKeyword: '친절과 용서', koConfess: '은혜로 용서받은 마음으로 오늘도 친절을 선택합니다.',
@@ -38,7 +38,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-10', mood: 'love', testament: 'OT',
-    koRef: '잠언 10장 12절', koText: '미움은 다툼을 일으켜도 사랑은 모든 허물을 가리느니라',
+    koRef: '잠언 10장 12절', koText: '미움은 다툼을 일으켜도 사랑은 모든 허물을 가리우느니라',
     koTheme: '허물을 덮어주는 넉넉한 마음', koContext: '지적과 원망은 다툼을 키우지만, 따뜻한 사랑은 상대의 실수마저 품어 관계를 살립니다.',
     koReflect: '오늘 누군가의 작은 실수가 눈에 띄더라도 날카롭게 따지기보다 한 번쯤 부드럽게 감싸 안아 보세요.',
     koKeyword: '덮어주는 사랑', koConfess: '지적보다 이해를, 다툼보다 포용을 선택합니다.',
@@ -71,7 +71,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-13', mood: 'love', testament: 'NT',
-    koRef: '베드로전서 4장 8절', koText: '무엇보다도 뜨겁게 서로 사랑할지니 사랑은 허다한 죄를 덮느니라',
+    koRef: '베드로전서 4장 8절', koText: '무엇보다도 열심으로 서로 사랑할찌니 사랑은 허다한 죄를 덮느니라',
     koTheme: '진심으로 서로를 아끼는 따뜻한 하루', koContext: '서로를 향한 진실한 애정이 있을 때 어떤 오해나 부족함도 넉넉히 이겨낼 수 있습니다.',
     koReflect: '마음이 멀어졌다고 느껴진 지인이 있다면 오늘 짧은 안부 메시지로 따뜻한 다리를 놓아 보세요.',
     koKeyword: '진심의 사랑', koConfess: '오해보다 이해를 먼저 선택하며 뜨겁게 사랑합니다.',
@@ -93,7 +93,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-15', mood: 'love', testament: 'NT',
-    koRef: '요한일서 3장 18절', koText: '자녀들아 우리가 말과 혀로만 사랑하지 말고 행함과 진실함으로 하자',
+    koRef: '요한일서 3장 18절', koText: '자녀들아 우리가 말과 혀로만 사랑하지 말고 오직 행함과 진실함으로 하자',
     koTheme: '말보다 작은 실천으로 전하는 사랑', koContext: '진정한 사랑은 화려한 표현보다 따뜻한 눈빛, 작은 도움, 진실한 행동에서 드러납니다.',
     koReflect: '오늘 누군가에게 작은 친절 하나—문을 잡아주거나, 따뜻한 음료 한 잔을 건네는 실천을 해보세요.',
     koKeyword: '실천하는 사랑', koConfess: '말뿐이 아닌 진실한 행동으로 주님의 사랑을 전합니다.',
@@ -104,7 +104,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-16', mood: 'love', testament: 'OT',
-    koRef: '예레미야 31장 3절', koText: '내가 영원한 사랑으로 너를 사랑하기에 인자함으로 너를 이끌었다 하였노라',
+    koRef: '예레미야 31장 3절', koText: '나 여호와가 옛적에 이스라엘에게 나타나 이르기를 내가 무궁한 사랑으로 너를 사랑하는고로 인자함으로 너를 인도하였다 하였노라',
     koTheme: '변하지 않는 영원한 사랑으로 이끄시는 날', koContext: '상황이 바뀌어도 하나님의 사랑은 식지 않으며, 언제나 부드러운 손길로 우리를 이끄십니다.',
     koReflect: '내가 조금 부족해 보이는 날에도 주님은 여전히 나를 아끼신다는 사실을 기억하며 자신을 따뜻하게 대해 보세요.',
     koKeyword: '영원한 사랑', koConfess: '변함없는 주님의 사랑이 오늘도 나를 부드럽게 이끕니다.',
@@ -115,7 +115,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-17', mood: 'love', testament: 'OT',
-    koRef: '스바냐 3장 17절', koText: '너의 하나님 여호와가 너의 가운데에 계시니 그는 구원을 베푸실 전능자이시라 그가 너로 말미암아 기쁨을 이기지 못하시며 너를 잠잠히 사랑하시며',
+    koRef: '스바냐 3장 17절', koText: '너의 하나님 여호와가 너의 가운데 계시니 그는 구원을 베푸실 전능자시라 그가 너로 인하여 기쁨을 이기지 못하여 하시며 너를 잠잠히 사랑하시며 너로 인하여 즐거이 부르며 기뻐하시리라 하리라',
     koTheme: '나를 보며 기뻐하시는 하나님의 시선', koContext: '하나님은 우리를 평가하는 분이 아니라, 존재 자체를 보며 기쁨을 이기지 못하시는 사랑의 아버지이십니다.',
     koReflect: '거울 속 내 모습을 볼 때 단점을 찾기보다 "주님이 기뻐하시는 소중한 사람"이라고 스스로를 축복해 보세요.',
     koKeyword: '기뻐하시는 사랑', koConfess: '주님이 나를 보며 기뻐하심을 믿고 감사히 살아갑니다.',
@@ -126,7 +126,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-18', mood: 'love', testament: 'NT',
-    koRef: '갈라디아서 5장 13절', koText: '오직 사랑으로 서로 종 노릇 하라',
+    koRef: '갈라디아서 5장 13절', koText: '형제들아 너희가 자유를 위하여 부르심을 입었으나 그러나 그 자유로 육체의 기회를 삼지 말고 오직 사랑으로 서로 종노릇하라',
     koTheme: '낮은 자리에서 기쁘게 섬기는 하루', koContext: '누가 더 높은지 다투기보다 기꺼이 먼저 섬길 때, 그 자리에 가장 깊은 신뢰와 사랑이 자랍니다.',
     koReflect: '오늘 집이나 일터에서 남들이 번거로워하는 작은 일을 기분 좋게 먼저 챙겨 보세요.',
     koKeyword: '섬김의 사랑', koConfess: '기쁜 마음으로 먼저 섬기며 사랑을 실천합니다.',
@@ -137,7 +137,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-19', mood: 'love', testament: 'OT',
-    koRef: '잠언 17장 17절', koText: '친구는 사랑이 끊어지지 아니하고 형제는 위급한 때를 위하여 났느니라',
+    koRef: '잠언 17장 17절', koText: '친구는 사랑이 끊이지 아니하고 형제는 위급한 때까지 위하여 났느니라',
     koTheme: '어려울 때 곁을 지켜주는 든든한 우정', koContext: '좋은 날뿐 아니라 힘든 순간에도 변함없이 곁에 남아주는 따뜻한 관계의 가치를 일깨워 줍니다.',
     koReflect: '요즘 힘들어하는 친구나 가족이 생각난다면 짧은 전화나 메시지로 "늘 응원해"라고 전해 보세요.',
     koKeyword: '변함없는 동행', koConfess: '힘든 이의 곁을 따뜻하게 지켜주는 사람이 되겠습니다.',
@@ -148,7 +148,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-20', mood: 'love', testament: 'NT',
-    koRef: '로마서 13장 10절', koText: '사랑은 이웃에게 악을 행하지 아니하나니 그러므로 사랑은 율법의 완성이니라',
+    koRef: '로마서 13장 10절', koText: '사랑은 이웃에게 악을 행치 아니하나니 그러므로 사랑은 율법의 완성이니라',
     koTheme: '이웃을 아끼는 마음이 최고의 기준인 날', koContext: '모든 바른 삶의 기준은 결국 이웃을 해치지 않고 따뜻하게 대하는 사랑으로 완성됩니다.',
     koReflect: '오늘 어떤 선택 앞에서 고민된다면 "이 선택이 나와 이웃에게 따뜻한가?"를 기준으로 삼아 보세요.',
     koKeyword: '이웃 사랑', koConfess: '이웃을 아끼고 배려하는 사랑으로 하루를 완성합니다.',
@@ -159,7 +159,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-21', mood: 'love', testament: 'NT',
-    koRef: '에베소서 3장 18-19절', koText: '그리스도의 사랑이 너비와 길이와 높이와 깊이가 어떠함을 깨달아 하나님의 모든 충만하신 것으로 너희에게 충만하게 하시기를 구하노라',
+    koRef: '에베소서 3장 18-19절', koText: '능히 모든 성도와 함께 지식에 넘치는 그리스도의 사랑을 알아 그 넓이와 길이와 높이와 깊이가 어떠함을 깨달아 하나님의 모든 충만하신 것으로 너희에게 충만하게 하시기를 구하노라',
     koTheme: '측량할 수 없이 넓은 주님의 사랑을 누리는 날', koContext: '예수님의 사랑은 우리의 상상보다 훨씬 넓고 깊어서, 어떤 빈자리도 넉넉히 채워 주십니다.',
     koReflect: '마음이 공허하게 느껴질 때 다른 곳에서 채우려 하기보다, 한없이 넓은 주님의 사랑을 조용히 묵상해 보세요.',
     koKeyword: '충만한 사랑', koConfess: '넓고 깊은 그리스도의 사랑이 내 마음을 가득 채웁니다.',
@@ -170,7 +170,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-22', mood: 'love', testament: 'OT',
-    koRef: '시편 103편 8절', koText: '여호와는 긍휼이 많으시고 은혜로우시며 노하기를 더디 하시고 인자하심이 풍부하시도다',
+    koRef: '시편 103편 8절', koText: '여호와는 자비로우시며 은혜로우시며 노하기를 더디 하시며 인자하심이 풍부하시도다',
     koTheme: '오래 참고 기다려 주시는 은혜로운 하루', koContext: '하나님은 쉽게 화내지 않으시고 언제나 넉넉한 인자와 은혜로 우리를 기다려 주시는 분입니다.',
     koReflect: '오늘 내 마음대로 되지 않는 일이 있어도 조급하게 화내기보다, 주님처럼 한 박자 여유를 두고 부드럽게 대처해 보세요.',
     koKeyword: '넉넉한 인자', koConfess: '주님의 인자하심을 닮아 오늘도 여유롭고 부드럽게 대합니다.',
@@ -181,7 +181,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-23', mood: 'love', testament: 'NT',
-    koRef: '누가복음 6장 31절', koText: '남에게 대접을 받고자 하는 대로 너희도 남을 대접하라',
+    koRef: '누가복음 6장 31절', koText: '남에게 대접을 받고자 하는대로 너희도 남을 대접하라',
     koTheme: '내가 받고 싶은 따뜻함을 먼저 건네는 날', koContext: '누구나 존중받고 친절한 대접을 원하듯, 내가 먼저 그렇게 다가갈 때 관계가 환해집니다.',
     koReflect: '오늘 하루 누군가 나에게 해주었으면 하는 따뜻한 말 한마디를 내가 먼저 상대에게 건네 보세요.',
     koKeyword: '먼저 베푸는 친절', koConfess: '내가 받고 싶은 따뜻한 배려를 오늘 먼저 베풉니다.',
@@ -192,7 +192,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-24', mood: 'love', testament: 'NT',
-    koRef: '요한일서 4장 12절', koText: '우리가 서로 사랑하면 하나님이 우리 안에 거하시고 그의 사랑이 우리 안에 온전히 이루어지느니라',
+    koRef: '요한일서 4장 12절', koText: '어느 때나 하나님을 본 사람이 없으되 만일 우리가 서로 사랑하면 하나님이 우리 안에 거하시고 그의 사랑이 우리 안에 온전히 이루느니라',
     koTheme: '서로 사랑할 때 주님이 머무시는 하루', koContext: '눈에 보이지 않는 하나님도 우리가 서로를 따뜻하게 사랑하는 자리에서 가장 분명히 드러납니다.',
     koReflect: '오늘 내가 머무는 가정과 일터가 작은 사랑 덕분에 따뜻한 공간이 되도록 미소로 인사해 보세요.',
     koKeyword: '임재의 사랑', koConfess: '서로 사랑하는 자리에 주님이 함께하심을 경험합니다.',
@@ -203,7 +203,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-25', mood: 'love', testament: 'OT',
-    koRef: '미가 6장 8절', koText: '여호와께서 네게 구하시는 것은 오직 정의를 행하며 인자를 사랑하며 겸손하게 네 하나님과 함께 행하는 것이 아니냐',
+    koRef: '미가 6장 8절', koText: '사람아 주께서 선한 것이 무엇임을 네게 보이셨나니 여호와께서 네게 구하시는 것이 오직 공의를 행하며 인자를 사랑하며 겸손히 네 하나님과 함께 행하는 것이 아니냐',
     koTheme: '바르고 따뜻하며 겸손하게 걷는 하루', koContext: '하나님이 기뻐하시는 삶은 복잡하지 않고, 정직함과 따뜻한 배려, 겸손한 동행에 있습니다.',
     koReflect: '오늘 모든 관계에서 정직하고 따뜻하며 겸손한 태도를 지키며 주님과 발맞춰 걸어가 보세요.',
     koKeyword: '인자와 겸손', koConfess: '정의와 인자와 겸손으로 주님과 함께 걸어갑니다.',
@@ -214,7 +214,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-26', mood: 'love', testament: 'NT',
-    koRef: '마태복음 22장 39절', koText: '네 이웃을 네 자신 같이 사랑하라 하셨으니',
+    koRef: '마태복음 22장 39절', koText: '둘째는 그와 같으니 네 이웃을 네 몸과 같이 사랑하라 하셨으니',
     koTheme: '나를 아끼듯 이웃도 소중히 여기는 날', koContext: '나 자신을 건강하게 돌보는 마음으로 곁의 이웃도 똑같이 소중하게 대하라는 예수님의 말씀입니다.',
     koReflect: '오늘 나 자신의 몸과 마음도 잘 챙기고, 곁에 있는 사람의 필요에도 한 번 더 눈을 기울여 보세요.',
     koKeyword: '소중한 이웃', koConfess: '나를 아끼는 마음으로 이웃도 따뜻하게 품습니다.',
@@ -258,7 +258,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'love-30', mood: 'love', testament: 'NT',
-    koRef: '요한일서 4장 18절', koText: '사랑 안에 두려움이 없고 온전한 사랑이 두려움을 내쫓나니',
+    koRef: '요한일서 4장 18절', koText: '사랑 안에 두려움이 없고 온전한 사랑이 두려움을 내어 쫓나니 두려움에는 형벌이 있음이라 두려워하는 자는 사랑 안에서 온전히 이루지 못하였느니라',
     koTheme: '두려움을 몰아내는 따뜻한 사랑의 하루', koContext: '조건 없는 하나님의 사랑 안에 머물 때, 거절당하거나 실패할까 봐 떨던 두려움이 사라집니다.',
     koReflect: '사람들의 눈치나 불안한 생각에 위축되지 말고, 나를 온전히 사랑하시는 주님 안에서 당당히 걸어가 보세요.',
     koKeyword: '두려움 없는 사랑', koConfess: '온전한 주님의 사랑이 내 안의 모든 두려움을 몰아냅니다.',
@@ -271,7 +271,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   // ==================== PEACE (7 ~ 30) ====================
   {
     id: 'peace-7', mood: 'peace', testament: 'OT',
-    koRef: '이사야 26장 3절', koText: '주께서 심지가 견고한 자를 평강하고 평강하도록 지키시리니 이는 그가 주를 신뢰함이니이다',
+    koRef: '이사야 26장 3절', koText: '주께서 심지가 견고한 자를 평강에 평강으로 지키시리니 이는 그가 주를 의뢰함이니이다',
     koTheme: '흔들리지 않는 깊은 평강이 지키는 날', koContext: '마음을 하나님께 단단히 둘 때, 바깥 상황이 시끄러워도 안에서는 깊은 평안이 지켜집니다.',
     koReflect: '오늘 주변 소식이나 일정이 복잡하게 느껴져도, 주님을 신뢰하는 중심으로 돌아와 차분히 숨을 고르세요.',
     koKeyword: '견고한 평강', koConfess: '주님을 신뢰하는 마음 위에 흔들리지 않는 평강이 임합니다.',
@@ -282,7 +282,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-8', mood: 'peace', testament: 'NT',
-    koRef: '골로새서 3장 15절', koText: '그리스도의 평강이 너희 마음을 주장하게 하라 너희는 평강을 위하여 한 몸으로 부르심을 받았나니 너희는 또한 감사하는 자가 되라',
+    koRef: '골로새서 3장 15절', koText: '그리스도의 평강이 너희 마음을 주장하게 하라 평강을 위하여 너희가 한 몸으로 부르심을 받았나니 또한 너희는 감사하는 자가 되라',
     koTheme: '평강과 감사가 마음을 다스리는 하루', koContext: '걱정이나 짜증이 마음을 지배하지 못하도록, 그리스도의 평강과 감사를 마음의 주인으로 세우라는 권면입니다.',
     koReflect: '마음이 어지러워질 때마다 작은 감사 제목 한 가지를 떠올리며 평안의 자리를 되찾아 보세요.',
     koKeyword: '평강과 감사', koConfess: '오늘 내 마음은 걱정이 아닌 그리스도의 평강이 다스립니다.',
@@ -304,7 +304,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-10', mood: 'peace', testament: 'NT',
-    koRef: '데살로니가후서 3장 16절', koText: '평강의 주께서 친히 때마다 일마다 너희에게 평강을 주시고 주께서 너희 모든 사람과 함께 하시기를 원하노라',
+    koRef: '데살로니가후서 3장 16절', koText: '평강의 주께서 친히 때마다 일마다 너희에게 평강을 주시기를 원하노라 주는 너희 모든 사람과 함께 하실찌어다',
     koTheme: '때마다 일마다 찾아오는 주님의 평안', koContext: '특별한 순간만이 아니라 하루의 크고 작은 모든 일 속에서 주님이 직접 평강을 부어 주십니다.',
     koReflect: '오늘 마주치는 크고 작은 상황마다 "주님, 이 자리에도 평안을 주세요"라고 짧게 기도해 보세요.',
     koKeyword: '매 순간의 평강', koConfess: '때마다 일마다 주님이 친히 내 마음에 평강을 주십니다.',
@@ -315,7 +315,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-11', mood: 'peace', testament: 'OT',
-    koRef: '민수기 6장 24-26절', koText: '여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라',
+    koRef: '민수기 6장 24-26절', koText: '여호와는 네게 복을 주시고 너를 지키시기를 원하며 여호와는 그 얼굴로 네게 비취사 은혜 베푸시기를 원하며 여호와는 그 얼굴을 네게로 향하여 드사 평강 주시기를 원하노라 할찌니라 하라',
     koTheme: '주님의 따뜻한 시선이 평강을 비추는 날', koContext: '하나님이 사랑스러운 얼굴로 우리를 바라보며 지켜주시고 평강을 베푸시는 축복의 말씀입니다.',
     koReflect: '오늘 하루 나를 지켜보시고 축복하시는 하나님을 떠올리며, 곁의 가족과 이웃도 같은 마음으로 축복해 보세요.',
     koKeyword: '축복의 평강', koConfess: '주님의 지켜주심과 평강이 오늘 내 삶을 환히 비춥니다.',
@@ -326,7 +326,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-12', mood: 'peace', testament: 'OT',
-    koRef: '이사야 55장 12절', koText: '이는 너희가 기쁨으로 나아가며 평안히 인도함을 받을 것이요 산들과 언덕들이 너희 앞에서 노래를 발하고 들의 모든 나무가 손뼉을 칠 것이며',
+    koRef: '이사야 55장 12절', koText: '너희는 기쁨으로 나아가며 평안히 인도함을 받을 것이요 산들과 작은 산들이 너희 앞에서 노래를 발하고 들의 모든 나무가 손바닥을 칠 것이며',
     koTheme: '기쁨으로 나아가고 평안히 인도받는 날', koContext: '하나님이 이끄시는 걸음에는 억지나 불안이 아니라 기쁨과 평안한 인도하심이 함께합니다.',
     koReflect: '오늘 발걸음이 향하는 모든 자리마다 주님이 평안히 인도하신다는 기대감으로 하루를 열어 보세요.',
     koKeyword: '평안한 인도', koConfess: '기쁨으로 나아가며 주님의 평안한 인도하심을 받습니다.',
@@ -337,7 +337,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-13', mood: 'peace', testament: 'OT',
-    koRef: '시편 85편 8절', koText: '내가 하나님 여호와께서 하실 말씀을 들으리니 무릇 그의 백성, 그의 성도들에게 화평을 말씀하실 것이라',
+    koRef: '시편 85편 8절', koText: '내가 하나님 여호와의 하실 말씀을 들으리니 대저 그 백성, 그 성도에게 화평을 말씀하실 것이라 저희는 다시 망령된데로 돌아가지 말찌로다',
     koTheme: '마음을 차분히 가라앉히는 화평의 말씀', koContext: '하나님이 사랑하는 자녀들에게 건네시는 말씀은 불안이 아니라 늘 화평과 위로의 소식입니다.',
     koReflect: '오늘 잠시 스마트폰과 소음을 내려놓고, 주님이 내 마음에 주시는 차분한 평안에 귀를 기울여 보세요.',
     koKeyword: '화평의 말씀', koConfess: '주님이 들려주시는 화평의 말씀에 귀를 기울입니다.',
@@ -348,7 +348,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-14', mood: 'peace', testament: 'NT',
-    koRef: '마태복음 5장 9절', koText: '화평하게 하는 자는 복이 있나니 그들이 하나님의 아들이라 일컬음을 받을 것임이요',
+    koRef: '마태복음 5장 9절', koText: '화평케 하는 자는 복이 있나니 저희가 하나님의 아들이라 일컬음을 받을 것임이요',
     koTheme: '머무는 곳마다 평화를 만드는 하루', koContext: '갈등을 키우기보다 부드럽게 풀어내고 화해를 이끄는 사람에게 하나님이 큰 복을 약속하십니다.',
     koReflect: '오늘 누군가와 의견이 다르더라도 이기려 들기보다 서로 마음이 편해지는 부드러운 해법을 찾아보세요.',
     koKeyword: '화평의 사람', koConfess: '내가 머무는 자리마다 따뜻한 화평을 만들어 갑니다.',
@@ -359,7 +359,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-15', mood: 'peace', testament: 'NT',
-    koRef: '요한복음 16장 33절', koText: '이것을 너희에게 이르는 것은 너희로 내 안에서 평안을 누리게 하려 함이라 세상에서는 너희가 환난을 당하나 담대하라 내가 세상을 이기었노라',
+    koRef: '요한복음 16장 33절', koText: '이것을 너희에게 이름은 너희로 내 안에서 평안을 누리게 하려함이라 세상에서는 너희가 환난을 당하나 담대하라 내가 세상을 이기었노라 하시니라',
     koTheme: '세상의 흔들림 속에서도 당당한 평안', koContext: '아무 문제가 없어서 평안한 것이 아니라, 이미 승리하신 주님 안에 있기에 담대히 평안을 누립니다.',
     koReflect: '예상치 못한 변수가 생겨도 당황하지 말고, 이미 이기신 예수님을 의지하며 차분히 대응해 보세요.',
     koKeyword: '이기는 평안', koConfess: '세상을 이기신 주님 안에서 담대하고 평안하게 살아갑니다.',
@@ -370,7 +370,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-16', mood: 'peace', testament: 'OT',
-    koRef: '시편 119편 165절', koText: '주의 법을 사랑하는 자에게는 큰 평안이 있으니 그들에게 장애물이 없으리이다',
+    koRef: '시편 119편 165절', koText: '주의 법을 사랑하는 자에게는 큰 평안이 있으니 저희에게 장애물이 없으리이다',
     koTheme: '말씀을 가까이할 때 찾아오는 큰 평안', koContext: '하나님의 말씀을 삶의 기준으로 삼을 때, 사소한 일에 쉽게 걸려 넘어지지 않는 단단한 평안이 생깁니다.',
     koReflect: '오늘 마음이 흔들릴 때마다 받은 성경 구절을 한 번 더 소리 내어 읽으며 중심을 잡아 보세요.',
     koKeyword: '말씀의 평안', koConfess: '주의 말씀을 가까이하며 큰 평안 가운데 걸어갑니다.',
@@ -381,7 +381,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-17', mood: 'peace', testament: 'OT',
-    koRef: '잠언 16장 7절', koText: '사람의 행위가 여호와를 기쁘시게 하면 그 사람의 원수라도 그와 더불어 화목하게 하시느니라',
+    koRef: '잠언 16장 7절', koText: '사람의 행위가 여호와를 기쁘시게 하면 그 사람의 원수라도 그로 더불어 화목하게 하시느니라',
     koTheme: '어긋난 관계까지 부드럽게 풀어주시는 날', koContext: '내가 바르고 성실하게 살아갈 때, 하나님이 서먹하거나 불편했던 관계마저 평화롭게 열어 주십니다.',
     koReflect: '조금 서먹한 사람이 있다면 억지로 애쓰기보다 주님 앞에서 진실하고 친절한 태도를 먼저 지켜 보세요.',
     koKeyword: '화목의 은혜', koConfess: '주님을 기쁘시게 하며 모든 관계 속에 화목을 이룹니다.',
@@ -392,7 +392,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-18', mood: 'peace', testament: 'NT',
-    koRef: '로마서 12장 18절', koText: '할 수 있거든 너희로서는 모든 사람과 더불어 화목하라',
+    koRef: '로마서 12장 18절', koText: '할 수 있거든 너희로서는 모든 사람으로 더불어 평화하라',
     koTheme: '내 편에서 먼저 평화를 선택하는 하루', koContext: '모든 사람의 마음을 다 바꿀 수는 없어도, 적어도 내 쪽에서는 화목하고 부드럽게 대할 수 있습니다.',
     koReflect: '오늘 내 쪽에서 할 수 있는 가장 따뜻한 태도와 예의로 사람들을 대하며 마음의 평안을 지켜 보세요.',
     koKeyword: '화목한 태도', koConfess: '내 편에서 먼저 화목하고 부드러운 사람이 되겠습니다.',
@@ -403,7 +403,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-19', mood: 'peace', testament: 'OT',
-    koRef: '이사야 32장 17절', koText: '공의의 열매는 화평이요 공의의 결과는 영원한 평안과 안전이라',
+    koRef: '이사야 32장 17절', koText: '의의 공효는 화평이요 의의 결과는 영원한 평안과 안전이라',
     koTheme: '정직한 걸음이 가져오는 든든한 평안', koContext: '편법이나 조급함이 아니라 바르고 정직한 길을 걸을 때, 마음 깊은 곳의 평안과 안전이 따라옵니다.',
     koReflect: '조금 돌아가는 것처럼 보여도 오늘 정직하고 떳떳한 선택을 하며 마음 편한 하루를 보내 보세요.',
     koKeyword: '정직한 평안', koConfess: '바르고 정직한 길 위에서 참된 평안과 안전을 누립니다.',
@@ -414,7 +414,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-20', mood: 'peace', testament: 'OT',
-    koRef: '시편 37편 11절', koText: '그러나 온유한 자들은 땅을 차지하며 풍성한 화평으로 즐거워하리로다',
+    koRef: '시편 37편 11절', koText: '오직 온유한 자는 땅을 차지하며 풍부한 화평으로 즐기리로다',
     koTheme: '부드럽고 온유한 마음이 누리는 풍성한 평화', koContext: '거칠게 밀어붙이는 사람이 아니라, 온유하고 겸손하게 기다리는 사람에게 풍성한 평화가 찾아옵니다.',
     koReflect: '오늘 목소리를 높이기보다 온유하고 차분한 태도로 하루를 이끌어 보세요.',
     koKeyword: '온유한 화평', koConfess: '온유한 마음으로 풍성한 화평과 기쁨을 누립니다.',
@@ -425,7 +425,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-21', mood: 'peace', testament: 'NT',
-    koRef: '야고보서 3장 18절', koText: '화평하게 하는 자들은 화평으로 심어 의의 열매를 거두느니라',
+    koRef: '야고보서 3장 18절', koText: '화평케 하는 자들은 화평으로 심어 의의 열매를 거두느니라',
     koTheme: '오늘 심은 작은 평화가 큰 열매로 돌아오는 날', koContext: '평화로운 말과 태도는 당장 작아 보여도 시간이 지나면 삶 전체에 아름다운 열매로 맺힙니다.',
     koReflect: '오늘 만나는 사람들에게 다툼의 씨앗이 아니라 격려와 평화의 씨앗을 하나씩 심어 보세요.',
     koKeyword: '평화의 씨앗', koConfess: '오늘도 화평의 씨앗을 심어 선한 열매를 거둡니다.',
@@ -447,7 +447,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-23', mood: 'peace', testament: 'OT',
-    koRef: '시편 122편 6-7절', koText: '예루살렘을 위하여 평안을 구하라 네 성 안에는 평안이 있고 네 궁중에는 형통함이 있을지어다',
+    koRef: '시편 122편 6-7절', koText: '예루살렘을 위하여 평안을 구하라 예루살렘을 사랑하는 자는 형통하리로다 네 성 안에는 평강이 있고 네 궁중에는 형통이 있을찌어다',
     koTheme: '가정과 공동체의 평안을 위해 기도하는 날', koContext: '나 혼자만의 평안을 넘어, 내가 속한 가정과 교회와 일터의 평안을 빌어줄 때 복이 배가됩니다.',
     koReflect: '오늘 우리 가정과 일터, 그리고 사랑하는 사람들의 평안을 위해 짧게 축복 기도를 드려 보세요.',
     koKeyword: '공동체의 평안', koConfess: '내 가정과 머무는 모든 곳에 주님의 평안이 임하기를 기도합니다.',
@@ -458,7 +458,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-24', mood: 'peace', testament: 'NT',
-    koRef: '에베소서 2장 14절', koText: '그는 우리의 화평이신지라 둘로 하나를 만드사 원수 된 것 곧 중간에 막힌 담을 자기 육체로 허시고',
+    koRef: '에베소서 2장 14절', koText: '그는 우리의 화평이신지라 둘로 하나를 만드사 중간에 막힌 담을 허시고',
     koTheme: '막힌 담을 허물고 하나 되게 하시는 날', koContext: '예수님 자체가 우리의 화평이 되셔서, 사람과 사람 사이에 놓인 서먹한 벽을 부드럽게 허물어 주십니다.',
     koReflect: '마음속에 벽을 세워둔 상대가 있다면, 오늘 그 벽을 조금 낮추고 부드럽게 인사해 보세요.',
     koKeyword: '막힌 담을 허무는 평화', koConfess: '화평이신 주님을 의지해 마음의 벽을 허물고 다가갑니다.',
@@ -469,7 +469,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-25', mood: 'peace', testament: 'OT',
-    koRef: '이사야 54장 10절', koText: '산들이 떠나며 언덕들은 옮겨질지라도 나의 인자는 네게서 떠나지 아니하며 나의 화평의 언약은 흔들리지 아니하리라',
+    koRef: '이사야 54장 10절', koText: '산들은 떠나며 작은 산들은 옮길찌라도 나의 인자는 네게서 떠나지 아니하며 화평케 하는 나의 언약은 옮기지 아니하리라 너를 긍휼히 여기는 여호와의 말이니라',
     koTheme: '세상이 변해도 흔들리지 않는 화평의 약속', koContext: '주변 환경이 아무리 빠르게 바뀌어도 나를 향한 하나님의 평강 약속은 단단하게 지켜집니다.',
     koReflect: '변화가 많아 마음이 불안할 때, 결코 변하지 않는 주님의 화평 약속을 단단히 붙잡아 보세요.',
     koKeyword: '변함없는 언약', koConfess: '세상이 흔들려도 주님의 화평 약속은 결코 흔들리지 않습니다.',
@@ -480,7 +480,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-26', mood: 'peace', testament: 'OT',
-    koRef: '시편 46편 10절', koText: '이르시기를 너희는 가만히 있어 내가 하나님 됨을 알지어다',
+    koRef: '시편 46편 10절', koText: '이르시기를 너희는 가만히 있어 내가 하나님 됨을 알찌어다 내가 열방과 세계 중에서 높임을 받으리라 하시도다',
     koTheme: '잠시 멈춰 서서 주님을 바라보는 고요한 날', koContext: '내가 모든 것을 통제하려 애쓰기보다 잠시 멈춰 설 때, 하나님이 일하시는 평안이 보입니다.',
     koReflect: '오늘 하루 중 단 3분이라도 모든 일을 잠시 멈추고 조용히 숨을 쉬며 주님을 바라보세요.',
     koKeyword: '멈춤과 고요', koConfess: '잠시 멈춰 서서 하나님이 나의 주님이심을 고요히 인정합니다.',
@@ -502,7 +502,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-28', mood: 'peace', testament: 'NT',
-    koRef: '고린도전서 14장 33절', koText: '하나님은 무질서의 하나님이 아니시요 오직 화평의 하나님이시니라',
+    koRef: '고린도전서 14장 33절', koText: '하나님은 어지러움의 하나님이 아니시요 오직 화평의 하나님이시니라',
     koTheme: '어지러운 마음을 질서와 평안으로 정리하는 날', koContext: '혼란과 조급함은 하나님께로부터 온 것이 아니며, 주님은 늘 차분한 질서와 화평을 주십니다.',
     koReflect: '머릿속이 복잡하다면 오늘 할 일 세 가지만 종이에 적어 정리하며 차분하게 시작해 보세요.',
     koKeyword: '질서와 화평', koConfess: '혼란을 정리하고 화평의 하나님과 차분히 하루를 보냅니다.',
@@ -513,7 +513,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-29', mood: 'peace', testament: 'OT',
-    koRef: '시편 131편 2절', koText: '실로 내가 내 영혼으로 고요하고 평온하게 하기를 젖 뗀 아이가 그의 어머니 품에 있음 같게 하였나니',
+    koRef: '시편 131편 2절', koText: '실로 내가 내 심령으로 고요하고 평온케 하기를 젖 뗀 아이가 그 어미 품에 있음 같게 하였나니 내 중심이 젖 뗀 아이와 같도다',
     koTheme: '어머니 품처럼 고요하고 포근한 평온', koContext: '아이가 엄마 품에서 아무 걱정 없이 쉬듯, 주님 앞에서 욕심과 걱정을 내려놓은 깊은 평온의 고백입니다.',
     koReflect: '더 잘해야 한다는 압박감을 잠시 내려놓고, 어린아이처럼 주님 품에 기대어 편안히 숨 쉬어 보세요.',
     koKeyword: '포근한 평온', koConfess: '내 영혼이 주님 품 안에서 고요하고 평온히 안식합니다.',
@@ -524,7 +524,7 @@ export const EXTRA_LOVE_PEACE_VERSES: CompactVerseSeed[] = [
   },
   {
     id: 'peace-30', mood: 'peace', testament: 'NT',
-    koRef: '히브리서 12장 14절', koText: '모든 사람과 더불어 화평함과 거룩함을 따르라',
+    koRef: '히브리서 12장 14절', koText: '모든 사람으로 더불어 화평함과 거룩함을 좇으라 이것이 없이는 아무도 주를 보지 못하리라',
     koTheme: '화평하고 맑은 마음으로 하루를 채우는 날', koContext: '이웃과의 평화로운 관계와 주님 앞에서의 맑은 마음이 어우러질 때 삶이 가장 아름다워집니다.',
     koReflect: '오늘 하루 누군가와 부딪히기보다 평화롭고 맑은 마음으로 서로를 세워주는 대화를 나눠 보세요.',
     koKeyword: '맑은 화평', koConfess: '화평하고 맑은 마음으로 오늘의 모든 만남을 축복합니다.',
